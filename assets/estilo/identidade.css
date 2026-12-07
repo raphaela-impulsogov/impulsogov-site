@@ -8,7 +8,8 @@
    Valores tirados do Figma da Bolden (Site - Versão PT).
    ========================================================= */
 
-/* ---------- Fonte: Inter (arquivos na pasta assets/fontes) ---------- */
+
+/* ---------- Fonte: Inter 3.19 (mesma versão usada no Figma; arquivos em assets/fontes) ---------- */
 @font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fontes/inter-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Inter"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fontes/inter-latin-500-normal.woff2") format("woff2"); }
 @font-face { font-family: "Inter"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fontes/inter-latin-600-normal.woff2") format("woff2"); }
@@ -90,4 +91,35 @@
 
   /* ---------- Movimento ---------- */
   --tempo-transicao: 0.3s;
+}
+
+/* No computador (telas a partir de 1200px), usamos os tamanhos exatos do Figma.
+   O arquivo assets/js/escala.js diminui a página inteira na mesma proporção
+   em telas menores que 1728px, para manter o desenho igual ao do Figma. */
+@media (min-width: 1200px) {
+  :root {
+    --tamanho-gigante: 112px;
+    --tamanho-destaque: 90px;
+    --tamanho-numero: 90.8px;
+    --tamanho-ano: 72px;
+    --tamanho-titulo-grande: 66px;
+    --tamanho-titulo: 58px;
+    --tamanho-titulo-menor: 50px;
+    --tamanho-indicador: 56px;
+    --tamanho-nome: 28px;
+    --tamanho-citacao: 30px;
+    --tamanho-subtitulo: 24px;
+    --tamanho-texto: 22px;
+    --tamanho-texto-menor: 20px;
+    --tamanho-botao: 20px;
+    --tamanho-etiqueta: 19.27px;
+    --tamanho-assinatura: 18px;
+    --tamanho-rodape-links: 21.9px;
+    --tamanho-rodape-frase: 49px;
+    --margem-lateral: 60px;
+    --espaco-secao: 112px;
+    --espaco-grande: 70px;
+    --espaco-medio: 40px;
+    --espaco-pequeno: 20px;
+  }
 }
