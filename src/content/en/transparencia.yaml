@@ -17,7 +17,10 @@ hero:
     Rigor and transparency
     in all we deliver.
   texto: As a nonprofit, ImpulsoGov is funded by philanthropic, public and private resources. We measure, report and review our work based on evidence.
-  imagem: { arquivo: comum/transparencia-hero, descricao: "" }
+  # Colagem: foto de cima à esquerda e foto de baixo à direita (círculo e forma são fixos)
+  fotos:
+    - { arquivo: comum/transparencia-hero-foto-1, descricao: "" }
+    - { arquivo: comum/transparencia-hero-foto-2, descricao: "" }
 
 # 2. Relatórios anuais
 relatorios:
@@ -89,42 +92,42 @@ apoiadores:
   etiqueta: Who has supported our work
   titulo: Transparency also means recognizing those who made all of this possible.
   logos:
-    - { arquivo: comum/logos/card-mulago, descricao: "Mulago" }
-    - { arquivo: comum/logos/card-astrazeneca, descricao: "AstraZeneca" }
-    - { arquivo: comum/logos/card-100x-impact-accelerator, descricao: "100x Impact Accelerator" }
-    - { arquivo: comum/logos/card-aiep, descricao: "AIEP" }
-    - { arquivo: comum/logos/card-bndes, descricao: "BNDES" }
-    - { arquivo: comum/logos/card-cbl, descricao: "CBL" }
-    - { arquivo: comum/logos/card-fundacao-lemann, descricao: "Fundação Lemann" }
-    - { arquivo: comum/logos/card-idis, descricao: "IDIS" }
-    - { arquivo: comum/logos/card-ieps, descricao: "IEPS" }
-    - { arquivo: comum/logos/card-insper, descricao: "Insper" }
-    - { arquivo: comum/logos/card-instituto-betty-e-jacob-lafer, descricao: "Instituto Betty e Jacob Lafer" }
-    - { arquivo: comum/logos/card-instituto-cactus, descricao: "Instituto Cactus" }
-    - { arquivo: comum/logos/card-instituto-devive, descricao: "Instituto Devive" }
-    - { arquivo: comum/logos/card-instituto-dynamo, descricao: "Instituto Dynamo" }
-    - { arquivo: comum/logos/card-instituto-votorantim, descricao: "Instituto Votorantim" }
-    - { arquivo: comum/logos/card-msd, descricao: "MSD" }
-    - { arquivo: comum/logos/card-rd-saude, descricao: "RD Saúde" }
-    - { arquivo: comum/logos/card-roche, descricao: "Roche" }
-    - { arquivo: comum/logos/card-umane, descricao: "Umane" }
-    - { arquivo: comum/logos/card-j-j-foundation, descricao: "J&J Foundation" }
-    - { arquivo: comum/logos/card-co-impact, descricao: "Co-Impact" }
-    - { arquivo: comum/logos/card-albert-einstein, descricao: "Albert Einstein" }
-    - { arquivo: comum/logos/card-arapyau, descricao: "Arapyaú" }
-    - { arquivo: comum/logos/card-artemisia, descricao: "Artemisia" }
-    - { arquivo: comum/logos/card-clp, descricao: "CLP" }
-    - { arquivo: comum/logos/card-conasems, descricao: "Conasems" }
-    - { arquivo: comum/logos/card-fnp, descricao: "FNP" }
-    - { arquivo: comum/logos/card-fundacao-behring, descricao: "Fundação Behring" }
-    - { arquivo: comum/logos/card-inloco, descricao: "inloco" }
-    - { arquivo: comum/logos/card-instituto-opy, descricao: "Instituto OPY" }
-    - { arquivo: comum/logos/card-novo-nordisk, descricao: "Novo Nordisk" }
-    - { arquivo: comum/logos/card-raps, descricao: "RAPS" }
-    - { arquivo: comum/logos/card-republica-org, descricao: "República.org" }
-    - { arquivo: comum/logos/card-sanofi, descricao: "Sanofi" }
-    - { arquivo: comum/logos/card-turn-io, descricao: "turn.io" }
-    - { arquivo: comum/logos/card-vetor-brasil, descricao: "Vetor Brasil" }
-    - { arquivo: comum/logos/card-vital-strategies, descricao: "Vital Strategies" }
-    - { arquivo: comum/logos/card-work-co, descricao: "Work & Co" }
-    - { arquivo: comum/logos/card-patrick-j-mcgovern-foundation, descricao: "Patrick J. McGovern Foundation" }
+    - { arquivo: comum/logos/mulago, descricao: "Mulago" }
+    - { arquivo: comum/logos/astrazeneca, descricao: "AstraZeneca" }
+    - { arquivo: comum/logos/100x-impact-accelerator, descricao: "100x Impact Accelerator" }
+    - { arquivo: comum/logos/aiep, descricao: "AIEP" }
+    - { arquivo: comum/logos/bndes, descricao: "BNDES" }
+    - { arquivo: comum/logos/cbl, descricao: "CBL" }
+    - { arquivo: comum/logos/fundacao-lemann, descricao: "Fundação Lemann" }
+    - { arquivo: comum/logos/idis, descricao: "IDIS" }
+    - { arquivo: comum/logos/ieps, descricao: "IEPS" }
+    - { arquivo: comum/logos/insper, descricao: "Insper" }
+    - { arquivo: comum/logos/instituto-betty-e-jacob-lafer, descricao: "Instituto Betty e Jacob Lafer" }
+    - { arquivo: comum/logos/instituto-cactus, descricao: "Instituto Cactus" }
+    - { arquivo: comum/logos/instituto-devive, descricao: "Instituto Devive" }
+    - { arquivo: comum/logos/instituto-dynamo, descricao: "Instituto Dynamo" }
+    - { arquivo: comum/logos/instituto-votorantim, descricao: "Instituto Votorantim" }
+    - { arquivo: comum/logos/msd, descricao: "MSD" }
+    - { arquivo: comum/logos/rd-saude, descricao: "RD Saúde" }
+    - { arquivo: comum/logos/roche, descricao: "Roche" }
+    - { arquivo: comum/logos/umane, descricao: "Umane" }
+    - { arquivo: comum/logos/j-j-foundation.png, descricao: "J&J Foundation" }
+    - { arquivo: comum/logos/co-impact.png, descricao: "Co-Impact" }
+    - { arquivo: comum/logos/albert-einstein, descricao: "Albert Einstein" }
+    - { arquivo: comum/logos/arapyau, descricao: "Arapyaú" }
+    - { arquivo: comum/logos/artemisia, descricao: "Artemisia" }
+    - { arquivo: comum/logos/clp, descricao: "CLP" }
+    - { arquivo: comum/logos/conasems, descricao: "Conasems" }
+    - { arquivo: comum/logos/fnp, descricao: "FNP" }
+    - { arquivo: comum/logos/fundacao-behring, descricao: "Fundação Behring" }
+    - { arquivo: comum/logos/inloco, descricao: "inloco" }
+    - { arquivo: comum/logos/instituto-opy, descricao: "Instituto OPY" }
+    - { arquivo: comum/logos/novo-nordisk, descricao: "Novo Nordisk" }
+    - { arquivo: comum/logos/raps, descricao: "RAPS" }
+    - { arquivo: comum/logos/republica-org, descricao: "República.org" }
+    - { arquivo: comum/logos/sanofi, descricao: "Sanofi" }
+    - { arquivo: comum/logos/turn-io, descricao: "turn.io" }
+    - { arquivo: comum/logos/vetor-brasil, descricao: "Vetor Brasil" }
+    - { arquivo: comum/logos/vital-strategies, descricao: "Vital Strategies" }
+    - { arquivo: comum/logos/work-co, descricao: "Work & Co" }
+    - { arquivo: comum/logos/patrick-j-mcgovern-foundation.svg, descricao: "Patrick J. McGovern Foundation" }

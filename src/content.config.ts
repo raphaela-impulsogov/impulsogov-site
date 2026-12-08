@@ -238,7 +238,8 @@ const apoie = defineCollection({
       nota_pendente: z.string().optional(),
     }),
     numeros: z.strictObject({ imagem, titulo: z.string(), textos: z.array(z.string()), botao }),
-    seja_apoiador: z.strictObject({ titulo: z.string(), texto: z.string(), botao, imagem }),
+    /* Faixa de imagens: "fotos" = as 3 fotos recortadas (as formas e o símbolo ficam no desenho da página). */
+    seja_apoiador: z.strictObject({ titulo: z.string(), texto: z.string(), botao, imagem: imagem.optional(), fotos: z.array(imagem).optional() }),
     parceiros: z.strictObject({ etiqueta: z.string(), logos: z.array(imagem) }),
     depoimentos: z.strictObject({
       etiqueta: z.string(),
@@ -270,7 +271,8 @@ const transparencia = defineCollection({
   loader: pastaPorIdioma('transparencia'),
   schema: z.strictObject({
     seo,
-    hero: z.strictObject({ titulo: z.string(), texto: z.string(), imagem }),
+    /* Colagem da abertura: "fotos" = as 2 fotos recortadas (círculo e forma ficam no desenho da página). */
+    hero: z.strictObject({ titulo: z.string(), texto: z.string(), imagem: imagem.optional(), fotos: z.array(imagem).optional() }),
     relatorios: z.strictObject({
       titulo: z.string(),
       texto: z.string(),

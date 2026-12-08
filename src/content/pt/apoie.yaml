@@ -36,29 +36,33 @@ seja_apoiador:
   titulo: Fazer o cuidado chegar onde mais precisa, no tempo certo.
   texto: Graças a doações de fundações filantrópicas, empresas privadas, pessoas físicas e recursos públicos, seguimos expandindo nossa atuação, levando soluções inovadoras, escaláveis e centradas em salvar vidas.
   botao: { texto: Seja um apoiador →, link: }
-  imagem: { arquivo: comum/apoie-faixa-imagens, descricao: "" }
+  # Faixa de imagens: 3 fotos recortadas, da esquerda para a direita (formas e símbolo entre elas são fixos)
+  fotos:
+    - { arquivo: comum/apoie-faixa-foto-1, descricao: "" }
+    - { arquivo: comum/apoie-faixa-foto-2, descricao: "" }
+    - { arquivo: comum/apoie-faixa-foto-3, descricao: "" }
 
 # 4. Parceiros atuais
 parceiros:
   etiqueta: Nossos parceiros atuais
   logos:
-    - { arquivo: comum/logos/apoie-mulago, descricao: Mulago }
-    - { arquivo: comum/logos/apoie-co-impact, descricao: Co-Impact }
-    - { arquivo: comum/logos/apoie-100x-impact-accelerator, descricao: 100x Impact Accelerator }
-    - { arquivo: comum/logos/apoie-aiep, descricao: AIEP }
-    - { arquivo: comum/logos/apoie-bndes, descricao: BNDES }
-    - { arquivo: comum/logos/apoie-j-j-foundation, descricao: "J&J Foundation" }
-    - { arquivo: comum/logos/apoie-fundacao-lemann, descricao: Fundação Lemann }
-    - { arquivo: comum/logos/apoie-idis, descricao: IDIS }
-    - { arquivo: comum/logos/apoie-ieps, descricao: IEPS }
-    - { arquivo: comum/logos/apoie-insper, descricao: Insper }
-    - { arquivo: comum/logos/apoie-instituto-betty-e-jacob-lafer, descricao: Instituto Betty e Jacob Lafer }
-    - { arquivo: comum/logos/apoie-patrick-j-mcgovern-foundation, descricao: Patrick J. McGovern Foundation }
-    - { arquivo: comum/logos/apoie-instituto-devive, descricao: Instituto Devive }
-    - { arquivo: comum/logos/apoie-instituto-dynamo, descricao: Instituto Dynamo }
-    - { arquivo: comum/logos/apoie-umane, descricao: Umane }
-    - { arquivo: comum/logos/apoie-conasems, descricao: Conasems }
-    - { arquivo: comum/logos/apoie-msd, descricao: MSD }
+    - { arquivo: comum/logos/mulago, descricao: Mulago }
+    - { arquivo: comum/logos/co-impact.svg, descricao: Co-Impact }
+    - { arquivo: comum/logos/100x-impact-accelerator, descricao: 100x Impact Accelerator }
+    - { arquivo: comum/logos/aiep, descricao: AIEP }
+    - { arquivo: comum/logos/bndes, descricao: BNDES }
+    - { arquivo: comum/logos/j-j-foundation.svg, descricao: "J&J Foundation" }
+    - { arquivo: comum/logos/fundacao-lemann, descricao: Fundação Lemann }
+    - { arquivo: comum/logos/idis, descricao: IDIS }
+    - { arquivo: comum/logos/ieps, descricao: IEPS }
+    - { arquivo: comum/logos/insper, descricao: Insper }
+    - { arquivo: comum/logos/instituto-betty-e-jacob-lafer, descricao: Instituto Betty e Jacob Lafer }
+    - { arquivo: comum/logos/patrick-j-mcgovern-foundation.svg, descricao: Patrick J. McGovern Foundation }
+    - { arquivo: comum/logos/instituto-devive, descricao: Instituto Devive }
+    - { arquivo: comum/logos/instituto-dynamo, descricao: Instituto Dynamo }
+    - { arquivo: comum/logos/umane, descricao: Umane }
+    - { arquivo: comum/logos/conasems, descricao: Conasems }
+    - { arquivo: comum/logos/msd, descricao: MSD }
 
 # 5. Depoimentos (carrossel)
 depoimentos:
