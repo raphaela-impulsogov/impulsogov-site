@@ -9,12 +9,16 @@ Branch: `astro` · Versão antiga (HTML) continua intacta no `main`.
 - [x] Base do projeto Astro: identidade visual, layout, cabeçalho (menu, submenu, seletor de idioma funcional), rodapé, botões com as cores de hover do Figma, foco visível, "pular para o conteúdo", noindex controlado em um só lugar.
 - [x] Conteúdo PT separado do código (`src/content/pt/*.yaml`) para as 6 páginas + comum.
 - [x] Páginas PT montadas: Home, Portal Impulso, Saúde Mental, Sobre nós, Apoie, Transparência, 404.
+- [x] Textos em inglês de todas as páginas, tirados dos quadros em inglês do Figma (`src/content/en/*.yaml`). O que não existe em inglês no Figma (títulos de aba, descrições de imagem, avisos) está marcado no arquivo como `# TRADUÇÃO PROVISÓRIA`.
+- [x] Sobre nós (PT e EN) comparada com o Figma: linha do tempo e prêmios nas posições exatas; anos em ordem no celular (linha do tempo vertical); time em 2 colunas e cartões mais baixos no celular.
+- [x] Conferência automática dos textos: se uma vírgula "quebrar" um texto no arquivo, o site não é gerado e aparece um aviso (antes o texto era cortado em silêncio — aconteceu em 2025 e 2026 da linha do tempo, já corrigido).
+- [x] robots.txt (com link do sitemap) e sitemap com as duas línguas.
 - [x] Vídeos atuais convertidos para MP4 + WebM (de ~20 MB para ~2,3 MB) — PROVISÓRIOS até chegarem os vídeos certos do Drive.
 
 ## Em andamento
 - [ ] Exportação das imagens do Figma em 2x / SVG (substitui as imagens antigas em 1x).
-- [ ] Textos em inglês a partir do Figma (`src/content/en/*.yaml`).
-- [ ] Comparação página a página com o Figma (1728/1440 e 375px) + revisão adversarial.
+- [ ] Comparação com o Figma (1728 e 375px, PT e EN) de Home, Portal Impulso, Saúde Mental, Apoie e Transparência — em paralelo.
+- [ ] Revisão adversarial de cada página.
 
 ## Falta
 - [ ] Vídeos certos (link do Drive que a Comunicação vai enviar).
@@ -45,6 +49,10 @@ Branch: `astro` · Versão antiga (HTML) continua intacta no `main`.
 3. A faixa do topo fala do Relatório 2025, mas a seção de relatórios destaca o de 2026.
 4. No rodapé em inglês, "Portal Impulso" e "Saúde Mental" ficam em português (nomes dos produtos)?
 5. Texto da página 404 (não existe no Figma).
+7. Traduções provisórias (não estão no Figma) para aprovar: títulos de aba e descrições do Google de cada página, descrições de imagens (para leitores de tela), avisos de "pendente", textos da 404. Estão marcados com `# TRADUÇÃO PROVISÓRIA` nos arquivos de `src/content/en/`.
+8. No Figma em inglês, alguns textos dizem coisas um pouco diferentes do português (ex.: "care that leaves no one behind" × "cuidado que ninguém esquece"). Mantivemos o inglês do Figma.
+9. No Figma em inglês, "Saúde Mental" fica em português no menu, no rodapé e na linha do tempo ("Saúde Mental by ImpulsoGov"). Mantivemos.
+10. "Cinira Marconde" (sem "s") está assim no Figma nas duas línguas — confirmar a grafia.
 6. Para onde levam os botões pendentes: "Seja um município parceiro", "Entre em contato" (Portal), "Seja um apoiador" e "Seja nosso parceiro" (Apoie), "Veja as vagas abertas" (Sobre nós)?
 
 ## Auditoria da versão anterior (resumo)
