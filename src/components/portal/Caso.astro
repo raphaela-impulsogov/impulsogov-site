@@ -63,6 +63,11 @@ const [a, b, c] = caso.indicadores;
   @media (min-width: 1200px) { .caso .texto { line-height: 30px; } }
   .indicadores { display: grid; grid-template-columns: 484px 349px 476px 237px; gap: 20px; justify-content: space-between; margin-top: 64px; text-align: left; position: relative; }
   .caso--verde .indicadores { grid-template-columns: 349px 484px 348px 358px; }
+  /* Figma (Croatá): os 3 primeiros cartões ficam a 20px um do outro e a marca encosta na direita */
+  @media (min-width: 1200px) {
+    .caso--verde .indicadores { grid-template-columns: 349px 484px 348px 1fr; justify-content: stretch; }
+    .caso--verde .indicador--marca { justify-self: end; width: 358px; }
+  }
   .indicador { border-radius: 20px; padding: 40px; min-height: 224px; display: flex; align-items: center; gap: 16px; }
   .indicador strong { display: block; font-size: var(--tamanho-indicador); font-weight: var(--peso-negrito); line-height: 1; }
   .indicador span { display: block; margin-top: 16px; font-size: var(--tamanho-subtitulo); line-height: 1.04; }

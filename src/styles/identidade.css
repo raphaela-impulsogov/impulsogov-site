@@ -178,3 +178,33 @@
     --espaco-pequeno: 20px;
   }
 }
+
+/* ---------- [Peças comuns] Letras pequenas legíveis na escala proporcional (1200–1727px) ----------
+   Com a página reduzida (ajuste 11), alguns textos pequenos ficariam com menos de 12px na tela
+   (faixa do topo, © e links legais do rodapé, cargos da equipe, notas de pendência).
+   --escala é definida pelo script "escala" de Base.astro (1 fora dessa faixa). O tamanho do Figma
+   continua valendo sempre que já der 12px ou mais na tela. */
+@media (min-width: 1200px) and (max-width: 1727.98px) {
+  :root {
+    --tamanho-pequeno: max(14px, calc(12px / var(--escala, 1)));
+    --tamanho-rodape-legal: max(12.45px, calc(12px / var(--escala, 1)));
+    --tamanho-membro-cargo: max(12px, calc(12px / var(--escala, 1)));
+    --tamanho-pessoa-cargo: max(16px, calc(12px / var(--escala, 1)));
+    --tamanho-nota: max(13px, calc(12px / var(--escala, 1)));
+  }
+}
+
+/* ---------- [Home e Portal Impulso] ----------
+   Assinatura do depoimento da Home (Larissa): no Figma a fonte é Google Sans Flex 18px, mais estreita que a Inter;
+   17.2px na Inter ocupa a mesma largura e quebra as linhas como no Figma.
+   Botões "Saiba mais" da Home (Portal e Mensagem, componente BOTAO/CTA do Figma): 19.27px, peso médio. */
+:root {
+  --tamanho-assinatura-home: clamp(16px, 0.99vw, 17.2px);
+  --tamanho-botao-cta: clamp(16px, 1.12vw, 19.27px);
+}
+@media (min-width: 1200px) {
+  :root {
+    --tamanho-assinatura-home: 17.2px;
+    --tamanho-botao-cta: 19.27px;
+  }
+}

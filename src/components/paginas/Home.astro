@@ -104,7 +104,7 @@ const estiloLogo = (arquivo: string) => {
         <p class="produto__marca"><span class="produto__icone"><Image src={imagem('comum/icone-portal-impulso')} alt="" /></span>{d.portal.marca}</p>
         <h2 set:html={formatar(d.portal.titulo)} />
         <p class="texto" set:html={formatar(d.portal.texto)} />
-        <Botao texto={d.portal.botao.texto} href={href(d.portal.botao.link)} cor="azul-claro" hover="escuro" rotuloPendente={a11y.pendente} />
+        <Botao texto={d.portal.botao.texto} href={href(d.portal.botao.link)} cor="azul-claro" hover="escuro" peso="medio" class="botao--cta botao--letra-preta" rotuloPendente={a11y.pendente} />
       </div>
       <Animacao class="home-portal__video" nome="home-portal" descricao={d.portal.animacao.descricao} largura={1170} {...anim} />
     </div>
@@ -128,7 +128,7 @@ const estiloLogo = (arquivo: string) => {
       <div class="home-mensagem__texto">
         <h2 class="titulo" set:html={formatar(d.mensagem.titulo)} />
         <p class="texto" set:html={formatar(d.mensagem.texto)} />
-        <Botao texto={d.mensagem.botao.texto} href={href(d.mensagem.botao.link)} cor="escuro" hover="verde" rotuloPendente={a11y.pendente} />
+        <Botao texto={d.mensagem.botao.texto} href={href(d.mensagem.botao.link)} cor="escuro" hover="verde" peso="medio" class="botao--cta" rotuloPendente={a11y.pendente} />
       </div>
       <Animacao class="home-mensagem__video" nome="home-mensagem" descricao={d.mensagem.animacao.descricao} largura={1000} {...anim} />
     </div>
@@ -136,7 +136,7 @@ const estiloLogo = (arquivo: string) => {
 
   <section class="saude">
     <div class="saude__foto">
-      <Foto arquivo={d.saude_mental.imagem.arquivo} descricao={d.saude_mental.imagem.descricao} sizes="(max-width: 1199px) 100vw, 1493px" />
+      <Foto arquivo={d.saude_mental.imagem.arquivo} descricao={d.saude_mental.imagem.descricao} sizes="(max-width: 662px) 663px, (max-width: 1199px) 100vw, 1493px" /> {/* no celular a foto tem 420px de altura e é recortada: ~663px de largura */}
     </div>
     <div class="saude__painel">
       <p class="etiqueta">{d.saude_mental.etiqueta}</p>
@@ -161,6 +161,7 @@ const estiloLogo = (arquivo: string) => {
         <Botao texto={d.parceiros.botao.texto} href={href(d.parceiros.botao.link)} cor="azul-claro" hover="escuro" rotuloPendente={a11y.pendente} />
       </div>
     </div>
+    <div class="letreiros" data-letreiros>
     {[false, true].map((reverso) => (
       <div class:list={['letreiro', reverso && 'letreiro--reverso']} role={reverso ? undefined : 'list'} aria-hidden={reverso ? 'true' : undefined}>
         <div class="letreiro__faixa">
@@ -174,6 +175,12 @@ const estiloLogo = (arquivo: string) => {
         </div>
       </div>
     ))}
+      {/* Botão de pausa do letreiro (acessibilidade: movimento automático precisa poder ser parado), no mesmo estilo do botão das animações */}
+      <button type="button" class="letreiros__controle tocando" aria-label={a11y.pausar_animacao} data-rotulo-pausar={a11y.pausar_animacao} data-rotulo-tocar={a11y.tocar_animacao} data-letreiros-controle>
+        <svg class="icone-pausar" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1" /><rect x="9.5" y="2" width="3.5" height="12" rx="1" /></svg>
+        <svg class="icone-tocar" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11a.5.5 0 0 0 .77.42l8.5-5.5a.5.5 0 0 0 0-.84l-8.5-5.5A.5.5 0 0 0 4 2.5z" /></svg>
+      </button>
+    </div>
   </section>
 
   <section class="secao home-transparencia">
@@ -194,6 +201,18 @@ const estiloLogo = (arquivo: string) => {
 
   <CtaFinal idioma={idioma} comum={comum} />
 </Base>
+
+<script>
+  /* Pausar / continuar o letreiro de logos */
+  document.querySelectorAll<HTMLElement>('[data-letreiros]').forEach((caixa) => {
+    const botao = caixa.querySelector<HTMLButtonElement>('[data-letreiros-controle]');
+    botao?.addEventListener('click', () => {
+      const pausado = caixa.classList.toggle('letreiros--pausado');
+      botao.classList.toggle('tocando', !pausado);
+      botao.setAttribute('aria-label', (pausado ? botao.dataset.rotuloTocar : botao.dataset.rotuloPausar) ?? '');
+    });
+  });
+</script>
 
 <style>
   /* 1. Abertura */
@@ -228,7 +247,8 @@ const estiloLogo = (arquivo: string) => {
   .desafio__texto .texto { margin-top: 98px; line-height: 1.5; }
 
   /* 3. Transformamos */
-  .transformamos { background: var(--cor-azul-claro-fundo); padding-top: 50px; padding-bottom: 153px; }
+  /* fica por cima da animação do Portal, que começa 22px acima da seção dela: no Figma a seção corta a animação e a borda fica reta */
+  .transformamos { background: var(--cor-azul-claro-fundo); padding-top: 50px; padding-bottom: 153px; position: relative; z-index: 1; }
   .transformamos > .conteiner > .titulo { max-width: 973px; margin: 0 auto; }
   .grade-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 21px; margin-top: 102px; }
   .bloco { border-radius: var(--canto-cartao-grande); height: 429px; padding: 64px 72px 0; display: flex; flex-direction: column; justify-content: flex-start; }
@@ -245,7 +265,8 @@ const estiloLogo = (arquivo: string) => {
   .composto--home-vida-salva :global(.composto__foto) { left: 0.08%; top: 0.15%; width: 99.81%; }
   .bloco--escuro p { font-size: var(--tamanho-extra-8); line-height: 1; color: var(--cor-azul-claro); white-space: pre-line; }
   .bloco .etiqueta + .titulo { margin-top: 34px; }
-  .bloco .titulo + .texto { margin-top: 34px; line-height: 1.5; }
+  .bloco .titulo + .texto { margin-top: 34px; line-height: 1.5; max-width: 631px; } /* largura da caixa de texto do Figma (quebras de linha iguais) */
+  .bloco--sus .titulo + .texto { max-width: 630px; }
   .bloco--sus { padding-top: 48px; }
   .bloco--sus .titulo, .bloco--sus .texto { margin-top: 38px !important; }
 
@@ -262,6 +283,10 @@ const estiloLogo = (arquivo: string) => {
   .produto h2 { margin-top: 34px; font-size: var(--tamanho-titulo); line-height: 1.086; color: var(--cor-preto); }
   .produto .texto { margin-top: 38px; line-height: 1.5; color: var(--cor-preto); }
   .produto :global(.botao) { margin-top: 62px; }
+  /* Figma (componente BOTAO/CTA, 494:7021 e 494:6810): 197px de largura, letra de 19.27px com peso médio;
+     no Portal a letra é preta sobre o azul-claro */
+  .home-portal :global(.botao--cta), .home-mensagem :global(.botao--cta) { min-width: 197px; font-size: var(--tamanho-botao-cta); }
+  .produto :global(.botao--letra-preta) { --letra: var(--cor-preto); }
   .divisoria { display: block; margin: 0 auto 12px; height: auto; }
   .divisoria--1 { width: 1196px; margin-left: 188px; }
   .divisoria--2 { width: 894px; margin-left: 399px; margin-top: 12px; }
@@ -292,7 +317,7 @@ const estiloLogo = (arquivo: string) => {
   .saude__painel :global(.saude__formas) { margin-top: auto; width: 542px; max-width: 100%; height: auto; }
   .saude__depoimento { position: absolute; left: 124px; bottom: 77px; width: 840px; max-width: calc(100% - 40px); background: var(--cor-branco); border-radius: var(--canto-cartao); padding: 44px 40px; }
   .assinatura { display: flex; align-items: flex-end; gap: 27px; margin-top: 34px; font-size: var(--tamanho-assinatura); line-height: 1.39; }
-  .assinatura span { max-width: 530px; }
+  .assinatura span { max-width: 501px; font-size: var(--tamanho-assinatura-home); line-height: 25px; } /* caixa de 501px do Figma (364:3360) */
   .assinatura :global(img) { width: 84px; height: 84px; flex: none; object-fit: cover; }
   .assinatura :global(picture) { flex: none; }
 
@@ -304,7 +329,24 @@ const estiloLogo = (arquivo: string) => {
   .letreiro__faixa > div { flex: none; width: calc(var(--l) * var(--k)); height: calc(var(--a) * var(--k)); margin: calc(var(--y) * var(--k)) calc(var(--g) * var(--k)) 0 0; }
   .letreiro__faixa :global(picture), .letreiro__faixa :global(img) { display: block; width: 100%; height: 100%; object-fit: contain; }
   .letreiro--reverso .letreiro__faixa { transform: translateX(calc(-50% - 382px * var(--k))); animation-name: letreiro-reverso; }
-  .letreiro:hover .letreiro__faixa { animation-play-state: paused; }
+  .letreiro:hover .letreiro__faixa, .letreiros--pausado .letreiro__faixa { animation-play-state: paused; }
+  .letreiros { position: relative; }
+  /* mesmo estilo do botão de pausa das animações (Animacao.astro) */
+  .letreiros__controle {
+    position: absolute; right: 12px; bottom: 0; z-index: 3;
+    width: 36px; height: 36px; border-radius: 50%; border: 0; cursor: pointer;
+    display: grid; place-items: center;
+    background: var(--cor-fundo-cabecalho); color: var(--cor-azul-escuro);
+    box-shadow: 0 2px 10px var(--cor-sombra);
+    opacity: 0.75; transition: opacity var(--tempo-transicao);
+  }
+  .letreiros__controle:hover, .letreiros__controle:focus-visible { opacity: 1; }
+  .letreiros__controle svg { width: 14px; height: 14px; fill: currentColor; }
+  .letreiros__controle .icone-pausar { display: none; }
+  .letreiros__controle.tocando .icone-pausar { display: block; }
+  .letreiros__controle.tocando .icone-tocar { display: none; }
+  /* quem pede "menos movimento" já vê o letreiro parado: o botão não é necessário */
+  @media (prefers-reduced-motion: reduce) { .letreiros__controle { display: none; } }
   @keyframes letreiro { from { transform: translateX(calc(-192px * var(--k))); } to { transform: translateX(calc(-50% - 192px * var(--k))); } }
   @keyframes letreiro-reverso { from { transform: translateX(calc(-50% - 382px * var(--k))); } to { transform: translateX(calc(-382px * var(--k))); } }
 
@@ -318,6 +360,17 @@ const estiloLogo = (arquivo: string) => {
   .composto--transparencia :global(.composto__forma) { position: absolute; left: 0; top: 13.15%; width: 81.25%; }
   .composto--transparencia :global(.composto__foto) { left: 0; top: 0; width: 81.25%; }
   .composto--transparencia :global(.composto__simbolo) { left: 65.34%; top: 56.92%; width: 34.66%; }
+
+  /* Computador: posições fixas do Figma (364:3351 / 494:6555) na seção de saúde mental, iguais nos dois idiomas:
+     texto a 330px do topo, botão a 549px, cartão do depoimento de 320px a 549px do topo.
+     Em inglês o título tem 3 linhas e o texto fica quase encostado nele, como no Figma. */
+  @media (min-width: 1200px) {
+    .saude__painel h2 { min-height: 178px; }
+    .saude__painel .texto { margin-top: 0; min-height: 219px; }
+    .saude__painel :global(.botao) { margin-top: 0; }
+    .saude__depoimento { min-height: 320px; display: flex; flex-direction: column; }
+    .saude__depoimento .assinatura { margin-top: auto; padding-top: 34px; }
+  }
 
   /* CELULAR E TABLET */
   @media (max-width: 1199px) {
@@ -370,5 +423,7 @@ const estiloLogo = (arquivo: string) => {
     .bloco--escuro { flex-direction: column; align-items: flex-start; }
     .bloco--escuro .composto { width: 60%; }
     .assinatura { flex-direction: column; align-items: flex-start; gap: 16px; }
+    /* "Acesse nossos relatórios de impacto →" não cabe numa linha a 375px: quebra em duas linhas equilibradas e legíveis */
+    .transparencia :global(.botao) { line-height: 1.25; text-wrap: balance; }
   }
 </style>

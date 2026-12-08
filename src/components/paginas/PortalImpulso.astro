@@ -102,6 +102,12 @@ const recursos = [
   /* Figma: texto corrido de 22px com 30px de altura de linha */
   @media (min-width: 1200px) {
     .hero .texto, .recurso .texto, .gestao__tags { line-height: 30px; }
+    /* Figma EN: o título de "Cuidado ativo" tem 2 linhas (3 no PT), mas o texto e o botão ficam nas mesmas
+       posições do PT; reservar a altura de 3 linhas mantém as posições nos dois idiomas */
+    .recurso h2 { min-height: 174px; }
+    /* Figma EN: "Results in plain sight for management" tem 3 linhas e a lista começa logo abaixo, na mesma
+       altura do PT (quadro de 552px nos dois idiomas): o título reserva só 2 linhas */
+    .gestao__texto h2 { height: 116px; }
   }
 
   @media (max-width: 1199px) {

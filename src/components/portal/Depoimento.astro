@@ -16,8 +16,9 @@ interface Props {
 }
 const { depoimento: d, tema } = Astro.props;
 ---
+{/* sizes: no celular a foto tem 360px de altura e é recortada (cover), então aparece com ~821px de largura */}
 <div class:list={['depoimento', `depoimento--${tema}`]}>
-  <Foto class="depoimento__foto" arquivo={d.foto.arquivo} descricao={d.foto.descricao} sizes="100vw" />
+  <Foto class="depoimento__foto" arquivo={d.foto.arquivo} descricao={d.foto.descricao} sizes="(max-width: 820px) 821px, 100vw" />
   <div class="depoimento__gradiente" aria-hidden="true"></div>
   <div class="depoimento__conteudo">
     <p class="etiqueta etiqueta--forte">{d.etiqueta}</p>
