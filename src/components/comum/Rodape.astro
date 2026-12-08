@@ -83,13 +83,14 @@ const pend = comum.acessibilidade.pendente;
   .rodape { background: var(--cor-azul-escuro); color: var(--cor-branco); position: relative; overflow: hidden; }
   .rodape__conteudo { max-width: var(--largura-maxima); margin: 0 auto; padding: 93px var(--margem-lateral) 50px; position: relative; }
   .rodape__topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; }
+  .rodape__logo { margin-top: 11px; }
   .rodape__logo img { width: 391px; height: auto; }
   .rodape__formas { display: flex; gap: 4px; }
   .forma { width: 68px; height: 69px; transition: transform 0.5s ease-in-out, background-color 0.5s ease-in-out; }
   .forma--gira:hover { transform: rotate(90deg); }
   .forma-circulo { display: block; border-radius: 50%; background: var(--cor-azul); }
   .forma-circulo:hover { background: var(--cor-laranja); }
-  .rodape__meio { display: grid; grid-template-columns: 369px 1fr; gap: 55px; margin-top: 103px; }
+  .rodape__meio { display: grid; grid-template-columns: 369px 1fr; gap: 55px; margin-top: 92px; }
   .rodape__sobre { font-size: var(--tamanho-texto); line-height: 30px; color: var(--cor-branco-60); }
   .rodape__menu { display: flex; justify-content: space-between; gap: 35px; font-size: var(--tamanho-rodape-links); }
   .rodape__titulo { font-weight: var(--peso-medio); line-height: 1.2; margin-bottom: 9px; }
@@ -101,8 +102,9 @@ const pend = comum.acessibilidade.pendente;
   .rodape__redes ul { display: flex; gap: 19px; margin-top: 25px; }
   .rodape__redes li > * { display: block; }
   .rodape__redes img { width: 33px; height: 33px; }
-  .rodape__base { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 70px; gap: 30px; }
-  .rodape__frase { font-size: var(--tamanho-rodape-frase); line-height: 1.23; color: var(--cor-azul-assinatura); max-width: 490px; }
+  /* Medidas do Figma (364:2406): selos começam 197px abaixo do menu e a frase 23px abaixo dos selos */
+  .rodape__base { display: flex; justify-content: space-between; align-items: flex-start; margin-top: 195px; gap: 30px; }
+  .rodape__frase { font-size: var(--tamanho-rodape-frase); line-height: 1.23; color: var(--cor-azul-assinatura); max-width: 490px; margin-top: 23px; }
   .rodape__selos { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 16px 20px; max-width: 639px; }
   .rodape__selos :global(img) { height: auto; max-height: 72px; width: auto; }
   .rodape__legal { display: flex; justify-content: space-between; margin-top: 42px; font-size: var(--tamanho-rodape-legal); letter-spacing: 0.1em; text-transform: uppercase; gap: 20px; }
@@ -114,7 +116,9 @@ const pend = comum.acessibilidade.pendente;
     .rodape__logo img { width: 260px; }
     .rodape__meio { grid-template-columns: 1fr; margin-top: 48px; }
     .rodape__menu { flex-wrap: wrap; justify-content: flex-start; gap: 32px 48px; }
-    .rodape__base { flex-direction: column; align-items: flex-start; }
+    .rodape__base { flex-direction: column; align-items: flex-start; margin-top: 64px; }
+    .rodape__frase { margin-top: 0; }
+    .rodape__logo { margin-top: 0; }
     .rodape__selos { justify-content: flex-start; }
   }
 </style>
