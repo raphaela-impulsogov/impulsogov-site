@@ -134,7 +134,7 @@ const valores = [
 </Base>
 
 <style>
-  .hero { display: grid; grid-template-columns: 623px 793px; justify-content: space-between; align-items: start; padding-top: 123px; padding-bottom: 80px; }
+  .hero { display: grid; grid-template-columns: 623px 793px; justify-content: space-between; align-items: start; padding-top: 123px; padding-bottom: 124px; }
   .hero h1 { line-height: 1.05; }
   .hero .texto { margin-top: 56px; max-width: 608px; }
   .hero__botoes { display: flex; flex-wrap: wrap; gap: 19px; margin-top: 75px; }
@@ -142,7 +142,7 @@ const valores = [
   .hero__imagem::before { content: ''; position: absolute; left: -48px; right: 34px; top: 42px; bottom: 0; border-radius: var(--canto-cartao); background: linear-gradient(199deg, transparent 62%, var(--cor-azul) 188%); }
   .hero__imagem :global(img) { position: relative; border-radius: var(--canto-cartao); }
 
-  .linha-tempo { background: var(--cor-azul-escuro); color: var(--cor-branco); padding-bottom: 0; }
+  .linha-tempo { background: var(--cor-azul-escuro); color: var(--cor-branco); padding-top: 126px; padding-bottom: 0; }
   .linha-tempo__topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; }
   .linha-tempo__topo h2 { max-width: 962px; line-height: 1.2; }
   .linha-tempo__topo :global(img) { width: 196px; height: auto; flex: none; }
@@ -196,7 +196,7 @@ const valores = [
   .faixa-diretoria h3 { font-size: var(--tamanho-extra-7); line-height: 1.2; }
   .faixa-diretoria :global(img) { width: 93px; height: auto; }
   .diretoria__grade { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 25px; }
-  .time { display: grid; grid-template-columns: repeat(5, 1fr); gap: 44px 47px; padding-top: var(--espaco-secao); }
+  .time { display: grid; grid-template-columns: repeat(5, 1fr); gap: 44px 47px; padding-top: 80px; }
   .time__titulo { grid-row: span 2; background: var(--cor-azul-claro-fundo); border-radius: 16px; padding: 43px 42px; font-size: var(--tamanho-extra-7); line-height: 1.07; min-height: 224px; }
   .time__lista { display: contents; }
   .membro { display: flex; gap: 13px; align-items: flex-start; }
@@ -214,7 +214,9 @@ const valores = [
 
   @media (max-width: 1199px) {
     .hero, .vagas { grid-template-columns: 1fr; gap: 48px; }
-    .hero { padding-top: 56px; }
+    .hero { padding-top: 56px; padding-bottom: 64px; }
+    .linha-tempo { padding-top: var(--espaco-secao); }
+    .time { padding-top: 48px; }
     .hero__imagem::before { left: -12px; right: 12px; }
     .linha-tempo__topo :global(img) { width: 120px; }
     /* Celular e tablet: linha do tempo vertical, com um ponto na cor de cada ano */
@@ -249,6 +251,11 @@ const valores = [
     .linha-tempo__topo { flex-direction: column-reverse; }
     .valores__grade, .diretoria__grade, .conselho__grade { grid-template-columns: 1fr; }
     .premios__lista { grid-template-columns: repeat(2, minmax(0, 150px)); }
-    .time { grid-template-columns: 1fr; }
+    /* Time no celular: 2 colunas, foto em cima do nome, para a lista não ficar enorme */
+    .time { grid-template-columns: 1fr 1fr; gap: 28px 16px; }
+    .membro { flex-direction: column; gap: 10px; }
+    .membro :global(img) { width: 72px; height: 72px; }
+    .membro strong { margin-top: 0; }
+    .conselho__forma { display: none; }
   }
 </style>
