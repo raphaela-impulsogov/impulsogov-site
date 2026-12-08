@@ -3,6 +3,8 @@
  * Os vídeos ficam em public/animacoes/<idioma>/<nome>.mp4 e .webm.
  * Se não existir a versão em inglês, usa a versão em português.
  * - Só começa a tocar quando aparece na tela (economiza internet).
+ * - A imagem parada (poster) só é baixada quando o vídeo está perto de aparecer,
+ *   e no celular vem numa versão menor (deixa a página abrir mais rápido).
  * - Quem ativou "reduzir movimento" no sistema vê só a imagem parada (poster).
  * - Tem um botão para pausar (exigência de acessibilidade). */
 import fs from 'node:fs';
@@ -37,6 +39,9 @@ const imagemPoster = nomePoster ? imagem(nomePoster) : undefined;
 const posterOtimizado = imagemPoster
   ? await getImage({ src: imagemPoster, format: 'webp', width: Math.min(imagemPoster.width, largura * 2), quality: 80 })
   : undefined;
+const posterPequeno = imagemPoster && imagemPoster.width > 900
+  ? await getImage({ src: imagemPoster, format: 'webp', width: 900, quality: 80 })
+  : posterOtimizado;
 const w = imagemPoster?.width;
 const h = imagemPoster?.height;
 ---
@@ -46,7 +51,8 @@ const h = imagemPoster?.height;
     loop
     playsinline
     preload="none"
-    poster={posterOtimizado?.src}
+    data-poster={posterOtimizado?.src}
+    data-poster-pequeno={posterPequeno?.src}
     width={w}
     height={h}
     aria-label={descricao}
@@ -76,6 +82,16 @@ const h = imagemPoster?.height;
       botao.classList.toggle('tocando', tocando);
       botao.setAttribute('aria-label', (tocando ? botao.dataset.rotuloPausar : botao.dataset.rotuloTocar) ?? '');
     };
+    // Poster: versão menor em telas pequenas; baixado só quando o vídeo se aproxima da tela.
+    const carregarPoster = () => {
+      if (video.poster) return;
+      const pequeno = window.innerWidth * window.devicePixelRatio <= 900;
+      const url = (pequeno ? video.dataset.posterPequeno : video.dataset.poster) || video.dataset.poster;
+      if (url) video.poster = url;
+    };
+    new IntersectionObserver((entradas, obs) => {
+      if (entradas[0].isIntersecting) { carregarPoster(); obs.disconnect(); }
+    }, { rootMargin: '800px 0px' }).observe(video);
     const tocar = () => {
       if (pausadoPeloUsuario || !visivel) return;
       video.play().catch(() => {}).finally(atualizarBotao);

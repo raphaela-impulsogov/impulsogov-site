@@ -7,7 +7,7 @@ export default defineConfig({
   site: URL_DO_SITE,
   trailingSlash: 'ignore',
   scopedStyleStrategy: 'class',
-  build: { format: 'directory' },
+  build: { format: 'directory', inlineStylesheets: 'always' }, // CSS dentro da página: abre mais rápido
   i18n: {
     defaultLocale: 'pt',
     locales: ['pt', 'en'],

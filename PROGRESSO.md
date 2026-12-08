@@ -21,12 +21,34 @@ Branch: `astro` · Versão antiga (HTML) continua intacta no `main`.
 - [x] README em linguagem simples.
 - [x] Conferência de links: 0 links internos quebrados, 0 âncoras quebradas, nenhuma GIF.
 
+- [x] Lighthouse no celular, nas 14 páginas, com `SITE_INDEXAVEL=true` (08/12/2026, servidor local simples, sem compressão — na Vercel tende a ser igual ou melhor):
+
+| Página | Velocidade | Acessibilidade | Boas práticas | Google (SEO) |
+|---|---|---|---|---|
+| / | 99 | 97 | 100 | 100 |
+| /portal-impulso/ | 99 | 96 | 100 | 100 |
+| /saude-mental/ | 100 | 96 | 100 | 100 |
+| /sobre-nos/ | 99 | 96 | 100 | 100 |
+| /apoie/ | 99 | 96 | 100 | 100 |
+| /transparencia/ | 99 | 96 | 100 | 100 |
+| 404 (PT) | 100 | 96 | 100 | 66* |
+| /en/ | 99 | 97 | 100 | 100 |
+| /en/portal-impulso/ | 99 | 96 | 100 | 100 |
+| /en/saude-mental/ | 99 | 96 | 100 | 100 |
+| /en/sobre-nos/ | 99 | 96 | 100 | 100 |
+| /en/apoie/ | 99 | 96 | 100 | 100 |
+| /en/transparencia/ | 99 | 96 | 100 | 100 |
+| 404 (EN) | 100 | 96 | 100 | 66* |
+
+  \* A página "não encontrada" pede de propósito para não aparecer no Google (é o correto); o Lighthouse desconta isso.
+  Acessibilidade 96–97: os pontos descontados são só cores do Figma abaixo do contraste recomendado, mantidas por decisão da Comunicação (botões laranja/azul médio, "Faça parte do impulso", Relatórios, "Seja um apoiador", destaque verde "Uma mensagem…" da Início, textos dos números do Portal).
+  Para chegar a 99 na Início e no Portal: CSS dentro da própria página e imagens paradas dos vídeos carregadas só quando o vídeo se aproxima da tela (versão menor no celular).
+
 ## Em andamento
 - [ ] Correções da 1ª rodada de revisão adversarial (abaixo).
 
 ## Falta
 - [ ] 2ª rodada de revisão adversarial, até não sobrar nada relevante.
-- [ ] Tabela Lighthouse (14 páginas, celular) com `SITE_INDEXAVEL=true`.
 - [ ] Fotos originais em alta que não estavam no Drive (o conector do Drive não baixa arquivos acima de 10 MB): Conselho (Paulo, Márcia, Moisés, Luana), card "Para municípios", logos Arapyaú, Vetor Brasil, Vital Strategies, CLP e Insper (de preferência SVG); se possível, capa do vídeo de Saúde Mental e 3ª foto de fundo da doação.
 - [ ] Para o time de tecnologia: a página "não encontrada" em inglês (`/en/404`) precisa de uma regra na hospedagem para aparecer em endereços `/en/...` inexistentes (sem ela, a Vercel mostra a 404 em português). Não configuramos a Vercel, por regra.
 
