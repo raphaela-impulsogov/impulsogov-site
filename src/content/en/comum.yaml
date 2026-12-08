@@ -1,0 +1,106 @@
+# ==========================================================
+# TEXTOS QUE APARECEM EM TODAS AS PÁGINAS (versão em inglês)
+# Faixa do topo, menu, rodapé, bloco "Faça parte do impulso" e página de erro.
+# Endereços em inglês começam com /en/ (ex.: /en/apoie).
+#
+# Como escrever links ("link:"):
+#   pagina:apoie            → outra página do site (portal-impulso, saude-mental, sobre-nos, apoie, transparencia, home)
+#   pagina:apoie#doacao     → um ponto específico de outra página
+#   https://...             → site externo
+#   (vazio)                 → link ainda pendente: aparece em amarelo no site
+# Marcações nos textos: **negrito**  e  [azul]palavras coloridas[/azul]
+# Linhas marcadas com "TRADUÇÃO PROVISÓRIA (não está no Figma)" foram traduzidas
+# sem texto em inglês no Figma: revisar.
+# ==========================================================
+
+nome_do_site: ImpulsoGov
+
+faixa_topo:
+  # No Figma em inglês a frase inteira é sublinhada; aqui "Download" fica no destaque e o resto no texto.
+  destaque: Download
+  texto: the 2025 Annual Activity Report now and explore the real data and stories behind our impact on Brazil's public healthcare system
+  link: pagina:transparencia#relatorios
+
+menu:
+  solucoes: Solutions
+  portal: Portal Impulso
+  saude_mental: Saúde Mental
+  sobre: About us
+  apoie: Support
+  transparencia: Transparency
+  contato: Contact
+  rotulo: Main menu # TRADUÇÃO PROVISÓRIA (não está no Figma)
+  abrir_menu: Open menu # TRADUÇÃO PROVISÓRIA (não está no Figma)
+  inicio: ImpulsoGov, home page # TRADUÇÃO PROVISÓRIA (não está no Figma)
+
+idioma:
+  este: English
+  outro: Português
+  rotulo: Choose language # TRADUÇÃO PROVISÓRIA (não está no Figma)
+
+acessibilidade:
+  pular_conteudo: Skip to content # TRADUÇÃO PROVISÓRIA (não está no Figma)
+  pausar_animacao: Pause animation # TRADUÇÃO PROVISÓRIA (não está no Figma)
+  tocar_animacao: Play animation # TRADUÇÃO PROVISÓRIA (não está no Figma)
+  pendente: "Pending:" # TRADUÇÃO PROVISÓRIA (não está no Figma)
+
+rodape:
+  sobre: ImpulsoGov is a nonprofit public health innovation organization. We develop data-driven technology solutions and implementation strategies to expand access to care in Brazil's public healthcare system.
+  colunas:
+    - titulo: Solutions
+      itens:
+        - { texto: Portal Impulso, link: "pagina:portal-impulso" }
+        - { texto: Saúde Mental, link: "pagina:saude-mental" }
+    - titulo: About Us
+      link: pagina:sobre-nos
+      itens:
+        - { texto: Our story, link: "pagina:sobre-nos#historia" }
+        - { texto: ImpulsoGov, link: "pagina:sobre-nos" }
+        - { texto: Join the team, link: "pagina:sobre-nos#vagas" }
+    - titulo: Transparency
+      link: pagina:transparencia
+      itens:
+        - { texto: Annual Reports, link: "pagina:transparencia#relatorios" }
+        - { texto: Governance and ethics, link: "pagina:transparencia#documentos" }
+    - titulo: Contact
+      id: contato
+      itens:
+        - { texto: Contact us, link: }
+        - { texto: Ombudsman, link: }
+        - { texto: Funders and partners, link: }
+        - { texto: Public health managers, link: }
+        - { texto: Press office, link: }
+  redes_titulo: Follow our work
+  redes:
+    - { nome: YouTube, icone: youtube, link: }
+    - { nome: LinkedIn, icone: linkedin, link: }
+    - { nome: Instagram, icone: instagram, link: }
+  frase: From data to care, right on time.
+  selos: []
+  direitos: © 2026 IMPULSOGOV
+  legais:
+    - { texto: Terms of Use, link: }
+    - { texto: Privacy Policy, link: }
+
+cta_final:
+  titulo_destaque: Be part of Impulso.
+  titulo: |-
+    Each one
+    in their own way.
+  texto: If you are a health manager, bring our solutions to your municipality. If you want to invest in a stronger public healthcare system, become our partner. Get in touch and start being part of it.
+  municipio:
+    texto: Become a partner municipality →
+    link:
+    imagem: { arquivo: comum/cta-municipio, descricao: "" }
+  apoiador:
+    texto: Become a supporter →
+    link: pagina:apoie
+    imagem: { arquivo: comum/cta-apoiador, descricao: "" }
+
+pagina_404:
+  seo:
+    titulo: Page not found | ImpulsoGov # TRADUÇÃO PROVISÓRIA (não está no Figma)
+    descricao: The page you were looking for does not exist or has moved. # TRADUÇÃO PROVISÓRIA (não está no Figma)
+  titulo: Page not found # TRADUÇÃO PROVISÓRIA (não está no Figma)
+  texto: The page you were looking for does not exist or has moved. # TRADUÇÃO PROVISÓRIA (não está no Figma)
+  botao: { texto: Back to the home page →, link: "pagina:home" } # TRADUÇÃO PROVISÓRIA (não está no Figma)

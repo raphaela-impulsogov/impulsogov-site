@@ -29,8 +29,8 @@ historia:
     - { ano: "2022", texto: Expansão para mais de 100 municípios parceiros. Início da parceria com o Conselho Nacional das Secretarias Municipais de Saúde. Seleção para programa de matchfunding do BNDES }
     - { ano: "2023", texto: Mais de 200 municípios alcançados. Início da frente Saúde Mental por ImpulsoGov. }
     - { ano: "2024", texto: "Mais de 330 municípios já alcançados. " }
-    - { ano: "2025", texto: Mais de 410 municípios já apoiados. US$ 9,1 milhões em apoio filantrópico acumulado. Início da parceria com o Ministério da Saúde. }
-    - { ano: "2026", texto: Lançamento do Portal Impulso, reunindo as soluções digitais. }
+    - { ano: "2025", texto: "Mais de 410 municípios já apoiados. US$ 9,1 milhões em apoio filantrópico acumulado. Início da parceria com o Ministério da Saúde." }
+    - { ano: "2026", texto: "Lançamento do Portal Impulso, reunindo as soluções digitais." }
 
 # 3. Prêmios
 premios:

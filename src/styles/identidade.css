@@ -53,6 +53,7 @@
   --tamanho-destaque: clamp(44px, 5.2vw, 90px);      /* títulos de abertura */
   --tamanho-numero: clamp(52px, 5.25vw, 90.8px);     /* +420, 4M, 4x */
   --tamanho-ano: clamp(44px, 4.17vw, 72px);          /* anos da linha do tempo */
+  --tamanho-ano-celular: 48px;                        /* anos da linha do tempo no celular */
   --tamanho-titulo-grande: clamp(38px, 3.82vw, 66px);
   --tamanho-titulo: clamp(32px, 3.36vw, 58px);       /* títulos de seção */
   --tamanho-titulo-menor: clamp(28px, 2.9vw, 50px);

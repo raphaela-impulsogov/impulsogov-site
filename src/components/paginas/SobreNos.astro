@@ -6,7 +6,7 @@ import Base from '../../layouts/Base.astro';
 import Botao from '../comum/Botao.astro';
 import Foto from '../comum/Foto.astro';
 import CartaoPessoa from '../sobre/CartaoPessoa.astro';
-import { imagem } from '../../lib/imagens';
+import { imagem, existeImagem } from '../../lib/imagens';
 import { formatar } from '../../lib/texto';
 import { resolverLink, type Idioma } from '../../lib/idiomas';
 interface Props { idioma: Idioma }
@@ -14,11 +14,17 @@ const { idioma } = Astro.props;
 const comum = (await getEntry('comum', `${idioma}/comum`))!.data;
 const d = (await getEntry('sobre-nos', `${idioma}/sobre-nos`))!.data;
 const pend = comum.acessibilidade.pendente;
-// Linha do tempo: anos ímpares em cima, pares embaixo (como no Figma). Cores fixas por ano, como no Figma.
+// Linha do tempo (computador): 2019/2021/2023/2025 em cima e os pares embaixo, como no Figma. Cores fixas por ano, como no Figma.
 const coresAnos = ['azul-claro', 'laranja', 'verde', 'azul', 'laranja', 'azul-claro', 'azul', 'verde'];
-const anos = d.historia.anos.map((a, i) => ({ ...a, cor: coresAnos[i] }));
-const cima = anos.filter((_, i) => i % 2 === 0);
-const baixo = anos.filter((_, i) => i % 2 === 1);
+// Largura do texto de cada ano no Figma (px no layout de 1728)
+const largurasAnos = [265, 250, 354, 379, 335, 251, 382, 244];
+const anos = d.historia.anos.map((a, i) => ({ ...a, cor: coresAnos[i], largura: largurasAnos[i] }));
+// Prêmios: posição de cada círculo (x, y) e largura do logo dentro dele, como no Figma (desktop)
+const posPremios = [
+  { x: 509, y: 10, logo: 201 }, { x: 151, y: 247, logo: 200 }, { x: 433, y: 637, logo: 184 },
+  { x: 1013, y: 610, logo: 150 }, { x: 1327, y: 463, logo: 195 }, { x: 1113, y: 0, logo: 150 },
+];
+const temTrilha = existeImagem('comum/premios-trilha');
 const valores = [
   { cor: 'escuro', forma: 'comum/valor-impactamos' },
   { cor: 'claro', forma: 'comum/valor-crescemos' },
@@ -48,19 +54,19 @@ const valores = [
         <Image src={imagem('comum/simbolo-azul-escuro')} alt="" />
       </div>
       <ol class="anos">
-        {cima.map((a) => <li class="ano ano--cima"><strong class={`destaque-${a.cor}`}>{a.ano}</strong><p>{a.texto}</p></li>)}
+        {anos.map((a, i) => <li class={`ano ano--${i + 1}`} style={`--largura: ${a.largura}px; --cor-ano: var(--cor-${a.cor})`}><strong class={`destaque-${a.cor}`}>{a.ano}</strong><p>{a.texto}</p></li>)}
         <li class="anos__linha" aria-hidden="true"><Image src={imagem('comum/linha-do-tempo')} alt="" /></li>
-        {baixo.map((a) => <li class="ano ano--baixo"><strong class={`destaque-${a.cor}`}>{a.ano}</strong><p>{a.texto}</p></li>)}
       </ol>
     </div>
     <div class="premios">
+      {temTrilha && <Image class="premios__trilha" src={imagem('comum/premios-trilha')} alt="" />}
       <div class="premios__texto">
         <p class="etiqueta">{d.premios.etiqueta}</p>
         <h2 set:html={formatar(d.premios.titulo)} />
         <p class="texto" set:html={formatar(d.premios.texto)} />
       </div>
       <ul class="premios__lista">
-        {d.premios.selos.map((s, i) => <li class={`premio premio--${i + 1}`}><Foto arquivo={s.arquivo} descricao={s.descricao} sizes="(max-width: 1199px) 30vw, 232px" /></li>)}
+        {d.premios.selos.map((s, i) => { const p = posPremios[i] ?? { x: 0, y: 0, logo: 180 }; return <li class="premio" style={`--x: ${p.x}px; --y: ${p.y}px; --logo: ${p.logo / 232 * 100}%`}><Foto arquivo={s.arquivo} descricao={s.descricao} sizes="(max-width: 1199px) 30vw, 201px" /></li>; })}
       </ul>
     </div>
   </section>
@@ -142,28 +148,25 @@ const valores = [
   .linha-tempo__topo :global(img) { width: 196px; height: auto; flex: none; }
 
   /* Linha do tempo: colunas posicionadas sobre as "hastes" da linha (medidas do Figma, em px do layout de 1728) */
-  .anos { display: grid; grid-template-columns: 114px 242px 114px 331px 114px 312px 114px 1fr; margin-top: 120px; row-gap: 30px; }
+  .anos { display: grid; grid-template-columns: 114px 242px 114px 331px 114px 312px 114px 1fr; margin-top: 187px; row-gap: 30px; }
   .ano strong { display: block; font-size: var(--tamanho-ano); font-weight: var(--peso-normal); line-height: 1; letter-spacing: -0.02em; }
-  .ano p { margin-top: 24px; line-height: 30px; max-width: 330px; padding-right: 24px; }
-  .ano--cima { grid-row: 1; align-self: start; }
-  .ano--cima:nth-child(1) { grid-column: 1 / 3; }
-  .ano--cima:nth-child(2) { grid-column: 3 / 5; }
-  .ano--cima:nth-child(3) { grid-column: 5 / 7; }
-  .ano--cima:nth-child(4) { grid-column: 7 / 9; }
+  .ano p { margin-top: 24px; line-height: 30px; max-width: var(--largura, 330px); }
+  /* Em cima: 2019, 2021, 2023, 2025. Embaixo: 2020, 2022, 2024, 2026 (ordem do HTML continua cronológica) */
+  .ano--1, .ano--3, .ano--5, .ano--7 { grid-row: 1; }
+  .ano--2, .ano--4, .ano--6, .ano--8 { grid-row: 3; }
+  .ano--1 { grid-column: 1 / 3; } .ano--3 { grid-column: 3 / 5; } .ano--5 { grid-column: 5 / 7; } .ano--7 { grid-column: 7 / 9; }
+  .ano--2 { grid-column: 2 / 4; } .ano--4 { grid-column: 4 / 6; } .ano--6 { grid-column: 6 / 8; } .ano--8 { grid-column: 8 / 9; }
   .anos__linha { grid-row: 2; grid-column: 1 / -1; margin-inline: calc(-1 * var(--margem-lateral)); }
   .anos__linha :global(img) { width: 100%; height: auto; }
-  .ano--baixo { grid-row: 3; }
-  .ano--baixo:nth-child(6) { grid-column: 2 / 4; }
-  .ano--baixo:nth-child(7) { grid-column: 4 / 6; }
-  .ano--baixo:nth-child(8) { grid-column: 6 / 8; }
-  .ano--baixo:nth-child(9) { grid-column: 8 / 9; }
 
-  .premios { position: relative; margin-top: 120px; padding-bottom: 120px; }
-  .premios__texto { text-align: center; max-width: 640px; margin: 0 auto; padding-inline: var(--margem-lateral); }
-  .premios__texto h2 { margin: 30px auto 0; font-size: var(--tamanho-extra-7); line-height: 1; max-width: 592px; }
-  .premios__texto .texto { margin: 34px auto 0; max-width: 568px; }
-  .premios__lista { display: grid; grid-template-columns: repeat(6, 1fr); gap: 32px; max-width: var(--largura-maxima); margin: 80px auto 0; padding-inline: var(--margem-lateral); }
-  .premio :global(img) { width: 100%; max-width: 232px; height: auto; margin: 0 auto; }
+  /* Prêmios: círculos espalhados em volta do texto, nas posições do Figma (área de 1728 × 869) */
+  .premios { position: relative; width: 1728px; height: 958px; margin: 87px auto 0; left: 50%; transform: translateX(-50%); }
+  .premios__trilha { position: absolute; left: 151px; top: 0; width: 1408px; height: auto; pointer-events: none; }
+  .premios__texto { position: absolute; left: 340px; top: 260px; width: 1006px; text-align: center; }
+  .premios__texto h2 { margin: 45px auto 0; font-size: var(--tamanho-extra-7); line-height: 1; max-width: 592px; }
+  .premios__texto .texto { margin: 44px auto 0; max-width: 568px; }
+  .premio { position: absolute; left: var(--x); top: var(--y); width: 232px; aspect-ratio: 1; border-radius: 50%; background: var(--cor-branco); display: grid; place-items: center; }
+  .premio :global(picture), .premio :global(img) { width: var(--logo); height: auto; }
 
   .valores { text-align: center; }
   .valores h2 { margin-top: 29px; font-size: var(--tamanho-extra-7); line-height: 1.48; }
@@ -214,12 +217,20 @@ const valores = [
     .hero { padding-top: 56px; }
     .hero__imagem::before { left: -12px; right: 12px; }
     .linha-tempo__topo :global(img) { width: 120px; }
-    .anos { grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 48px; }
-    .ano, .ano--cima, .ano--baixo { grid-row: auto !important; grid-column: auto !important; }
+    /* Celular e tablet: linha do tempo vertical, com um ponto na cor de cada ano */
+    .anos { display: flex; flex-direction: column; gap: 36px; margin-top: 48px; margin-left: 8px; padding-left: 28px; border-left: 2px solid var(--cor-azul); }
+    .ano { position: relative; }
+    .ano::before { content: ''; position: absolute; left: -36px; top: 0.45em; width: 14px; height: 14px; border-radius: 50%; background: var(--cor-ano); }
+    .ano strong { font-size: var(--tamanho-ano-celular); }
+    .ano p { margin-top: 12px; max-width: 520px; }
     .anos__linha { display: none; }
-    .ano p { padding-right: 0; }
-    .premios__lista { grid-template-columns: repeat(3, 1fr); margin-top: 40px; }
-    .premios { margin-top: 64px; padding-bottom: 64px; }
+    .premios { width: auto; height: auto; left: 0; transform: none; margin: 64px 0 0; padding: 0 var(--margem-lateral) 64px; }
+    .premios__trilha { display: none; }
+    .premios__texto { position: static; width: auto; max-width: 640px; margin: 0 auto; }
+    .premios__texto h2 { margin-top: 24px; }
+    .premios__texto .texto { margin-top: 24px; }
+    .premios__lista { display: grid; grid-template-columns: repeat(3, minmax(0, 160px)); justify-content: center; gap: 24px; margin-top: 40px; }
+    .premio { position: static; width: 100%; }
     .valores__grade, .diretoria__grade { grid-template-columns: 1fr 1fr; }
     /* Sem mouse: o texto dos valores fica sempre visível */
     .valor p { position: static; opacity: 1; margin-top: 16px; }
@@ -236,8 +247,8 @@ const valores = [
   }
   @media (max-width: 640px) {
     .linha-tempo__topo { flex-direction: column-reverse; }
-    .anos, .valores__grade, .diretoria__grade, .conselho__grade { grid-template-columns: 1fr; }
-    .premios__lista { grid-template-columns: 1fr 1fr; }
+    .valores__grade, .diretoria__grade, .conselho__grade { grid-template-columns: 1fr; }
+    .premios__lista { grid-template-columns: repeat(2, minmax(0, 150px)); }
     .time { grid-template-columns: 1fr; }
   }
 </style>

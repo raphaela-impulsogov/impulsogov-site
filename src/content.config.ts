@@ -6,20 +6,20 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 /** Botão ou link: texto + destino. Sem destino = pendente (amarelo). */
-export const botao = z.object({
+export const botao = z.strictObject({
   texto: z.string(),
   link: z.string().nullish(),
 });
 
 /** Imagem: nome do arquivo em src/assets/imagens (ex.: "comum/home-desafio") + descrição para quem não enxerga.
  *  Deixe "descricao" vazio ("") só para imagens puramente decorativas. */
-export const imagem = z.object({
+export const imagem = z.strictObject({
   arquivo: z.string(),
   descricao: z.string(),
 });
 
 /** Título e descrição que aparecem no Google e no compartilhamento. */
-export const seo = z.object({
+export const seo = z.strictObject({
   titulo: z.string(),
   descricao: z.string(),
   imagem_compartilhamento: z.string().optional(),
@@ -30,10 +30,10 @@ const pastaPorIdioma = (arquivo: string) =>
 
 const comum = defineCollection({
   loader: pastaPorIdioma('comum'),
-  schema: z.object({
+  schema: z.strictObject({
     nome_do_site: z.string(),
-    faixa_topo: z.object({ destaque: z.string(), texto: z.string(), link: z.string().nullish() }),
-    menu: z.object({
+    faixa_topo: z.strictObject({ destaque: z.string(), texto: z.string(), link: z.string().nullish() }),
+    menu: z.strictObject({
       solucoes: z.string(),
       portal: z.string(),
       saude_mental: z.string(),
@@ -45,17 +45,17 @@ const comum = defineCollection({
       abrir_menu: z.string(),
       inicio: z.string(),
     }),
-    idioma: z.object({ este: z.string(), outro: z.string(), rotulo: z.string() }),
-    acessibilidade: z.object({
+    idioma: z.strictObject({ este: z.string(), outro: z.string(), rotulo: z.string() }),
+    acessibilidade: z.strictObject({
       pular_conteudo: z.string(),
       pausar_animacao: z.string(),
       tocar_animacao: z.string(),
       pendente: z.string(),
     }),
-    rodape: z.object({
+    rodape: z.strictObject({
       sobre: z.string(),
       colunas: z.array(
-        z.object({
+        z.strictObject({
           titulo: z.string(),
           link: z.string().nullish(),
           id: z.string().optional(),
@@ -63,37 +63,37 @@ const comum = defineCollection({
         }),
       ),
       redes_titulo: z.string(),
-      redes: z.array(z.object({ nome: z.string(), icone: z.enum(['youtube', 'linkedin', 'instagram']), link: z.string().nullish() })),
+      redes: z.array(z.strictObject({ nome: z.string(), icone: z.enum(['youtube', 'linkedin', 'instagram']), link: z.string().nullish() })),
       frase: z.string(),
       selos: z.array(imagem),
       direitos: z.string(),
       legais: z.array(botao),
     }),
-    cta_final: z.object({
+    cta_final: z.strictObject({
       titulo_destaque: z.string(),
       titulo: z.string(),
       texto: z.string(),
       municipio: botao.extend({ imagem }),
       apoiador: botao.extend({ imagem }),
     }),
-    pagina_404: z.object({ seo, titulo: z.string(), texto: z.string(), botao }),
+    pagina_404: z.strictObject({ seo, titulo: z.string(), texto: z.string(), botao }),
   }),
 });
 
-const animacao = z.object({ descricao: z.string() });
-const pessoa = z.object({ nome: z.string(), descricao: z.string(), foto: imagem.optional() });
+const animacao = z.strictObject({ descricao: z.string() });
+const pessoa = z.strictObject({ nome: z.string(), descricao: z.string(), foto: imagem.optional() });
 
 const home = defineCollection({
   loader: pastaPorIdioma('home'),
-  schema: z.object({
+  schema: z.strictObject({
     seo,
-    hero: z.object({
+    hero: z.strictObject({
       titulo: z.string(),
       texto: z.string(),
-      numeros: z.array(z.object({ valor: z.string(), legenda: z.string() })),
+      numeros: z.array(z.strictObject({ valor: z.string(), legenda: z.string() })),
       animacao,
     }),
-    desafio: z.object({
+    desafio: z.strictObject({
       imagem,
       numero: z.string(),
       numero_legenda: z.string(),
@@ -101,16 +101,16 @@ const home = defineCollection({
       titulo: z.string(),
       texto: z.string(),
     }),
-    transformamos: z.object({
+    transformamos: z.strictObject({
       titulo: z.string(),
-      gestores: z.object({ etiqueta: z.string(), titulo: z.string(), texto: z.string() }),
-      destaques: z.array(z.object({ imagem, texto: z.string() })),
-      sus: z.object({ etiqueta: z.string(), titulo: z.string(), texto: z.string() }),
+      gestores: z.strictObject({ etiqueta: z.string(), titulo: z.string(), texto: z.string() }),
+      destaques: z.array(z.strictObject({ imagem, texto: z.string() })),
+      sus: z.strictObject({ etiqueta: z.string(), titulo: z.string(), texto: z.string() }),
     }),
-    portal: z.object({ marca: z.string(), titulo: z.string(), texto: z.string(), botao, animacao }),
-    apoie: z.object({ titulo: z.string(), texto: z.string(), botao, animacao }),
-    mensagem: z.object({ titulo: z.string(), texto: z.string(), botao, animacao }),
-    saude_mental: z.object({
+    portal: z.strictObject({ marca: z.string(), titulo: z.string(), texto: z.string(), botao, animacao }),
+    apoie: z.strictObject({ titulo: z.string(), texto: z.string(), botao, animacao }),
+    mensagem: z.strictObject({ titulo: z.string(), texto: z.string(), botao, animacao }),
+    saude_mental: z.strictObject({
       imagem,
       etiqueta: z.string(),
       titulo: z.string(),
@@ -119,26 +119,26 @@ const home = defineCollection({
       citacao: z.string(),
       autor: pessoa,
     }),
-    parceiros: z.object({ titulo: z.string(), botao, logos: z.array(imagem) }),
-    transparencia: z.object({ titulo: z.string(), botao, imagem }),
+    parceiros: z.strictObject({ titulo: z.string(), botao, logos: z.array(imagem) }),
+    transparencia: z.strictObject({ titulo: z.string(), botao, imagem }),
   }),
 });
 
-const caso = z.object({
+const caso = z.strictObject({
   etiqueta: z.string(),
   titulo: z.string(),
   texto: z.string(),
-  indicadores: z.array(z.object({ valor: z.string(), texto: z.string() })).length(3),
+  indicadores: z.array(z.strictObject({ valor: z.string(), texto: z.string() })).length(3),
   marca: imagem,
 });
-const depoimentoPortal = z.object({
+const depoimentoPortal = z.strictObject({
   etiqueta: z.string(),
   foto: imagem,
   citacao: z.string(),
-  autor: z.object({ nome: z.string(), descricao: z.string() }),
+  autor: z.strictObject({ nome: z.string(), descricao: z.string() }),
   resumo: z.string(),
 });
-const recurso = z.object({
+const recurso = z.strictObject({
   etiqueta: z.string(),
   titulo: z.string(),
   texto: z.string(),
@@ -150,16 +150,16 @@ const recurso = z.object({
 
 const portal = defineCollection({
   loader: pastaPorIdioma('portal-impulso'),
-  schema: z.object({
+  schema: z.strictObject({
     seo,
-    hero: z.object({ marca: z.string(), titulo: z.string(), texto: z.string(), animacao }),
+    hero: z.strictObject({ marca: z.string(), titulo: z.string(), texto: z.string(), animacao }),
     cuidado_ativo: recurso,
     mensagem: recurso,
-    gestao: z.object({ titulo: z.string(), itens: z.array(z.string()).length(3), animacao }),
+    gestao: z.strictObject({ titulo: z.string(), itens: z.array(z.string()).length(3), animacao }),
   }),
 });
 
-const depoimentoFoto = z.object({
+const depoimentoFoto = z.strictObject({
   etiqueta: z.string(),
   foto: imagem,
   citacao: z.string(),
@@ -168,90 +168,90 @@ const depoimentoFoto = z.object({
 
 const saudeMental = defineCollection({
   loader: pastaPorIdioma('saude-mental'),
-  schema: z.object({
+  schema: z.strictObject({
     seo,
-    hero: z.object({
+    hero: z.strictObject({
       marca: z.string(),
       titulo: z.string(),
       texto: z.string(),
       botao,
-      dado: z.object({ numero: z.string(), legenda: z.string() }),
+      dado: z.strictObject({ numero: z.string(), legenda: z.string() }),
       animacao,
     }),
-    video: z.object({
+    video: z.strictObject({
       titulo: z.string(),
       texto: z.string(),
       capa: imagem,
       link: z.string().nullish(),
       nota_pendente: z.string().optional(),
     }),
-    como_funciona: z.object({
+    como_funciona: z.strictObject({
       etiqueta: z.string(),
       titulo: z.string(),
-      caixas: z.array(z.object({ imagem, texto: z.string() })).length(3),
+      caixas: z.array(z.strictObject({ imagem, texto: z.string() })).length(3),
     }),
     depoimentos: z.array(depoimentoFoto).length(2),
   }),
 });
 
-const pessoaCard = z.object({ nome: z.string(), cargo: z.string(), foto: imagem, linkedin: z.string().nullish() });
+const pessoaCard = z.strictObject({ nome: z.string(), cargo: z.string(), foto: imagem, linkedin: z.string().nullish() });
 
 const sobreNos = defineCollection({
   loader: pastaPorIdioma('sobre-nos'),
-  schema: z.object({
+  schema: z.strictObject({
     seo,
-    hero: z.object({ titulo: z.string(), texto: z.string(), botoes: z.array(botao).length(2), imagem }),
-    historia: z.object({
+    hero: z.strictObject({ titulo: z.string(), texto: z.string(), botoes: z.array(botao).length(2), imagem }),
+    historia: z.strictObject({
       titulo: z.string(),
-      anos: z.array(z.object({ ano: z.string(), texto: z.string() })).length(8),
+      anos: z.array(z.strictObject({ ano: z.string(), texto: z.string() })).length(8),
     }),
-    premios: z.object({ etiqueta: z.string(), titulo: z.string(), texto: z.string(), selos: z.array(imagem) }),
-    valores: z.object({
+    premios: z.strictObject({ etiqueta: z.string(), titulo: z.string(), texto: z.string(), selos: z.array(imagem) }),
+    valores: z.strictObject({
       etiqueta: z.string(),
       titulo: z.string(),
-      itens: z.array(z.object({ titulo: z.string(), texto: z.string() })).length(4),
+      itens: z.array(z.strictObject({ titulo: z.string(), texto: z.string() })).length(4),
     }),
-    conselho: z.object({ etiqueta: z.string(), titulo: z.string(), pessoas: z.array(pessoaCard) }),
-    time: z.object({
+    conselho: z.strictObject({ etiqueta: z.string(), titulo: z.string(), pessoas: z.array(pessoaCard) }),
+    time: z.strictObject({
       etiqueta: z.string(),
       titulo: z.string(),
       texto: z.string(),
       diretoria_titulo: z.string(),
       diretoria: z.array(pessoaCard),
       time_titulo: z.string(),
-      membros: z.array(z.object({ nome: z.string(), cargo: z.string(), foto: z.string() })),
+      membros: z.array(z.strictObject({ nome: z.string(), cargo: z.string(), foto: z.string() })),
       linkedin_rotulo: z.string(),
     }),
-    vagas: z.object({ titulo: z.string(), texto: z.string(), botao, imagem }),
+    vagas: z.strictObject({ titulo: z.string(), texto: z.string(), botao, imagem }),
   }),
 });
 
 const apoie = defineCollection({
   loader: pastaPorIdioma('apoie'),
-  schema: z.object({
+  schema: z.strictObject({
     seo,
-    hero: z.object({
+    hero: z.strictObject({
       titulo: z.string(),
       texto: z.string(),
       video_capa: imagem,
       video_link: z.string().nullish(),
       nota_pendente: z.string().optional(),
     }),
-    numeros: z.object({ imagem, titulo: z.string(), textos: z.array(z.string()), botao }),
-    seja_apoiador: z.object({ titulo: z.string(), texto: z.string(), botao, imagem }),
-    parceiros: z.object({ etiqueta: z.string(), logos: z.array(imagem) }),
-    depoimentos: z.object({
+    numeros: z.strictObject({ imagem, titulo: z.string(), textos: z.array(z.string()), botao }),
+    seja_apoiador: z.strictObject({ titulo: z.string(), texto: z.string(), botao, imagem }),
+    parceiros: z.strictObject({ etiqueta: z.string(), logos: z.array(imagem) }),
+    depoimentos: z.strictObject({
       etiqueta: z.string(),
       anterior: z.string(),
       proximo: z.string(),
-      itens: z.array(z.object({ texto: z.string(), nome: z.string(), cargo: z.string(), logo: imagem.optional() })),
+      itens: z.array(z.strictObject({ texto: z.string(), nome: z.string(), cargo: z.string(), logo: imagem.optional() })),
     }),
-    parceria: z.object({ imagem, titulo: z.string(), texto: z.string(), botao }),
-    doacao: z.object({
+    parceria: z.strictObject({ imagem, titulo: z.string(), texto: z.string(), botao }),
+    doacao: z.strictObject({
       titulo: z.string(),
-      valores: z.array(z.object({ valor: z.string().nullish(), texto: z.string() })),
+      valores: z.array(z.strictObject({ valor: z.string().nullish(), texto: z.string() })),
       valor_pendente: z.string(),
-      pix: z.object({
+      pix: z.strictObject({
         instrucao: z.string(),
         ou: z.string(),
         botao: z.string(),
@@ -268,23 +268,23 @@ const apoie = defineCollection({
 
 const transparencia = defineCollection({
   loader: pastaPorIdioma('transparencia'),
-  schema: z.object({
+  schema: z.strictObject({
     seo,
-    hero: z.object({ titulo: z.string(), texto: z.string(), imagem }),
-    relatorios: z.object({
+    hero: z.strictObject({ titulo: z.string(), texto: z.string(), imagem }),
+    relatorios: z.strictObject({
       titulo: z.string(),
       texto: z.string(),
       animacao,
-      atual: z.object({ titulo: z.string(), botao }),
-      anteriores: z.array(z.object({ titulo: z.string(), links: z.array(botao) })),
+      atual: z.strictObject({ titulo: z.string(), botao }),
+      anteriores: z.array(z.strictObject({ titulo: z.string(), links: z.array(botao) })),
     }),
-    documentos: z.object({
+    documentos: z.strictObject({
       etiqueta: z.string(),
       ver_por_ano: z.string(),
       fechar: z.string(),
       baixar: z.string(),
       itens: z.array(
-        z.object({
+        z.strictObject({
           titulo: z.string(),
           /* documento único: link do arquivo (vazio = pendente) */
           link: z.string().nullish(),
@@ -295,7 +295,7 @@ const transparencia = defineCollection({
         }),
       ),
     }),
-    apoiadores: z.object({ etiqueta: z.string(), titulo: z.string(), logos: z.array(imagem) }),
+    apoiadores: z.strictObject({ etiqueta: z.string(), titulo: z.string(), logos: z.array(imagem) }),
   }),
 });
 

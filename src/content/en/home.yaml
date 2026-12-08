@@ -1,0 +1,133 @@
+# ==========================================================
+# PÁGINA INICIAL (HOME) — versão em inglês
+# Endereço: /en/
+# Para trocar um texto: altere só o que vem depois dos dois-pontos (ou as linhas recuadas abaixo de "|-").
+# Linhas recuadas abaixo de "|-" respeitam as quebras de linha do Figma.
+# Imagens: "arquivo" é o nome do arquivo em src/assets/imagens (sem a extensão);
+#          "descricao" é o texto lido por quem não enxerga a tela ("" = imagem decorativa).
+# Links: veja as instruções no topo de comum.yaml.
+# Linhas marcadas com "TRADUÇÃO PROVISÓRIA (não está no Figma)" foram traduzidas
+# sem texto em inglês no Figma: revisar.
+# ==========================================================
+
+seo:
+  titulo: ImpulsoGov | No life goes unseen by Brazil's public healthcare system # TRADUÇÃO PROVISÓRIA (não está no Figma)
+  descricao: ImpulsoGov is a nonprofit public health innovation organization. # TRADUÇÃO PROVISÓRIA (não está no Figma)
+
+# 1. Abertura
+hero:
+  titulo: No life goes unseen by the world's largest public healthcare system.
+  texto: We are a nonprofit public health innovation organization. We use data and technology to help municipalities strengthen primary care, the front door of Brazil's public healthcare system.
+  numeros:
+    - { valor: "+420", legenda: partner municipalities }
+    - { valor: 4M, legenda: people reached }
+    - { valor: 4x, legenda: more likely to get preventive exams }
+  animacao:
+    descricao: "Animation: health professional checking a patient's record on the computer" # TRADUÇÃO PROVISÓRIA (não está no Figma)
+
+# 2. O desafio
+desafio:
+  imagem: { arquivo: comum/home-desafio, descricao: "" }
+  numero: |-
+    170
+    million
+  numero_legenda: people depend exclusively on the public healthcare system
+  etiqueta: THE CHALLENGE
+  titulo: |-
+    The world's largest public healthcare system still doesn't reach those who need it most,
+    at the right time.
+  texto: ImpulsoGov develops digital products to identify who is behind on preventive exams and appointments and to create the conditions for health teams to reach these people in time.
+
+# 3. Transformamos dados em cuidado
+transformamos:
+  titulo: We turn data into care that leaves no one behind.
+  gestores:
+    etiqueta: for managers and municipalities
+    titulo: |-
+      What changes
+      day to day
+    texto: Data shows the health team where to act first. It organizes the routine, prioritizes active outreach and expands care without overloading those on the front line.
+  destaques:
+    - imagem: { arquivo: comum/home-atendimento, descricao: "" }
+      texto: 1 prevention visit every 10 min
+    - imagem: { arquivo: comum/home-vida-salva, descricao: "" }
+      texto: |-
+        1 life saved
+        every day
+  sus:
+    etiqueta: for funders and supporters
+    titulo: |-
+      What changes
+      in public healthcare
+    texto: Presence in 420 municipalities across 25 states. More than 4 million people followed up with support from our tools, with investment directed to where care has not yet reached.
+
+# 4. Portal Impulso
+portal:
+  marca: Portal Impulso
+  titulo: |-
+    Connected
+    to manage,
+    identify and act.
+  texto: Our digital solutions were built to work together. Each solves a specific challenge of Brazil's public healthcare system, and all connect in Portal Impulso.
+  botao: { texto: Learn more →, link: "pagina:portal-impulso" }
+  animacao:
+    descricao: "Animation: Portal Impulso screen with indicators and nominal lists" # TRADUÇÃO PROVISÓRIA (não está no Figma)
+
+# 5. Identifique. Apoie.
+apoie:
+  titulo: |-
+    Identify. Support.
+    Leaving no one  behind.
+  texto: Smart nominal search so no one falls off the radar. We identify who needs care before the problem gets worse.
+  botao: { texto: Learn more →, link: "pagina:portal-impulso#cuidado-ativo" }
+  animacao:
+    descricao: "Animation: nominal search with filters by line of care" # TRADUÇÃO PROVISÓRIA (não está no Figma)
+
+# 6. Uma mensagem no momento certo
+mensagem:
+  # No Figma em inglês o título inteiro está em verde (no português, só "Uma mensagem no momento certo").
+  titulo: |-
+    [verde]A message
+    at the right time can save a life.[/verde]
+  texto: Reminders for overdue exams and appointments, for the right person at the right time. Strengthening the bond between health team and patient starts with not letting care be forgotten.
+  botao: { texto: Learn more →, link: "pagina:portal-impulso#mensagem" }
+  animacao:
+    descricao: "Animation: exam reminder message sent via WhatsApp" # TRADUÇÃO PROVISÓRIA (não está no Figma)
+
+# 7. Saúde mental
+saude_mental:
+  imagem: { arquivo: comum/home-saude-mental-fundo, descricao: A health professional hugs a patient } # TRADUÇÃO PROVISÓRIA (não está no Figma)
+  etiqueta: Mental health in primary care
+  titulo: Improving the quality of care.
+  texto: We support municipalities in integrating psychosocial care into health teams' routines, with methodology, data and technical support. The service is the municipality's. ImpulsoGov helps make it happen.
+  botao: { texto: Learn more →, link: "pagina:saude-mental" }
+  citacao: '"It''s so good to be able to listen with skill, so that a person''s quality of life improves" '
+  autor:
+    nome: Larissa Britto,
+    descricao: public healthcare professional trained by the Mental Health in Primary Care program in Aracaju (SE)
+    foto: { arquivo: comum/home-larissa, descricao: "" }
+
+# 8. Parceiros (logos passando)
+parceiros:
+  titulo: Transforming Brazil's public healthcare system doesn't happen alone.
+  botao: { texto: Meet our partners →, link: "pagina:apoie" }
+  logos:
+    - { arquivo: comum/logos/mulago, descricao: Mulago }
+    - { arquivo: comum/logos/astrazeneca, descricao: AstraZeneca }
+    - { arquivo: comum/logos/100x-impact-accelerator, descricao: 100x Impact Accelerator }
+    - { arquivo: comum/logos/aiep, descricao: AIEP }
+    - { arquivo: comum/logos/bndes, descricao: BNDES }
+    - { arquivo: comum/logos/cbl, descricao: CBL }
+    - { arquivo: comum/logos/fundacao-lemann, descricao: Fundação Lemann }
+    - { arquivo: comum/logos/idis, descricao: IDIS }
+    - { arquivo: comum/logos/ieps, descricao: IEPS }
+    - { arquivo: comum/logos/insper, descricao: Insper }
+
+# 9. Transparência
+transparencia:
+  titulo: |-
+    Rigor, transparency
+    and commitment to
+    real impact.
+  botao: { texto: Access our impact reports →, link: "pagina:transparencia" }
+  imagem: { arquivo: comum/home-transparencia, descricao: "" }

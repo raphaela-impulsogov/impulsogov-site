@@ -1,0 +1,81 @@
+# ==========================================================
+# PÁGINA PORTAL IMPULSO — versão em inglês
+# Endereço: /en/portal-impulso
+# Instruções de preenchimento: veja o topo de home.yaml e de comum.yaml.
+# Linhas marcadas com "TRADUÇÃO PROVISÓRIA (não está no Figma)" foram traduzidas
+# sem texto em inglês no Figma: revisar.
+# ==========================================================
+
+seo:
+  titulo: Portal Impulso | ImpulsoGov # TRADUÇÃO PROVISÓRIA (não está no Figma)
+  descricao: Portal Impulso brings together digital solutions to help health teams identify who needs care. # TRADUÇÃO PROVISÓRIA (não está no Figma)
+
+# 1. Abertura
+hero:
+  marca: Portal Impulso
+  titulo: An ecosystem of solutions that powers Brazil's public healthcare system.
+  texto: Portal Impulso brings our digital solutions together in one place, helping health teams identify who needs care and make sure it arrives at the right time.
+  animacao:
+    descricao: "Animation: Portal Impulso screens and a message on a mobile phone" # TRADUÇÃO PROVISÓRIA (não está no Figma)
+
+# 2. Cuidado ativo (listas nominais) + caso de Palmeira das Missões + depoimento da Paula
+cuidado_ativo:
+  etiqueta: Smart nominal search so no one falls off the radar
+  titulo: |-
+    Active care  for those
+    who need it most
+  texto: |-
+    A tool that reads Brazil's public healthcare electronic system  and identifies who needs care, with criteria
+    aligned to the indicators and goals of the federal co-financing program.
+  botao: { texto: Get in touch →, link: }
+  animacao:
+    descricao: "Animation: nominal list with exam status" # TRADUÇÃO PROVISÓRIA (não está no Figma)
+  caso:
+    etiqueta: SUCCESS STORY
+    titulo: Palmeira das Missões expanded care  and brought prevention to more people.
+    texto: 3 consecutive four-month periods of continued growth since the partnership with ImpulsoGov began
+    indicadores:
+      - { valor: "+25%", texto: in follow-up of appointments and exams for hypertension }
+      - { valor: "+31%", texto: cervical cancer screening coverage }
+      - { valor: "+18%", texto: in follow-up of appointments and exams for diabetes }
+    marca: { arquivo: comum/brasao-palmeira-das-missoes, descricao: Coat of arms of Palmeira das Missões } # TRADUÇÃO PROVISÓRIA (não está no Figma)
+  depoimento:
+    etiqueta: IN THE WORDS OF THOSE WHO MAKE IT HAPPEN
+    foto: { arquivo: comum/portal-depoimento-paula, descricao: "Paula Alynne, nurse in Brazil's public healthcare system" } # TRADUÇÃO PROVISÓRIA (não está no Figma)
+    citacao: '"I use Portal Impulso every day. These tools came to bring us closer to citizens"'
+    autor: { nome: "Paula Alynne,  ", descricao: "nurse in Brazil's public healthcare system in the municipality of Itapiúna (CE)" }
+    resumo: Paula Alynne uses our tool to organize care and identify, day to day, who needs follow-up in the community.
+
+# 3. Mensagens automáticas + caso de Croatá + depoimento da Ivanir
+mensagem:
+  etiqueta: Automated messaging
+  titulo: A message at the right time can save a life.
+  texto: Automated WhatsApp messages sent to the population, reminding people of overdue appointments and preventive exams and directing them to their reference health unit
+  botao: { texto: Get in touch →, link: }
+  animacao:
+    descricao: "Animation: reminder message on WhatsApp" # TRADUÇÃO PROVISÓRIA (não está no Figma)
+  caso:
+    etiqueta: SUCCESS STORY
+    titulo: Croatá advanced in following up on primary care's priority lines of care.
+    texto: With Portal Impulso, the municipality exceeded federal targets across all the main areas tracked.
+    indicadores:
+      - { valor: "+34%", texto: in follow-up of appointments and exams for hypertension }
+      - { valor: "+19%", texto: in cervical cancer screening coverage }
+      - { valor: "+24%", texto: in follow-up of appointments and exams for diabetes }
+    marca: { arquivo: comum/marca-croata, descricao: Prefeitura de Croatá }
+  depoimento:
+    etiqueta: IN THE WORDS OF THOSE WE REACH
+    foto: { arquivo: comum/portal-depoimento-ivanir, descricao: "Ivanir Araújo, resident of Itapiúna (CE)" } # TRADUÇÃO PROVISÓRIA (não está no Figma)
+    citacao: '"The last time I had the exam was in 2012. If I hadn''t received the message, I might never have gone again"'
+    autor: { nome: "Ivanir Araújo,  ", descricao: "woman, mother and resident of the municipality of Itapiúna (CE)" }
+    resumo: With an intense routine caring for her autistic daughter, Ivanir Araújo had gone 13+ years without a cervical cancer screening. A reminder message led her to resume that care.
+
+# 4. Resultados à vista da gestão
+gestao:
+  titulo: Results  in plain sight for management
+  itens:
+    - Data-driven management
+    - Complete view of indicators
+    - Real-time updates
+  animacao:
+    descricao: "Animation: management dashboard with Conecta Cidadão indicators" # TRADUÇÃO PROVISÓRIA (não está no Figma)
