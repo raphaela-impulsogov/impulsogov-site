@@ -33,25 +33,29 @@ const { depoimento: d, tema } = Astro.props;
 </div>
 
 <style>
-  .depoimento { position: relative; min-height: 758px; margin-top: 80px; }
+  .depoimento { position: relative; min-height: 758px; margin-top: 60px; }
   .depoimento :global(.depoimento__foto), .depoimento > :global(picture) { position: absolute; inset: 0; width: 100%; height: 100%; }
   .depoimento :global(picture img), .depoimento :global(img.depoimento__foto) { width: 100%; height: 100%; object-fit: cover; }
   .depoimento__gradiente { position: absolute; top: 0; right: 0; width: 49.4%; height: 100%; background: linear-gradient(90deg, transparent 0%, var(--cor-azul-claro-fundo) 100%); }
   .depoimento__conteudo { position: relative; margin-left: auto; margin-right: var(--margem-lateral); width: 795px; max-width: 100%; padding: 100px 0 80px; }
   .depoimento--verde .etiqueta { color: var(--cor-branco); }
   .depoimento__conteudo .etiqueta { margin-bottom: 61px; }
-  .depoimento__cartao { background: var(--cor-branco); border-radius: var(--canto-cartao); padding: 44px 40px 32px; position: relative; z-index: 2; }
-  .assinatura { display: flex; align-items: center; gap: 27px; margin-top: 30px; font-size: var(--tamanho-assinatura); line-height: 1.39; }
+  .depoimento__cartao { background: var(--cor-branco); border-radius: var(--canto-cartao); padding: 44px 40px 44px 38px; position: relative; z-index: 2; }
+  .assinatura { display: flex; align-items: flex-end; gap: 33px; margin-top: 34px; font-size: var(--tamanho-assinatura); line-height: 1.39; }
   .assinatura :global(img) { width: 80px; height: 84px; flex: none; }
-  .depoimento__resumo { background: var(--cor-azul-escuro); color: var(--cor-branco); border-radius: 0 0 var(--canto-cartao) var(--canto-cartao); padding: 37px 40px 37px 151px; margin-top: -2px; }
+  .depoimento__resumo { background: var(--cor-azul-escuro); color: var(--cor-branco); border-radius: 0 0 var(--canto-cartao) var(--canto-cartao); padding: 37px 22px 42px 151px; margin-top: -2px; }
+  /* Figma: no segundo depoimento a etiqueta fica 82px abaixo do topo da foto */
+  .depoimento--verde .depoimento__conteudo { padding-top: 82px; }
+  @media (min-width: 1200px) { .depoimento__resumo { line-height: 30px; } }
 
   @media (max-width: 1199px) {
     .depoimento { min-height: 0; }
     .depoimento :global(.depoimento__foto), .depoimento > :global(picture) { position: relative; display: block; height: 360px; }
     .depoimento__gradiente { display: none; }
-    .depoimento__conteudo { width: auto; margin: -60px var(--margem-lateral) 0; padding: 0 0 40px; }
+    .depoimento__conteudo, .depoimento--verde .depoimento__conteudo { width: auto; margin: -60px var(--margem-lateral) 0; padding: 0 0 40px; }
     .depoimento__conteudo .etiqueta { margin: 0 0 16px; background: var(--cor-branco); color: var(--cor-azul-escuro); display: inline-block; padding: 10px 14px; border-radius: 21px; position: relative; z-index: 2; }
     .depoimento__cartao { padding: 28px; }
+    .assinatura { align-items: center; }
     .depoimento__resumo { padding: 28px; }
   }
   @media (max-width: 640px) {

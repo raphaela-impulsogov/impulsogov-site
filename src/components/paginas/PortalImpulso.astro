@@ -23,7 +23,7 @@ const recursos = [
 ];
 ---
 <Base idioma={idioma} pagina="portal-impulso" titulo={d.seo.titulo} descricao={d.seo.descricao} imagemCompartilhamento={d.seo.imagem_compartilhamento}>
-  <section class="hero">
+  <section class:list={['hero', `hero--${idioma}`]}>
     <div class="conteiner">
       <p class="produto__marca"><Image src={imagem('comum/icone-portal-impulso')} alt="" />{d.hero.marca}</p>
       <h1 class="titulo" set:html={formatar(d.hero.titulo)} />
@@ -50,7 +50,7 @@ const recursos = [
     </section>
   ))}
 
-  <section class="secao">
+  <section class="secao gestao-secao">
     <div class="conteiner">
       <div class="gestao">
         <div class="gestao__texto">
@@ -73,27 +73,41 @@ const recursos = [
   .produto__marca :global(img) { width: 64px; height: 64px; }
   .hero h1 { margin: 24px auto 0; max-width: 911px; }
   .hero .texto { margin: 32px auto 0; max-width: 911px; }
-  .hero :global(.hero__animacao) { margin-top: 12px; }
+  /* Figma EN: título e texto mais largos (1123px e 1172px) para caberem em 2 linhas */
+  .hero--en h1 { max-width: 1123px; }
+  .hero--en .texto { max-width: 1172px; }
+  .hero :global(.hero__animacao) { margin-top: 9px; }
 
-  .recurso-secao { padding-bottom: 0; }
+  .recurso-secao { padding-top: 107px; padding-bottom: 0; }
   .recurso-secao--laranja { background: var(--cor-cinza); }
   .recurso { display: grid; grid-template-columns: 591px 792px; justify-content: space-between; align-items: start; gap: 40px; }
-  .recurso .etiqueta { width: 713px; max-width: 100%; }
+  .recurso .etiqueta { width: 713px; }
   .recurso h2 { margin-top: 52px; }
-  #cuidado-ativo .recurso h2 { max-width: 540px; }
+  #mensagem .recurso .texto { max-width: 544px; }
   .recurso .texto { margin-top: 52px; }
   .recurso :global(.botao) { margin-top: 104px; }
-  .recurso :global(.recurso__animacao) { border-radius: 20px; overflow: hidden; }
+  .recurso :global(.recurso__animacao) { border-radius: 20px; overflow: hidden; position: relative; z-index: 2; }
 
+  /* Figma: 89px depois do depoimento; o título do bloco final (CtaFinal, 112px de margem própria) fica 116px abaixo do quadro. */
+  .gestao-secao { padding-top: 89px; padding-bottom: 4px; }
   .gestao { background: var(--cor-azul-claro-fundo); border-radius: 20px; display: grid; grid-template-columns: 498px 1fr; align-items: center; overflow: hidden; }
   .gestao__texto { padding: 121px 0 121px 69px; }
-  .gestao__texto h2 { width: 420px; }
+  .gestao__texto h2 { width: 484px; position: relative; z-index: 1; } /* a última linha passa um pouco por cima da área vazia da animação, como no Figma */
   .gestao__tags { display: grid; gap: 20px; margin-top: 64px; }
   .gestao__tags li { display: flex; align-items: center; gap: 16px; }
   .gestao__tags :global(img) { width: 28px; height: 28px; flex: none; }
 
+  /* Figma: texto corrido de 22px com 30px de altura de linha */
+  @media (min-width: 1200px) {
+    .hero .texto, .recurso .texto, .gestao__tags { line-height: 30px; }
+  }
+
   @media (max-width: 1199px) {
+    .gestao-secao { padding-block: var(--espaco-secao); }
+    /* as quebras de linha do Figma só valem no computador; no celular o texto corre livre */
+    .recurso .texto { white-space: normal; }
     .recurso, .gestao { grid-template-columns: 1fr; }
+    .recurso-secao { padding-top: var(--espaco-secao); }
     .recurso .etiqueta, .gestao__texto h2 { width: auto; }
     .recurso :global(.botao) { margin-top: 40px; }
     .gestao__texto { padding: 48px 28px; }

@@ -20,17 +20,22 @@ hero:
 cuidado_ativo:
   etiqueta: Busca nominal inteligente para que ninguém fique fora do radar
   titulo: |-
-    Cuidado ativo  para quem
+    Cuidado ativo
+    para quem
     mais precisa
   texto: |-
-    Ferramenta que lê o sistema eletrônico do SUS  e identifica quem precisa de cuidado, com critérios
-    alinhados aos indicadores e metas do programa  de cofinanciamento federal.
+    Ferramenta que lê o sistema eletrônico do SUS
+    e identifica quem precisa de cuidado, com critérios
+    alinhados aos indicadores e metas do programa
+    de cofinanciamento federal.
   botao: { texto: Entre em contato →, link: }
   animacao:
     descricao: "Animação: lista nominal com situação de exames"
   caso:
     etiqueta: CASO DE sucesso
-    titulo: Palmeira das Missões ampliou o cuidado  e fez a prevenção chegar a mais pessoas.
+    titulo: |-
+      Palmeira das Missões ampliou o cuidado
+      e fez a prevenção chegar a mais pessoas.
     texto: 3 quadrimestres de crescimento contínuo após o início da parceria com a ImpulsoGov
     indicadores:
       - { valor: "+25%", texto: no acompanhamento de consultas e exames para hipertensão }
@@ -47,7 +52,9 @@ cuidado_ativo:
 # 3. Mensagens automáticas + caso de Croatá + depoimento da Ivanir
 mensagem:
   etiqueta: Envio de mensagens automaticamente
-  titulo: Uma mensagem no tempo certo pode salvar uma vida.
+  titulo: |-
+    Uma mensagem
+    no tempo certo pode salvar uma vida.
   texto: Mensagens automáticas enviadas via WhatsApp para a população, com lembrete de consultas e exames preventivos em atraso, encaminhando à unidade de saúde de referência
   botao: { texto: Entre em contato →, link: }
   animacao:
@@ -70,7 +77,9 @@ mensagem:
 
 # 4. Resultados à vista da gestão
 gestao:
-  titulo: Resultados  à vista da gestão
+  titulo: |-
+    Resultados
+    à vista da gestão
   itens:
     - Gestão orientada por dados
     - Visão completa dos indicadores
