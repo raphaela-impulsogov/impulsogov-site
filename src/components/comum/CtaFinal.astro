@@ -41,19 +41,22 @@ const tamanho = '(max-width: 1199px) calc(100vw - 40px), 794px';
   /* Em inglês o título é mais largo no Figma (673px), para "Be part of Impulso." caber numa linha */
   :global(html[lang="en"]) .cta-final { grid-template-columns: 673px 794px; }
   :global(html[lang="en"]) .cta-final .texto { max-width: 520px; }
-  .cta-final__texto { display: flex; flex-direction: column; gap: 87px; }
+  /* No Figma o símbolo fica alinhado pela base com o segundo cartão (PT e EN), não logo abaixo do texto */
+  .cta-final__texto { display: flex; flex-direction: column; gap: 87px; align-self: stretch; }
   .cta-final h2 span { display: block; }
-  .cta-final__simbolo { width: 105px; height: auto; margin-top: 60px; }
+  .cta-final__simbolo { width: 105px; height: auto; margin-top: auto; }
   .cta-final__cartoes { display: grid; gap: 42px; }
   .cta-cartao { position: relative; border-radius: 20px; overflow: hidden; aspect-ratio: 794 / 305; }
   .cta-cartao :global(picture), .cta-cartao :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .cta-cartao :global(.botao) { position: absolute; left: 62px; bottom: 58px; }
+  /* Botão em HTML sobre a foto, na posição do Figma (364:4808 e 364:4812) */
+  .cta-cartao :global(.botao) { position: absolute; left: 62px; bottom: 55px; }
+  .cta-cartao + .cta-cartao :global(.botao) { bottom: 57px; }
 
   @media (max-width: 1199px) {
     .cta-final, :global(html[lang="en"]) .cta-final { grid-template-columns: 1fr; }
     .cta-final__texto { gap: 32px; }
     .cta-final__simbolo { margin-top: 0; }
-    .cta-cartao :global(.botao) { left: 20px; bottom: 20px; }
+    .cta-cartao :global(.botao), .cta-cartao + .cta-cartao :global(.botao) { left: 20px; bottom: 20px; }
   }
   @media (max-width: 640px) {
     .cta-cartao { aspect-ratio: 794 / 420; }

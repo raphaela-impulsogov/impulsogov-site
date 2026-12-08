@@ -12,6 +12,19 @@ interface Props {
 const { idioma, comum } = Astro.props;
 const { rodape } = comum;
 const pend = comum.acessibilidade.pendente;
+/* Posição de cada selo no bloco de selos do Figma (364:3219, 639×143,5 px): [esquerda, topo, largura].
+ * O bloco começa no selo mais à esquerda (x = 133), então tem 506 px de largura e encolhe junto no celular.
+ * Se a lista de selos do comum.yaml tiver um selo que não está aqui, os selos voltam a ficar em fila. */
+const POSICAO_SELOS: Record<string, [number, number, number]> = {
+  'comum/selo-doebem': [156.11, 22.57, 131.89],
+  'comum/selo-100x-impact': [328, 12.12, 138],
+  'comum/selo-wsa': [506, 0, 133],
+  'comum/selo-mulago': [133, 93.02, 150],
+  'comum/selo-ngosource': [323, 85.97, 114],
+  'comum/selo-solver-2025': [477, 82.5, 61],
+  'comum/selo-melhores-ongs-2025': [578, 82.5, 61],
+};
+const selosNoLugar = rodape.selos.every((selo) => selo.arquivo in POSICAO_SELOS);
 ---
 <footer class="rodape">
   <div class="rodape__conteudo">
@@ -21,7 +34,10 @@ const pend = comum.acessibilidade.pendente;
       </a>
       <div class="rodape__formas" aria-hidden="true">
         <Image class="forma forma--gira" src={imagem('comum/forma-folha')} alt="" />
-        <span class="forma forma-circulo"></span>
+        <span class="forma forma--troca">
+          <Image src={imagem('comum/forma-circulo')} alt="" />
+          <Image class="forma__hover" src={imagem('comum/forma-circulo-hover')} alt="" />
+        </span>
         <Image class="forma forma--gira" src={imagem('comum/forma-d-duplo')} alt="" />
         <Image class="forma forma--gira" src={imagem('comum/forma-arco')} alt="" />
       </div>
@@ -62,8 +78,14 @@ const pend = comum.acessibilidade.pendente;
     <div class="rodape__base">
       <p class="rodape__frase">{rodape.frase}</p>
       {rodape.selos.length > 0 && (
-        <ul class="rodape__selos">
-          {rodape.selos.map((selo) => <li><Foto arquivo={selo.arquivo} descricao={selo.descricao} sizes="120px" /></li>)}
+        <ul class:list={['rodape__selos', selosNoLugar && 'rodape__selos--figma']}>
+          {rodape.selos.map((selo) => {
+            const pos = POSICAO_SELOS[selo.arquivo];
+            const estilo = selosNoLugar && pos
+              ? `left:${((pos[0] - 133) / 506) * 100}%;top:${(pos[1] / 143.5) * 100}%;width:${(pos[2] / 506) * 100}%`
+              : undefined;
+            return <li style={estilo}><Foto arquivo={selo.arquivo} descricao={selo.descricao} sizes={`(max-width: 1199px) ${Math.ceil((pos?.[2] ?? 120) * 0.6)}px, ${pos?.[2] ?? 120}px`} /></li>;
+          })}
         </ul>
       )}
     </div>
@@ -85,11 +107,16 @@ const pend = comum.acessibilidade.pendente;
   .rodape__topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; }
   .rodape__logo { margin-top: 11px; }
   .rodape__logo img { width: 391px; height: auto; }
-  .rodape__formas { display: flex; gap: 4px; }
-  .forma { width: 68px; height: 69px; transition: transform 0.5s ease-in-out, background-color 0.5s ease-in-out; }
+  /* Formas do Figma (componente "rodapé · formas", 274:1388): Folha, D duplo e Arco giram 90° no hover;
+     o Círculo troca para a versão laranja (forma-circulo-hover.svg). 500 ms, ease-in-out. */
+  .rodape__formas { display: flex; align-items: flex-start; gap: 4px; margin-right: 2px; }
+  .forma { display: block; flex: none; height: auto; transition: transform 0.5s ease-in-out; }
+  .forma:not(:first-child) { margin-top: 1px; }
   .forma--gira:hover { transform: rotate(90deg); }
-  .forma-circulo { display: block; border-radius: 50%; background: var(--cor-azul); }
-  .forma-circulo:hover { background: var(--cor-laranja); }
+  .forma--troca { position: relative; width: 68px; height: 69px; }
+  .forma--troca :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .forma__hover { opacity: 0; transition: opacity 0.5s ease-in-out; }
+  .forma--troca:hover .forma__hover { opacity: 1; }
   .rodape__meio { display: grid; grid-template-columns: 369px 1fr; gap: 55px; margin-top: 92px; }
   .rodape__sobre { font-size: var(--tamanho-texto); line-height: 30px; color: var(--cor-branco-60); }
   .rodape__menu { display: flex; justify-content: space-between; gap: 35px; font-size: var(--tamanho-rodape-links); }
@@ -106,7 +133,11 @@ const pend = comum.acessibilidade.pendente;
   .rodape__base { display: flex; justify-content: space-between; align-items: flex-start; margin-top: 195px; gap: 30px; }
   .rodape__frase { font-size: var(--tamanho-rodape-frase); line-height: 1.23; color: var(--cor-azul-assinatura); max-width: 490px; margin-top: 23px; }
   .rodape__selos { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 16px 20px; max-width: 639px; }
-  .rodape__selos :global(img) { height: auto; max-height: 72px; width: auto; }
+  .rodape__selos :global(img) { display: block; height: auto; max-height: 72px; width: auto; }
+  /* Selos nas posições do Figma */
+  .rodape__selos--figma { display: block; position: relative; width: 506px; max-width: 100%; aspect-ratio: 506 / 143.5; flex: none; margin-right: 24px; }
+  .rodape__selos--figma li { position: absolute; }
+  .rodape__selos--figma :global(img) { width: 100%; max-height: none; }
   .rodape__legal { display: flex; justify-content: space-between; margin-top: 42px; font-size: var(--tamanho-rodape-legal); letter-spacing: 0.1em; text-transform: uppercase; gap: 20px; }
   .rodape__legal ul { display: grid; gap: 8px; }
   .rodape__legal a { text-decoration: none; }
@@ -120,5 +151,7 @@ const pend = comum.acessibilidade.pendente;
     .rodape__frase { margin-top: 0; }
     .rodape__logo { margin-top: 0; }
     .rodape__selos { justify-content: flex-start; }
+    .rodape__selos--figma { margin-right: 0; }
+    .rodape__formas { margin-right: 0; }
   }
 </style>
