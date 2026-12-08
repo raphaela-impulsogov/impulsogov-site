@@ -17,6 +17,24 @@ const d = (await getEntry('home', `${idioma}/home`))!.data;
 const a11y = comum.acessibilidade;
 const anim = { idioma, rotuloPausar: a11y.pausar_animacao, rotuloTocar: a11y.tocar_animacao };
 const href = (l?: string | null) => resolverLink(idioma, l);
+/* Letreiro de logos: tamanho, altura na faixa e espaço depois de cada logo, como no Figma (componente 273:1423).
+ * [largura, altura, distância do topo da faixa, espaço até o próximo logo]. Logo novo sem medida usa o padrão. */
+const LOGOS: Record<string, [number, number, number, number]> = {
+  'comum/logos/mulago': [193.72, 40.68, 44.55, 41.01],
+  'comum/logos/astrazeneca': [204.98, 55.48, 24.72, 47.74],
+  'comum/logos/100x-impact-accelerator': [151.85, 45.56, 42.12, 41.01],
+  'comum/logos/aiep': [132.11, 55.66, 27.38, 24.58],
+  'comum/logos/bndes': [202.88, 87.92, 20.94, -12.22],
+  'comum/logos/cbl': [242.14, 136.25, 0, 47.74],
+  'comum/logos/fundacao-lemann': [178.95, 55.69, 31.98, 63.27],
+  'comum/logos/idis': [154.06, 82.58, 23.61, 63.28],
+  'comum/logos/ieps': [176.1, 45.79, 42, 47.74],
+  'comum/logos/insper': [108.51, 42.1, 43.84, 47.74],
+};
+const estiloLogo = (arquivo: string) => {
+  const [l, a, y, g] = LOGOS[arquivo] ?? [180, 56, 40, 48];
+  return `--l:${l}px;--a:${a}px;--y:${y}px;--g:${g}px`;
+};
 ---
 <Base idioma={idioma} pagina="home" titulo={d.seo.titulo} descricao={d.seo.descricao} imagemCompartilhamento={d.seo.imagem_compartilhamento}>
   <section class="hero">
@@ -138,7 +156,7 @@ const href = (l?: string | null) => resolverLink(idioma, l);
         <div class="letreiro__faixa">
           {[0, 1].map((copia) =>
             d.parceiros.logos.map((logo) => (
-              <div role={!reverso && copia === 0 ? 'listitem' : undefined} aria-hidden={!reverso && copia === 1 ? 'true' : undefined}>
+              <div style={estiloLogo(logo.arquivo)} role={!reverso && copia === 0 ? 'listitem' : undefined} aria-hidden={!reverso && copia === 1 ? 'true' : undefined}>
                 <Foto arquivo={logo.arquivo} descricao={reverso || copia === 1 ? '' : logo.descricao} sizes="220px" />
               </div>
             )),
@@ -148,7 +166,7 @@ const href = (l?: string | null) => resolverLink(idioma, l);
     ))}
   </section>
 
-  <section class="secao">
+  <section class="secao home-transparencia">
     <div class="conteiner">
       <div class="transparencia">
         <div>
@@ -168,16 +186,23 @@ const href = (l?: string | null) => resolverLink(idioma, l);
   .hero { position: relative; min-height: 849px; overflow: hidden; }
   .hero__texto { position: relative; z-index: 2; padding-top: 71px; max-width: 890px; }
   .hero h1 { max-width: 890px; font-size: var(--tamanho-extra-12); line-height: 1.037; }
+  /* Inglês: no Figma o título tem 4 linhas mais juntas e os cartões sobem para caber na mesma altura */
+  .hero h1:lang(en) { line-height: 0.91; }
+  .numeros:lang(en) { margin-top: 45px; }
   .hero__texto .texto { margin-top: 45px; max-width: 719px; line-height: 30px; }
   .hero :global(.hero__animacao) { position: absolute; right: 0; top: 0; width: 54.05%; max-width: 934px; }
   .numeros { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, 349px); gap: 18px; margin-top: 103px; }
-  .numero { background: var(--cor-azul-escuro); border-radius: var(--canto-cartao); padding: 38px 25px 38px 35px; min-height: 288px; display: flex; flex-direction: column; gap: 38px; }
+  .numero { background: var(--cor-azul-escuro); border-radius: var(--canto-cartao); padding: 37px 25px 37px 35px; display: flex; flex-direction: column; gap: 38px; }
   .numero strong { font-size: var(--tamanho-numero); font-weight: var(--peso-normal); line-height: 0.92; color: var(--cor-azul-claro); }
   .numero span { font-size: var(--tamanho-extra-3); line-height: 1.18; color: var(--cor-azul-claro-fundo); }
 
   /* 2. Desafio */
-  .desafio { background: var(--cor-azul-claro-fundo); }
-  .desafio__grade { display: grid; grid-template-columns: 455px 990px; justify-content: space-between; align-items: start; gap: 40px; padding-top: 6px; }
+  .desafio { background: var(--cor-azul-claro-fundo); margin-top: 43px; padding: 96px 0 0; min-height: 789px; }
+  .desafio__grade { display: grid; grid-template-columns: 455px 990px; justify-content: start; align-items: start; column-gap: 128px; padding-left: calc(var(--margem-lateral) + 29px); }
+  .desafio__texto { padding-top: 8px; }
+  /* Inglês: no Figma o texto do desafio fica 16px mais baixo e a caixa do número é mais larga (376px) */
+  .desafio__texto:lang(en) { padding-top: 24px; }
+  .desafio__caixa:lang(en) { width: 82.64%; }
   .desafio__imagem { position: relative; }
   .desafio__imagem :global(img) { border-radius: var(--canto-cartao); }
   .desafio__caixa { position: absolute; left: 29.67%; top: 59.27%; width: 70.33%; background: var(--cor-azul-escuro); border-radius: var(--canto-cartao); padding: 24px 29px 28px; }
@@ -187,16 +212,18 @@ const href = (l?: string | null) => resolverLink(idioma, l);
   .desafio__texto .texto { margin-top: 98px; line-height: 1.5; }
 
   /* 3. Transformamos */
-  .transformamos { background: var(--cor-azul-claro-fundo); padding-top: 50px; }
+  .transformamos { background: var(--cor-azul-claro-fundo); padding-top: 50px; padding-bottom: 153px; }
   .transformamos > .conteiner > .titulo { max-width: 973px; margin: 0 auto; }
   .grade-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 21px; margin-top: 102px; }
-  .bloco { border-radius: var(--canto-cartao-grande); min-height: 429px; padding: 64px 72px; display: flex; flex-direction: column; justify-content: center; }
+  .bloco { border-radius: var(--canto-cartao-grande); height: 429px; padding: 64px 72px 0; display: flex; flex-direction: column; justify-content: flex-start; }
   .bloco--branco { background: var(--cor-branco); }
-  .bloco--escuro { background: var(--cor-azul-escuro); flex-direction: row; align-items: center; gap: 38px; padding: 64px 62px; }
+  .bloco--escuro { background: var(--cor-azul-escuro); flex-direction: row; align-items: center; gap: 38px; padding: 0 40px 0 62px; }
+  .bloco--escuro:nth-child(3) { gap: 43px; }
   .bloco--escuro :global(picture), .bloco--escuro :global(img) { width: 263px; flex: none; }
   .bloco--escuro p { font-size: var(--tamanho-extra-8); line-height: 1; color: var(--cor-azul-claro); white-space: pre-line; }
   .bloco .etiqueta + .titulo { margin-top: 34px; }
   .bloco .titulo + .texto { margin-top: 34px; line-height: 1.5; }
+  .bloco--sus { padding-top: 48px; }
   .bloco--sus .titulo, .bloco--sus .texto { margin-top: 38px !important; }
 
   /* 4-6. Seções com animação (posições exatas do Figma no desktop — ajuste intencional) */
@@ -208,80 +235,104 @@ const href = (l?: string | null) => resolverLink(idioma, l);
   .produto__marca { display: flex; align-items: center; gap: 16px; font-size: var(--tamanho-extra-4); font-weight: var(--peso-medio); }
   .produto__marca :global(img) { width: 64px; height: 64px; }
   .produto h2 { margin-top: 34px; font-size: var(--tamanho-titulo); line-height: 1.086; color: var(--cor-preto); }
-  .produto .texto { margin-top: 28px; line-height: 1.5; color: var(--cor-preto); }
-  .produto :global(.botao) { margin-top: 82px; }
+  .produto .texto { margin-top: 38px; line-height: 1.5; color: var(--cor-preto); }
+  .produto :global(.botao) { margin-top: 62px; }
   .divisoria { display: block; margin: 0 auto 12px; height: auto; }
-  .divisoria--1 { width: 1196px; }
-  .divisoria--2 { width: 894px; }
+  .divisoria--1 { width: 1196px; margin-left: 188px; }
+  .divisoria--2 { width: 894px; margin-left: 399px; margin-top: 12px; }
 
   .home-apoie .conteiner { height: 726px; }
   .home-apoie :global(.home-apoie__video) { position: absolute; left: 0; top: 0; width: 926px; }
-  .home-apoie__texto { position: absolute; left: 951px; top: 111px; width: 717px; }
+  .home-apoie__texto { position: absolute; left: 951px; top: 111px; width: 717px; min-height: 424px; display: flex; flex-direction: column; align-items: flex-start; }
   .home-apoie__texto h2 { max-width: 690px; }
   .home-apoie__texto .texto { margin-top: 38px; max-width: 656px; }
-  .home-apoie__texto :global(.botao) { margin-top: 60px; }
+  .home-apoie__texto :global(.botao) { margin-top: auto; } /* botão na mesma altura nos dois idiomas, como no Figma */
+  .home-apoie__texto .texto { margin-bottom: 58px; }
 
-  .home-mensagem .conteiner { height: 877px; }
+  .home-mensagem .conteiner { height: 884px; }
   .home-mensagem :global(.home-mensagem__video) { position: absolute; left: 728px; top: 0; width: 1000px; }
   .home-mensagem__texto { position: absolute; left: 61px; top: 184px; width: 618px; color: var(--cor-texto-mensagem); }
   .home-mensagem__texto .texto { margin-top: 38px; max-width: 462px; }
-  .home-mensagem__texto :global(.botao) { margin-top: 150px; }
+  .home-mensagem__texto :global(.botao) { margin-top: 105px; }
 
   /* 7. Saúde mental */
   .saude { background: var(--cor-azul); position: relative; min-height: 946px; display: grid; grid-template-columns: 1fr 671px; }
   .saude__foto { position: relative; overflow: hidden; }
   .saude__foto :global(picture), .saude__foto :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left center; }
-  .saude__painel { background: var(--cor-azul-escuro); color: var(--cor-branco); padding: 85px 69px 60px; display: flex; flex-direction: column; }
+  .saude__painel { background: var(--cor-azul-escuro); color: var(--cor-branco); padding: 85px 60px 79px 69px; display: flex; flex-direction: column; }
   .saude__painel .etiqueta { color: var(--cor-azul-claro); }
   .saude__painel h2 { margin-top: 49px; line-height: 1.02; max-width: 377px; }
-  .saude__painel .texto { margin-top: 60px; max-width: 472px; }
-  .saude__painel :global(.botao) { margin-top: 70px; align-self: flex-start; }
+  .saude__painel .texto { margin-top: 60px; max-width: 472px; line-height: 30px; }
+  .saude__painel :global(.botao) { margin-top: 69px; align-self: flex-start; }
   .saude__painel :global(.saude__formas) { margin-top: auto; width: 542px; max-width: 100%; height: auto; }
-  .saude__depoimento { position: absolute; left: 124px; bottom: 77px; width: 840px; max-width: calc(100% - 40px); background: var(--cor-branco); border-radius: var(--canto-cartao); padding: 44px 40px 40px; }
-  .assinatura { display: flex; align-items: center; gap: 27px; margin-top: 30px; font-size: var(--tamanho-assinatura); line-height: 1.39; }
-  .assinatura :global(img) { width: 84px; height: 84px; flex: none; border-radius: 50%; object-fit: cover; }
+  .saude__depoimento { position: absolute; left: 124px; bottom: 77px; width: 840px; max-width: calc(100% - 40px); background: var(--cor-branco); border-radius: var(--canto-cartao); padding: 44px 40px; }
+  .assinatura { display: flex; align-items: flex-end; gap: 27px; margin-top: 34px; font-size: var(--tamanho-assinatura); line-height: 1.39; }
+  .assinatura span { max-width: 530px; }
+  .assinatura :global(img) { width: 84px; height: 84px; flex: none; object-fit: cover; }
   .assinatura :global(picture) { flex: none; }
 
   /* 8. Parceiros (letreiro) */
-  .parceiros { padding-top: 59px; padding-bottom: 50px; }
-  .parceiros .titulo { max-width: 734px; margin: 0 auto; }
+  .parceiros { padding-top: 110px; padding-bottom: 48px; }
   .parceiros__botao { display: flex; justify-content: center; margin-top: 46px; }
-  .letreiro { overflow: hidden; margin-top: 41px; }
-  .letreiro__faixa { display: flex; align-items: center; gap: 44px; width: max-content; animation: letreiro 40s linear infinite; }
-  .letreiro__faixa > div { flex: none; }
-  .letreiro--reverso .letreiro__faixa { animation-direction: reverse; }
-  .letreiro :global(img) { height: auto; max-height: 90px; width: auto; }
+  .letreiro { --k: 1; overflow: hidden; margin-top: 41px; }
+  .letreiro__faixa { display: flex; align-items: flex-start; height: calc(136px * var(--k)); width: max-content; transform: translateX(calc(-192px * var(--k))); animation: letreiro 40s linear infinite; }
+  .letreiro__faixa > div { flex: none; width: calc(var(--l) * var(--k)); height: calc(var(--a) * var(--k)); margin: calc(var(--y) * var(--k)) calc(var(--g) * var(--k)) 0 0; }
+  .letreiro__faixa :global(picture), .letreiro__faixa :global(img) { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .letreiro--reverso .letreiro__faixa { transform: translateX(calc(-50% - 382px * var(--k))); animation-name: letreiro-reverso; }
   .letreiro:hover .letreiro__faixa { animation-play-state: paused; }
-  @keyframes letreiro { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 22px)); } }
+  @keyframes letreiro { from { transform: translateX(calc(-192px * var(--k))); } to { transform: translateX(calc(-50% - 192px * var(--k))); } }
+  @keyframes letreiro-reverso { from { transform: translateX(calc(-50% - 382px * var(--k))); } to { transform: translateX(calc(-382px * var(--k))); } }
 
   /* 9. Transparência */
-  .transparencia { background: var(--cor-azul-claro-fundo); border-radius: 20px; display: grid; grid-template-columns: 1fr 479px; align-items: center; gap: 40px; padding: 4px 100px 0 89px; min-height: 548px; }
-  .transparencia :global(.botao) { margin-top: 70px; }
+  .home-transparencia { padding: 94px 0 132px; }
+  .transparencia { background: var(--cor-azul-claro-fundo); border-radius: 20px; display: grid; grid-template-columns: 1fr 479px; align-items: start; gap: 40px; padding: 4px 100px 0 89px; min-height: 548px; }
+  .transparencia > div { padding-top: 109px; }
+  .transparencia :global(.botao) { margin-top: 87px; }
 
   /* CELULAR E TABLET */
   @media (max-width: 1199px) {
+    /* Celular e tablet: os títulos quebram naturalmente (as quebras do Figma deixariam palavras sozinhas) */
+    h1, h2, h3 { white-space: normal; }
     .hero { min-height: 0; padding-bottom: 56px; }
     .hero :global(.hero__animacao) { position: relative; width: 100%; max-width: 560px; margin: 32px auto 0; }
-    .numeros { grid-template-columns: 1fr; margin-top: 48px; }
+    .numeros, .numeros:lang(en) { grid-template-columns: 1fr; margin-top: 48px; }
+    .hero h1:lang(en) { line-height: 1.037; }
     .numero { min-height: 0; }
     .desafio__grade, .grade-2x2, .transparencia { grid-template-columns: 1fr; }
-    .desafio__imagem { max-width: 455px; }
+    .desafio { margin-top: 0; padding: var(--espaco-secao) 0; min-height: 0; }
+    .desafio__grade { padding-left: var(--margem-lateral); row-gap: 40px; }
+    .desafio__texto, .desafio__texto:lang(en) { padding-top: 0; }
+    .desafio__caixa:lang(en) { width: 70.33%; }
+    .desafio__imagem { max-width: 455px; margin-bottom: 56px; }
     .desafio__texto .texto { margin-top: 40px; }
-    .bloco, .bloco--escuro { padding: 40px 28px; min-height: 0; }
+    .transformamos { padding-bottom: var(--espaco-secao); }
+    .bloco, .bloco--escuro, .bloco--sus { padding: 40px 28px; height: auto; }
+    .bloco--escuro { justify-content: flex-start; }
     .bloco--escuro :global(picture), .bloco--escuro :global(img) { width: 40%; }
     .home-portal .conteiner, .home-apoie .conteiner, .home-mensagem .conteiner { height: auto; display: grid; gap: 32px; padding-block: 56px; }
     .home-portal__texto, .home-apoie__texto, .home-mensagem__texto,
     .home-portal :global(.home-portal__video), .home-apoie :global(.home-apoie__video), .home-mensagem :global(.home-mensagem__video) { position: static; width: auto; }
     .home-apoie :global(.home-apoie__video) { order: 2; }
+    .home-apoie__texto { min-height: 0; }
+    .home-apoie__texto .texto { margin-bottom: 0; }
     .produto :global(.botao), .home-mensagem__texto :global(.botao), .home-apoie__texto :global(.botao) { margin-top: 40px; }
-    .divisoria { width: 90% !important; }
+    .divisoria { width: 90% !important; margin-left: auto; margin-right: auto; }
+    .divisoria--2 { margin-top: 0; }
     .saude { grid-template-columns: 1fr; min-height: 0; }
     .saude__foto { min-height: 420px; }
     .saude__depoimento { position: relative; left: auto; bottom: auto; width: auto; margin: -80px var(--margem-lateral) 30px; grid-row: 2; }
     .saude__painel { padding: 60px var(--margem-lateral); grid-row: 3; }
+    .saude__painel :global(.saude__formas) { width: 100%; max-width: 542px; }
     .saude__painel :global(.saude__formas) { margin-top: 60px; }
-    .letreiro :global(img) { max-height: 56px; }
+    .letreiro { --k: 0.5; margin-top: 24px; }
+    .parceiros { padding-top: var(--espaco-secao); }
+    .home-transparencia { padding: 0 0 var(--espaco-secao); }
     .transparencia { padding: 40px 28px; }
+    .transparencia > div { padding-top: 0; }
+    .transparencia :global(.botao) { margin-top: 40px; }
+  }
+  @media (min-width: 641px) and (max-width: 1199px) {
+    .numeros, .numeros:lang(en) { grid-template-columns: repeat(3, 1fr); gap: 12px; }
   }
   @media (max-width: 640px) {
     .grade-2x2 { margin-top: 48px; }

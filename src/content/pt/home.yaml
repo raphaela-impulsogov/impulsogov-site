@@ -106,7 +106,9 @@ saude_mental:
 
 # 8. Parceiros (logos passando)
 parceiros:
-  titulo: A transformação do SUS não acontece sozinha.
+  titulo: |-
+    A transformação do SUS
+    não acontece sozinha.
   botao: { texto: Conheça nossos parceiros →, link: "pagina:apoie" }
   logos:
     - { arquivo: comum/logos/mulago, descricao: Mulago }

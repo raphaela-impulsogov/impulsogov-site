@@ -16,7 +16,11 @@ seo:
 
 # 1. Abertura
 hero:
-  titulo: No life goes unseen by the world's largest public healthcare system.
+  titulo: |-
+    No life goes unseen
+    by the world's
+    largest public
+    healthcare system.
   texto: We are a nonprofit public health innovation organization. We use data and technology to help municipalities strengthen primary care, the front door of Brazil's public healthcare system.
   numeros:
     - { valor: "+420", legenda: partner municipalities }
@@ -109,7 +113,9 @@ saude_mental:
 
 # 8. Parceiros (logos passando)
 parceiros:
-  titulo: Transforming Brazil's public healthcare system doesn't happen alone.
+  titulo: |-
+    Transforming Brazil's public healthcare
+    system doesn't happen alone.
   botao: { texto: Meet our partners →, link: "pagina:apoie" }
   logos:
     - { arquivo: comum/logos/mulago, descricao: Mulago }
