@@ -4,6 +4,7 @@ import { getEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Botao from '../comum/Botao.astro';
 import Foto from '../comum/Foto.astro';
+import IconePlay from '../comum/IconePlay.astro';
 import { existeImagem } from '../../lib/imagens';
 import { formatar } from '../../lib/texto';
 import { resolverLink, type Idioma } from '../../lib/idiomas';
@@ -34,16 +35,18 @@ const tamanhoLogo = (arquivo: string) => LOGOS[arquivo.split('/').pop()!.replace
         <p class="texto" set:html={formatar(d.hero.texto)} />
       </div>
       <div class="hero__video">
-        {/* Forma turquesa atrás da foto (decorativa). O ícone de play já vem desenhado na foto da Lídia. */}
+        {/* Forma turquesa atrás da foto (decorativa). A foto da Lídia vem sem o play: o ícone é desenhado pelo site, na posição do Figma. */}
         <span class="hero__forma" aria-hidden="true"><Foto arquivo="comum/apoie-hero-forma" descricao="" prioridade /></span>
         {hrefVideo ? (
           <a class="video-capa" href={hrefVideo} target="_blank" rel="noopener">
             <Foto arquivo={d.hero.video_capa.arquivo} descricao={d.hero.video_capa.descricao} sizes="(max-width: 1199px) 90vw, 980px" prioridade />
+            <IconePlay />
           </a>
         ) : (
           <>
             <span class="video-capa pendente" title={`${pend} ${d.hero.nota_pendente ?? ''}`}>
               <Foto arquivo={d.hero.video_capa.arquivo} descricao={d.hero.video_capa.descricao} sizes="(max-width: 1199px) 90vw, 980px" prioridade />
+              <IconePlay />
             </span>
             {d.hero.nota_pendente && <p class="pendente-nota">{d.hero.nota_pendente}</p>}
           </>
@@ -213,6 +216,9 @@ const tamanhoLogo = (arquivo: string) => LOGOS[arquivo.split('/').pop()!.replace
   .hero__video .pendente-nota { position: absolute; z-index: 1; left: 0; top: 92.04%; transform: translateY(calc(-100% - 8px)); margin: 0; }
   .video-capa { position: relative; display: block; width: 94.63%; }
   .video-capa :global(img) { width: 100%; height: auto; }
+  .video-capa :global(.play) { left: 53.1%; top: 51.9%; width: 17.9%; } /* posição do play no Figma */
+  .video-capa :global(.play circle) { opacity: 0.75; }
+  .video-capa :global(.play path) { fill: var(--cor-branco); stroke: var(--cor-branco); } /* no Figma o triângulo desta capa é branco */
 
   .fundo, .numeros > :global(picture), .parceria > :global(picture) { position: absolute; inset: 0; width: 100%; height: 100%; }
   .numeros :global(.fundo), .parceria :global(.fundo) { width: 100%; height: 100%; object-fit: cover; }
