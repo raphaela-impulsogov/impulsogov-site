@@ -1,0 +1,65 @@
+# ==========================================================
+# PÁGINA SAÚDE MENTAL — versão em inglês
+# Endereço: /en/saude-mental
+# Instruções de preenchimento: veja o topo de home.yaml e de comum.yaml.
+# Linhas marcadas com "TRADUÇÃO PROVISÓRIA (não está no Figma)" foram traduzidas
+# sem texto em inglês no Figma: revisar.
+# ==========================================================
+
+seo:
+  titulo: Mental Health in Primary Care | ImpulsoGov # TRADUÇÃO PROVISÓRIA (não está no Figma)
+  descricao: We support municipalities in improving mental health care in primary health clinics, the front door of Brazil's public healthcare system. # TRADUÇÃO PROVISÓRIA (não está no Figma)
+
+# 1. Abertura
+hero:
+  marca: Saúde Mental
+  titulo: Mental health care can also start close to home.
+  texto: We support municipalities in improving mental health care in primary health clinics, the front door of Brazil's public healthcare system.
+  botao: { texto: Get in touch →, link: "#contato" }
+  dado:
+    numero: 50%
+    legenda: reduction in depressive symptoms
+  animacao:
+    descricao: "Animation: photos of mental health care sessions" # TRADUÇÃO PROVISÓRIA (não está no Figma)
+
+# 2. Vídeo
+video:
+  titulo: |-
+    Care has to come before
+    suffering gets worse.
+  texto: The service remains part of the public network. We strengthen the conditions for it to happen with greater reach and quality.
+  capa: { arquivo: comum/saude-video-capa, descricao: Watch the video about Mental Health } # TRADUÇÃO PROVISÓRIA (não está no Figma)
+  # Endereço do vídeo (ex.: https://www.youtube.com/watch?v=...). Vazio = pendente.
+  link:
+  nota_pendente: The video link is missing # TRADUÇÃO PROVISÓRIA (não está no Figma)
+
+# 3. Como funciona
+como_funciona:
+  etiqueta: HOW IT WORKS
+  titulo: Mental health is the 4th most frequent reason  for visits in primary care in Brazil's public healthcare system
+  caixas:
+    - imagem: { arquivo: comum/saude-formacoes, descricao: "" }
+      texto: We deliver trainings to strengthen mental health care in primary health clinics
+    - imagem: { arquivo: comum/saude-acolhimentos, descricao: "" }
+      texto: We support the implementation of welcoming sessions for mild to moderate emotional distress, referring severe cases to specialized care
+    - imagem: { arquivo: comum/saude-tutoria, descricao: "" }
+      texto: |-
+        We provide expert mentoring
+        and monitor the quality of care
+
+# 4 e 5. Depoimentos (o primeiro fica à esquerda, o segundo à direita)
+depoimentos:
+  - etiqueta: IN THE WORDS OF THOSE WE REACH
+    foto: { arquivo: comum/sm-depoimento-1, descricao: Dona Zilda }
+    citacao: '"I felt renewed by her words. They gave me strength and helped me a lot!"'
+    # No Figma em inglês não há a linha em branco que existe no português entre o 2º e o 3º parágrafo.
+    texto: |-
+      Dona Zilda spent her life in the countryside, in the interior of Sergipe.
+      As she grew older, she moved to Aracaju to be near her children, but lost her autonomy and the rhythm of rural life.
+      And so the suffering arrived in silence. That was when Larissa Brito, a professional trained by the Mental Health in Primary Care program, invited her to join the welcoming sessions.
+  - etiqueta: IN THE WORDS OF THOSE WHO MAKE IT HAPPEN
+    foto: { arquivo: comum/sm-depoimento-2, descricao: "Débora Leite, from the Aracaju Health Department" } # TRADUÇÃO PROVISÓRIA (não está no Figma)
+    citacao: '"The great impact of this partnership  is the humanization of care."'
+    texto: |-
+      For Débora Leite, from the Aracaju Health Department,
+      demand for mental health care in the municipality is growing and requires a response within primary care. A partner of ImpulsoGov since 2019, Aracaju's teams take part in the trainings to identify and welcome mild to moderate cases of emotional distress.
