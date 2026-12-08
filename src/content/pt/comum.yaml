@@ -40,6 +40,7 @@ acessibilidade:
   pausar_animacao: Pausar animação
   tocar_animacao: Tocar animação
   pendente: "Pendente:"
+  nova_aba: (abre em nova aba) # só para leitores de tela (não está no Figma)
 
 rodape:
   sobre: A ImpulsoGov é uma organização sem fins lucrativos de inovação em saúde pública. Desenvolvemos soluções tecnológicas baseadas em dados e estratégias de implementação para ampliar o acesso ao cuidado no SUS.

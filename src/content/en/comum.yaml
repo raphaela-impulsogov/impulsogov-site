@@ -44,6 +44,7 @@ acessibilidade:
   pausar_animacao: Pause animation # TRADUÇÃO PROVISÓRIA (não está no Figma)
   tocar_animacao: Play animation # TRADUÇÃO PROVISÓRIA (não está no Figma)
   pendente: "Pending:" # TRADUÇÃO PROVISÓRIA (não está no Figma)
+  nova_aba: (opens in a new tab) # TRADUÇÃO PROVISÓRIA (não está no Figma)
 
 rodape:
   sobre: ImpulsoGov is a nonprofit public health innovation organization. We develop data-driven technology solutions and implementation strategies to expand access to care in Brazil's public healthcare system.

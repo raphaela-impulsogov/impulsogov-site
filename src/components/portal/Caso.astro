@@ -92,11 +92,14 @@ const [a, b, c] = caso.indicadores;
     .caso__linha { display: none; }
     .caso h2, .caso .texto { white-space: normal; }
     .caso__formas, .caso__formas--fim { left: 50%; margin-left: -100px; }
-    .indicadores, .caso--verde .indicadores { grid-template-columns: 1fr 1fr; }
+    /* minmax(0, 1fr): colunas sempre iguais e sem estourar a tela; palavras longas hifenizam (ou quebram, se preciso) */
+    .indicadores, .caso--verde .indicadores { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .indicador > div { min-width: 0; }
+    .indicador strong, .indicador span { overflow-wrap: anywhere; hyphens: auto; -webkit-hyphens: auto; }
   }
   @media (max-width: 640px) {
     .caso { margin-top: 48px; padding: 48px 0; }
-    .indicadores, .caso--verde .indicadores { grid-template-columns: 1fr; }
+    .indicadores, .caso--verde .indicadores { grid-template-columns: minmax(0, 1fr); }
     .indicador { min-height: 0; padding: 28px 24px; }
     .indicador :global(.indicador__forma), .indicador .circulo { width: 88px; height: auto; }
     .indicador .circulo { height: 88px; }

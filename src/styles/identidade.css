@@ -117,8 +117,11 @@
   /* ---------- Cores de texto sobre fundo escuro ---------- */
   --cor-texto-sobre-escuro: var(--cor-azul-claro-fundo);
 
-  /* ---------- Foco do teclado (contorno que aparece ao navegar com Tab) ---------- */
-  --cor-foco: var(--cor-laranja);
+  /* ---------- Foco do teclado (contorno que aparece ao navegar com Tab) ----------
+     Anel em dois tons: contorno azul-escuro por fora e faixa branca por dentro. Assim sempre há contraste
+     de pelo menos 3:1 com o fundo (branco, azul-claro, laranja → azul-escuro; azul-escuro → branco). */
+  --cor-foco: var(--cor-azul-escuro);
+  --cor-foco-interno: var(--cor-branco);
   --espessura-foco: 3px;
 
   /* ---------- Outros tamanhos fixos ---------- */

@@ -31,7 +31,8 @@ b, strong { font-weight: var(--peso-semi); }
 .quebra { white-space: pre-line; }
 
 /* Foco visível para quem navega pelo teclado */
-:focus-visible { outline: var(--espessura-foco) solid var(--cor-foco); outline-offset: 3px; border-radius: 4px; }
+/* Anel em dois tons (cores em identidade.css): faixa branca colada no elemento + contorno azul-escuro por fora */
+:focus-visible { outline: var(--espessura-foco) solid var(--cor-foco); outline-offset: var(--espessura-foco); box-shadow: 0 0 0 var(--espessura-foco) var(--cor-foco-interno); border-radius: 4px; }
 .pular-conteudo { position: absolute; left: 16px; top: -100px; z-index: 100; background: var(--cor-azul-escuro); color: var(--cor-branco); padding: 12px 20px; border-radius: var(--canto-botao); font-weight: var(--peso-semi); text-decoration: none; }
 .pular-conteudo:focus { top: 16px; }
 

@@ -51,6 +51,8 @@ const comum = defineCollection({
       pausar_animacao: z.string(),
       tocar_animacao: z.string(),
       pendente: z.string(),
+      /** aviso lido só pelo leitor de tela em links que abrem em nova aba (ex.: vídeos do YouTube) */
+      nova_aba: z.string(),
     }),
     rodape: z.strictObject({
       sobre: z.string(),

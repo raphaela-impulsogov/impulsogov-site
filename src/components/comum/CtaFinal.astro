@@ -14,7 +14,9 @@ interface Props {
 const { idioma, comum } = Astro.props;
 const cta = comum.cta_final;
 const pend = comum.acessibilidade.pendente;
-const tamanho = '(max-width: 1199px) calc(100vw - 40px), 794px';
+/* Até 640px o cartão é mais alto (794:420) que a foto (794:305) e a foto é recortada nas laterais (object-fit: cover):
+   ela aparece 1,38× mais larga que o cartão, então pedimos a imagem nessa largura para ficar nítida em retina. */
+const tamanho = '(max-width: 640px) calc((100vw - 40px) * 1.38), (max-width: 1199px) calc(100vw - 40px), 794px';
 ---
 <section class="secao cta-secao">
   <div class="conteiner cta-final">

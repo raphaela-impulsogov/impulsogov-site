@@ -223,6 +223,11 @@ const estiloLogo = (arquivo: string) => {
   .hero h1:lang(en) { line-height: 0.91; }
   .numeros:lang(en) { margin-top: 45px; }
   .hero__texto .texto { margin-top: 45px; max-width: 719px; line-height: 30px; }
+  /* Inglês no computador: no Figma o parágrafo fica 5px mais perto do título (cartões no mesmo lugar) */
+  @media (min-width: 1200px) {
+    .hero__texto .texto:lang(en) { margin-top: 40px; }
+    .numeros:lang(en) { margin-top: 50px; }
+  }
   .hero :global(.hero__animacao) { position: absolute; right: 0; top: 0; width: 54.05%; max-width: 934px; }
   .numeros { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, 349px); gap: 18px; margin-top: 103px; }
   .numero { background: var(--cor-azul-escuro); border-radius: var(--canto-cartao); padding: 37px 25px 37px 35px; display: flex; flex-direction: column; gap: 38px; }
@@ -333,13 +338,14 @@ const estiloLogo = (arquivo: string) => {
   .letreiros { position: relative; }
   /* mesmo estilo do botão de pausa das animações (Animacao.astro) */
   .letreiros__controle {
-    position: absolute; right: 12px; bottom: 0; z-index: 3;
-    width: 36px; height: 36px; border-radius: 50%; border: 0; cursor: pointer;
+    position: absolute; right: 6px; bottom: -6px; z-index: 3;
+    width: 48px; height: 48px; border-radius: 50%; border: 0; padding: 0; cursor: pointer;
     display: grid; place-items: center;
-    background: var(--cor-fundo-cabecalho); color: var(--cor-azul-escuro);
-    box-shadow: 0 2px 10px var(--cor-sombra);
+    background: none; color: var(--cor-azul-escuro);
     opacity: 0.75; transition: opacity var(--tempo-transicao);
   }
+  /* área de toque de 48×48px; o círculo visível (36px) fica no ::before, no mesmo lugar de antes */
+  .letreiros__controle::before { content: ''; position: absolute; inset: 6px; z-index: -1; border-radius: 50%; background: var(--cor-fundo-cabecalho); box-shadow: 0 2px 10px var(--cor-sombra); }
   .letreiros__controle:hover, .letreiros__controle:focus-visible { opacity: 1; }
   .letreiros__controle svg { width: 14px; height: 14px; fill: currentColor; }
   .letreiros__controle .icone-pausar { display: none; }
@@ -408,6 +414,9 @@ const estiloLogo = (arquivo: string) => {
     .saude__painel :global(.saude__formas) { width: 100%; max-width: 542px; }
     .saude__painel :global(.saude__formas) { margin-top: 60px; }
     .letreiro { --k: 0.5; margin-top: 24px; }
+    /* botão de pausa abaixo dos logos (no celular ele cobriria os logos da segunda fila) */
+    .letreiros { padding-bottom: 52px; }
+    .letreiros__controle { bottom: 0; right: calc(var(--margem-lateral) - 6px); }
     .parceiros { padding-top: var(--espaco-secao); }
     .home-transparencia { padding: 0 0 var(--espaco-secao); }
     .transparencia { padding: 40px 28px; }

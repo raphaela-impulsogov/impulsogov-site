@@ -121,16 +121,16 @@ const h = imagemPoster?.height;
 <style>
   .animacao { position: relative; }
   .animacao video { width: 100%; height: auto; }
+  /* O botão é uma área de toque de 48×48px; o círculo visível (36px) é desenhado no ::before, no mesmo lugar de antes
+     (12px da borda do vídeo) */
   .animacao__controle {
-    position: absolute; right: 12px; bottom: 12px; z-index: 3;
-    width: 36px; height: 36px; border-radius: 50%; border: 0; cursor: pointer;
+    position: absolute; right: 6px; bottom: 6px; z-index: 3;
+    width: 48px; height: 48px; border-radius: 50%; border: 0; padding: 0; cursor: pointer;
     display: grid; place-items: center;
-    background: var(--cor-fundo-cabecalho); color: var(--cor-azul-escuro);
-    box-shadow: 0 2px 10px var(--cor-sombra);
+    background: none; color: var(--cor-azul-escuro);
     opacity: 0.75; transition: opacity var(--tempo-transicao);
   }
-  /* área de toque de 48×48px (o círculo visível continua com 36px) */
-  .animacao__controle::before { content: ''; position: absolute; inset: -6px; border-radius: 50%; }
+  .animacao__controle::before { content: ''; position: absolute; inset: 6px; z-index: -1; border-radius: 50%; background: var(--cor-fundo-cabecalho); box-shadow: 0 2px 10px var(--cor-sombra); }
   .animacao__controle:hover, .animacao__controle:focus-visible { opacity: 1; }
   .animacao__controle svg { width: 14px; height: 14px; fill: currentColor; }
   .animacao__controle .icone-pausar { display: none; }

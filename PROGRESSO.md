@@ -45,10 +45,9 @@ Branch: `astro` · Versão antiga (HTML) continua intacta no `main`.
   Para chegar a 99 na Início e no Portal: CSS dentro da própria página e imagens paradas dos vídeos carregadas só quando o vídeo se aproxima da tela (versão menor no celular).
 
 ## Em andamento
-- [ ] Correções da 1ª rodada de revisão adversarial (abaixo).
+- [ ] 3ª rodada de revisão adversarial (conferir as correções da 2ª).
 
 ## Falta
-- [ ] 2ª rodada de revisão adversarial, até não sobrar nada relevante.
 - [ ] Fotos originais em alta que não estavam no Drive (o conector do Drive não baixa arquivos acima de 10 MB): Conselho (Paulo, Márcia, Moisés, Luana), card "Para municípios", logos Arapyaú, Vetor Brasil, Vital Strategies, CLP e Insper (de preferência SVG); se possível, capa do vídeo de Saúde Mental e 3ª foto de fundo da doação.
 - [ ] Para o time de tecnologia: a página "não encontrada" em inglês (`/en/404`) precisa de uma regra na hospedagem para aparecer em endereços `/en/...` inexistentes (sem ela, a Vercel mostra a 404 em português). Não configuramos a Vercel, por regra.
 
@@ -72,9 +71,13 @@ Branch: `astro` · Versão antiga (HTML) continua intacta no `main`.
 | 08/12 | Linha tracejada ligando os casos de sucesso do Portal incluída | Existe no Figma, faltava no site |
 | 08/12 | Página 404 com texto simples (não existe no Figma) | Exigência do projeto; texto a aprovar |
 | 08/12 | Código Pix "copia e cola" cadastrado (PT e EN), enviado pela Raphaela; o QR code do site já tinha exatamente o mesmo código (conferido lendo o QR) | Pedido explícito da Comunicação |
+| 08/12 | Menu principal nunca menor que 12px na tela (escala entre 1200 e 1440px) | Decisão delegada pela Comunicação; legibilidade |
+| 08/12 | Links dos vídeos: Lídia https://youtu.be/MqifuDyQZ4E; Saúde Mental na APS https://youtu.be/xrfjFKeis2w | Enviados pela Comunicação |
 | 08/12 | "Faça parte do impulso" em azul médio sobre branco (2,9:1) e texto branco sobre azul médio em "Seja um apoiador" (Apoie) mantidos como no Figma | Decisão consciente da Comunicação, abaixo do mínimo de contraste recomendado |
 
 ## Dúvidas em aberto (para a Comunicação)
+11. Assinatura "Larissa" (Início): no Figma está em Google Sans Flex (única linha do site nessa fonte). Recomendação: trocar para Inter. Aguardando confirmação.
+12. Transparência, botão "Seja um apoiador": no Figma tem um ícone de copiar depois da seta (parece sobra do botão do Pix). Não incluído — confirmar.
 1. "Larissa Britto" (Home) ou "Larissa Brito" (Saúde Mental)? O Figma tem a mesma diferença.
 2. "+420 municípios" (Home, Sobre nós) ou "+430" (Apoie)? E "Mais de 410" em 2025 (linha do tempo).
 3. A faixa do topo fala do Relatório 2025, mas a seção de relatórios destaca o de 2026.
@@ -113,5 +116,22 @@ Branch: `astro` · Versão antiga (HTML) continua intacta no `main`.
   - vídeo dos Relatórios mais baixo no site final;
   - textos muito pequenos na escala 1200px;
   - menu do celular sem fechar ao tocar fora.
-- **Correções:** em andamento (4 agentes em paralelo, por grupo de arquivos).
+- **Correções:** todas feitas (4 agentes em paralelo, por grupo de arquivos).
+
+### Rodada 2 (08/12/2026) — 3 revisores novos + comparação site final × modo de teste nas 14 páginas
+- **Sem problemas:** Saúde Mental, Apoie e Transparência a 1–3px do Figma; textos iguais ao Figma; sem rolagem lateral de 1728 a 320px; sem erros no console; Pix copia o código completo; posters dos vídeos aparecem antes do vídeo (versão menor no celular); site final idêntico ao de teste.
+- **Encontrado e corrigido:**
+  - menu do celular sumia e travava a página quando aberto depois de rolar; "Contato" não fechava o menu (alto);
+  - Sobre nós descia até 32px (PT) / 66px (EN) em relação ao Figma — agora igual ao Figma;
+  - rodapé: colunas do inglês fora do lugar; "Política de privacidade" e "© 2026" quebrando em 2 linhas (1200px e celular);
+  - cards de "Palmeira das Missões" (Portal) cortados a 320px;
+  - contorno de foco laranja com pouco contraste → contorno azul-escuro com faixa branca (aparece em qualquer fundo);
+  - botões de pausa pequenos para o toque e cobrindo logos no celular;
+  - "Soluções" no menu do celular anunciava estado errado para leitores de tela;
+  - "Saúde Mental"/"Portal Impulso" no inglês marcados como português (pronúncia certa no leitor de tela);
+  - vídeos do YouTube avisam que abrem em nova aba (leitor de tela);
+  - Transparência no celular: ordem do Tab e "que" sozinho no título;
+  - fotos do "Faça parte" levemente suaves no celular; nomes × cargos do time iguais na escala 1200px;
+  - parágrafo da abertura da Início em inglês 5px abaixo do Figma.
+- **Mantido (consciente):** sem JavaScript, as animações aparecem sem a imagem parada (raríssimo; carregar sempre deixaria o site mais lento).
 

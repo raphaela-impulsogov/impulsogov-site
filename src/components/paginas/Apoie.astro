@@ -41,6 +41,7 @@ const tamanhoLogo = (arquivo: string) => LOGOS[arquivo.split('/').pop()!.replace
           <a class="video-capa" href={hrefVideo} target="_blank" rel="noopener">
             <Foto arquivo={d.hero.video_capa.arquivo} descricao={d.hero.video_capa.descricao} sizes="(max-width: 1199px) 90vw, 980px" prioridade />
             <IconePlay />
+            <span class="oculto-acessivel">{` ${comum.acessibilidade.nova_aba}`}</span>
           </a>
         ) : (
           <>
@@ -275,7 +276,7 @@ const tamanhoLogo = (arquivo: string) => LOGOS[arquivo.split('/').pop()!.replace
   .carrossel { margin-top: 50px; }
   .carrossel__trilho { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding-inline: 60px; scroll-padding-inline: 60px; scrollbar-width: none; }
   .carrossel__trilho::-webkit-scrollbar { display: none; }
-  .carrossel__trilho:focus-visible { outline-offset: -4px; }
+  .carrossel__trilho:focus-visible { outline-offset: -6px; box-shadow: inset 0 0 0 6px var(--cor-foco-interno); } /* anel por dentro: faixa branca encostada no contorno */
   .carrossel__item { flex: 0 0 592px; max-width: 86vw; scroll-snap-align: start; background: var(--cor-cinza); border-radius: var(--canto-cartao-grande); padding: 65px 53px 40px 60px; height: 543px; display: flex; }
   .carrossel__item:first-child { padding-right: 66px; } /* texto do 1º card com 466px no Figma */
   .carrossel__item figure { display: flex; flex-direction: column; gap: 22px; width: 100%; }
