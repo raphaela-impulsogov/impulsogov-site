@@ -179,8 +179,8 @@ const valores = [
   .valor:hover :global(img), .valor:focus :global(img) { opacity: 0; }
   .valor--escuro { background: var(--cor-azul-escuro); color: var(--cor-branco); }
   .valor--claro { background: var(--cor-azul-claro-fundo); }
-  .valor--azul { background: var(--cor-azul); color: var(--cor-texto-sobre-cor); }
-  .valor--laranja { background: var(--cor-laranja); color: var(--cor-texto-sobre-cor); }
+  .valor--azul { background: var(--cor-azul); }
+  .valor--laranja { background: var(--cor-laranja); }
   /* Ao passar o mouse o texto aparece e o fundo clareia (intenção da agência no protótipo) */
   .valor { transition: background-color var(--tempo-transicao) ease-out; }
   .valor--azul:hover, .valor--azul:focus, .valor--azul:focus-within { background: var(--cor-azul-hover-valor); }
@@ -240,6 +240,8 @@ const valores = [
     .valores__grade, .diretoria__grade { grid-template-columns: 1fr 1fr; }
     /* Sem mouse: o texto dos valores fica sempre visível */
     .valor p { position: static; opacity: 1; margin-top: 16px; }
+    .valor--azul { background: var(--cor-azul-hover-valor); }
+    .valor--laranja { background: var(--cor-laranja-hover-valor); }
     .valor :global(img) { position: static; margin: 24px 0 0 auto; width: 100px; opacity: 1 !important; }
     .conselho__grade { grid-template-columns: 1fr 1fr; }
     .conselho__titulo { grid-column: 1 / -1; }
@@ -249,6 +251,8 @@ const valores = [
   }
   @media (hover: none) {
     .valor p { position: static; opacity: 1; margin-top: 16px; }
+    .valor--azul { background: var(--cor-azul-hover-valor); }
+    .valor--laranja { background: var(--cor-laranja-hover-valor); }
     .valor :global(img) { position: static; margin: 24px 0 0 auto; width: 100px; opacity: 1 !important; }
   }
   @media (max-width: 640px) {

@@ -39,11 +39,12 @@
   --cor-branco-60: rgba(255, 255, 255, 0.6);
   --cor-fundo-cabecalho: rgba(255, 255, 255, 0.92);
   --cor-sombra: rgba(17, 67, 85, 0.15);
-  /* Acessibilidade (contraste mínimo WCAG AA): texto escuro um pouco mais forte
-     sobre fundo azul ou laranja, e tons mais claros dos cartões de Valores ao passar o mouse */
-  --cor-texto-sobre-cor: #0b3240;
-  --cor-azul-hover-valor: #8cceda;
-  --cor-laranja-hover-valor: #f6baaa;
+  /* Cartões de Valores (Sobre nós): ao passar o mouse, o fundo clareia para um tom
+     da própria identidade, e o texto azul-escuro fica bem legível (decisão da Comunicação, 08/12) */
+  --cor-azul-hover-valor: var(--cor-azul-claro);
+  --cor-laranja-hover-valor: var(--cor-laranja-claro);
+  /* Portal Impulso */
+  --cor-linha-conectora: rgba(17, 67, 85, 0.5); /* linha tracejada que liga as seções aos "Casos de sucesso" */
 
   /* ---------- Fonte ---------- */
   --fonte: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
