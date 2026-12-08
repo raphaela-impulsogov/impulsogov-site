@@ -190,9 +190,9 @@ const tamanhoLogo = (arquivo: string) => LOGOS[arquivo.split('/').pop()!.replace
   .documento h3 { font-size: var(--tamanho-subtitulo); line-height: 1; min-height: 48px; }
   .documento__acao { display: inline-block; margin-top: 29px; font: inherit; font-size: var(--tamanho-texto-menor); line-height: 1.54; text-decoration: underline; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
   button.documento__acao { margin-top: 23px; }
-  .documento ul { display: grid; gap: 16px; margin-top: 16px; font-size: 16px; line-height: 1; }
+  .documento ul { display: grid; gap: 16px; margin-top: 16px; font-size: var(--tamanho-documento-ano); line-height: 1; }
   .documento ul:not([hidden]) + .documento__acao { margin-top: 16px; }
-  .documento ul a, .documento ul span { font-size: 16px; line-height: 1; }
+  .documento ul a, .documento ul span { font-size: var(--tamanho-documento-ano); line-height: 1; }
 
   /* 4. Quem já apoiou (Figma 364:2954) */
   .apoiadores { background: var(--cor-azul-claro-fundo); text-align: center; padding-top: 66px; padding-bottom: 66px; }

@@ -82,6 +82,8 @@ const langProduto = (texto: string) => (nomesPt && [nomesPt.portal, nomesPt.saud
     menu?.classList.toggle('aberto', aberto);
     botaoMenu?.setAttribute('aria-expanded', String(aberto));
     document.documentElement.classList.toggle('menu-aberto', aberto);
+    /* altura que sobra abaixo do cabeçalho (a faixa do topo pode estar visível acima dele) */
+    if (aberto && menu) menu.style.maxHeight = `${Math.max(200, window.innerHeight - menu.getBoundingClientRect().top)}px`;
   };
   botaoMenu?.addEventListener('click', () => mostrarMenu(!menu!.classList.contains('aberto')));
   celular.addEventListener('change', (e) => { if (!e.matches) mostrarMenu(false); });
@@ -131,6 +133,8 @@ const langProduto = (texto: string) => (nomesPt && [nomesPt.portal, nomesPt.saud
 <style>
   .faixa-topo { display: block; background: var(--cor-azul-claro); color: var(--cor-azul-escuro); font-size: var(--tamanho-pequeno); line-height: 24px; text-align: center; padding: 10px var(--margem-lateral) 9px; text-decoration: none; }
   .faixa-topo :global(u) { text-decoration: underline; }
+  /* foco desenhado por dentro: a faixa ocupa a largura toda e encosta no topo da tela */
+  .faixa-topo:focus-visible { outline-offset: -6px; box-shadow: inset 0 0 0 6px var(--cor-foco-interno); }
   /* No Figma o texto da faixa fica centralizado 44px à esquerda do centro da página */
   @media (min-width: 1200px) { .faixa-topo { padding-right: calc(var(--margem-lateral) + 88px); } }
 
@@ -177,16 +181,16 @@ const langProduto = (texto: string) => (nomesPt && [nomesPt.portal, nomesPt.saud
     .menu-celular { display: grid; }
     /* trava só o <html>: travar também o <body> o transformaria na caixa que rola e o cabeçalho deixaria de ficar fixo */
     :global(html.menu-aberto) { overflow: hidden; }
-    .menu { display: none; position: absolute; top: 72px; left: 0; right: 0; background: var(--cor-branco); flex-direction: column; align-items: stretch; padding: 12px var(--margem-lateral) 24px; border-bottom: 1px solid var(--cor-azul-escuro); max-height: calc(100vh - 72px); overflow-y: auto; }
+    .menu { display: none; position: absolute; top: 72px; left: 0; right: 0; background: var(--cor-branco); flex-direction: column; align-items: stretch; padding: 12px var(--margem-lateral) 24px; border-bottom: 1px solid var(--cor-azul-escuro); max-height: calc(100dvh - 72px); overflow-y: auto; overscroll-behavior: contain; }
     .menu.aberto { display: flex; }
     .menu ul { flex-direction: column; align-items: flex-start; gap: 0 !important; width: 100%; }
     .menu__principal, .menu__direita { position: static; transform: none; }
     .menu__direita > li:first-child { width: auto; }
     .submenu > button { top: 0; }
-    .menu a, .menu button, .submenu__titulo { display: block; padding: 14px 0; font-size: 18px; }
+    .menu a, .menu button, .submenu__titulo { display: block; padding: 14px 0; font-size: var(--tamanho-menu-celular); }
     /* "Soluções" vira título: o botão de abrir/fechar só existe no computador */
     .submenu:not(.idioma) > button { display: none; }
-    .submenu__titulo { font: var(--peso-medio) 18px/1.2 var(--fonte); color: var(--cor-preto); }
+    .submenu__titulo { font: var(--peso-medio) var(--tamanho-menu-celular)/1.2 var(--fonte); color: var(--cor-preto); }
     .submenu__titulo.atual { text-decoration: underline; text-underline-offset: 3px; }
     .submenu__lista a { padding: 11px 0; }
     /* seta do idioma na mesma linha do texto */

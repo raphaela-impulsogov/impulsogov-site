@@ -45,7 +45,7 @@ Branch: `astro` · Versão antiga (HTML) continua intacta no `main`.
   Para chegar a 99 na Início e no Portal: CSS dentro da própria página e imagens paradas dos vídeos carregadas só quando o vídeo se aproxima da tela (versão menor no celular).
 
 ## Em andamento
-- [ ] 3ª rodada de revisão adversarial (conferir as correções da 2ª).
+- (nada)
 
 ## Falta
 - [ ] Fotos originais em alta que não estavam no Drive (o conector do Drive não baixa arquivos acima de 10 MB): Conselho (Paulo, Márcia, Moisés, Luana), card "Para municípios", logos Arapyaú, Vetor Brasil, Vital Strategies, CLP e Insper (de preferência SVG); se possível, capa do vídeo de Saúde Mental e 3ª foto de fundo da doação.
@@ -135,3 +135,12 @@ Branch: `astro` · Versão antiga (HTML) continua intacta no `main`.
   - parágrafo da abertura da Início em inglês 5px abaixo do Figma.
 - **Mantido (consciente):** sem JavaScript, as animações aparecem sem a imagem parada (raríssimo; carregar sempre deixaria o site mais lento).
 
+### Rodada 3 (08/12/2026) — 1 revisor novo, conferindo as correções da 2ª + varredura geral (14 páginas, 1728 → 320px)
+- **Sem problemas:** todas as correções da 2ª rodada funcionando (menu do celular, rodapé nas posições do Figma, contorno de foco em todos os fundos, botões de pausa, Sobre nós igual ao Figma); sem rolagem lateral; sem erros no console; um H1 por página; links no idioma certo; build sem erros nem avisos.
+- **Encontrado e corrigido:**
+  - menu do celular passava da tela em celulares deitados ou baixos (seletor de idioma inalcançável) — agora ocupa só o espaço livre e rola por dentro;
+  - contorno de foco da faixa do topo quase invisível — agora desenhado por dentro da faixa;
+  - anos dos documentos (Transparência) abaixo de 12px na escala 1200px, e dois tamanhos escritos direto no componente — movidos para `identidade.css`;
+  - palavras curtas sozinhas na última linha de títulos no celular — títulos abaixo de 1200px evitam isso automaticamente.
+- **Mantido (cosmético):** hifenização forte nos cards dos casos do Portal em colunas estreitas; logos de parceiros a 1,8–1,9x em 768px; menu do celular sem "prender" o Tab (Esc e toque fora fecham).
+- **Resultado:** nada relevante restante.

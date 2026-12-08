@@ -65,3 +65,8 @@ b, strong { font-weight: var(--peso-semi); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
 }
+
+/* Abaixo de 1200px as quebras do Figma não valem: evita palavra curta sozinha na última linha dos títulos */
+@media (max-width: 1199px) {
+  h1, h2, h3 { text-wrap: pretty; }
+}
