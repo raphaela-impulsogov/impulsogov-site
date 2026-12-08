@@ -38,12 +38,12 @@ premios:
   titulo: Destaque entre quem entende de impacto
   texto: Nossa atuação lado a lado com municípios brasileiros teve repercussão dentro e fora do país.
   selos:
-    - { arquivo: comum/premios/doebem, descricao: doebem }
-    - { arquivo: comum/premios/mulago, descricao: Mulago }
-    - { arquivo: comum/premios/wsa, descricao: WSA Winner 2025 }
-    - { arquivo: comum/premios/health-seal, descricao: Health Seal 2025 / MIT Solve }
-    - { arquivo: comum/premios/100x, descricao: 100x Impact Accelerator }
-    - { arquivo: comum/premios/melhores-ongs, descricao: Melhores ONGs 2025 }
+    - { arquivo: comum/premios/premio-1, descricao: doebem }
+    - { arquivo: comum/premios/premio-2, descricao: Mulago }
+    - { arquivo: comum/premios/premio-3, descricao: WSA Winner 2025 }
+    - { arquivo: comum/premios/premio-4, descricao: Health Seal 2025 / MIT Solve }
+    - { arquivo: comum/premios/premio-5, descricao: 100x Impact Accelerator }
+    - { arquivo: comum/premios/premio-6, descricao: Melhores ONGs 2025 }
 
 # 4. Valores (o texto aparece ao passar o mouse no cartão)
 valores:

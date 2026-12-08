@@ -17,6 +17,13 @@ const comum = (await getEntry('comum', `${idioma}/comum`))!.data;
 const d = (await getEntry('saude-mental', `${idioma}/saude-mental`))!.data;
 const a11y = comum.acessibilidade;
 const hrefVideo = resolverLink(idioma, d.video.link);
+// Formas do topo (4 desenhos soltos), posições do Figma em px dentro da área de 925 × 894 da direita
+const formasHero = [
+  { nome: 'comum/saude-hero-forma-1', x: 481, y: -207, w: 444 },
+  { nome: 'comum/saude-hero-forma-4', x: 0, y: 672, w: 443.636 },
+  { nome: 'comum/saude-hero-forma-2', x: 3, y: -222, w: 437 },
+  { nome: 'comum/saude-hero-forma-3', x: 488, y: 646, w: 437 },
+];
 ---
 <Base idioma={idioma} pagina="saude-mental" titulo={d.seo.titulo} descricao={d.seo.descricao} imagemCompartilhamento={d.seo.imagem_compartilhamento}>
   <section class="hero">
@@ -28,7 +35,9 @@ const hrefVideo = resolverLink(idioma, d.video.link);
         <Botao texto={d.hero.botao.texto} href={resolverLink(idioma, d.hero.botao.link)} cor="azul" hover="branco" rotuloPendente={a11y.pendente} />
       </div>
       <div class="hero__visual">
-        <Foto arquivo="comum/saude-hero-formas" descricao="" sizes="(max-width: 1199px) 100vw, 925px" prioridade />
+        <div class="formas-hero" aria-hidden="true">
+          {formasHero.map((f) => <Image class="formas-hero__item" src={imagem(f.nome)} alt="" loading="eager" style={`left: ${f.x / 9.25}%; top: ${f.y / 8.94}%; width: ${f.w / 9.25}%`} />)}
+        </div>
         <div class="dado">
           <Animacao class="dado__video" nome="saude-dado" descricao={d.hero.animacao.descricao} largura={925} idioma={idioma} rotuloPausar={a11y.pausar_animacao} rotuloTocar={a11y.tocar_animacao} />
           <p class="dado__texto">
@@ -67,7 +76,7 @@ const hrefVideo = resolverLink(idioma, d.video.link);
       <h2 class="titulo" set:html={formatar(d.como_funciona.titulo)} />
       <ul class="caixas-3">
         {d.como_funciona.caixas.map((c) => (
-          <li class="caixa-branca">
+          <li class="caixa-branca" style={`--largura-foto: ${imagem(c.imagem.arquivo).width / 2}px`}>
             <Foto arquivo={c.imagem.arquivo} descricao={c.imagem.descricao} sizes="(max-width: 640px) 80vw, 307px" />
             <p class="texto-menor" set:html={formatar(c.texto)} />
           </li>
@@ -102,8 +111,9 @@ const hrefVideo = resolverLink(idioma, d.video.link);
   .hero h1 { margin-top: 52px; max-width: 464px; }
   .hero .texto { margin-top: 42px; max-width: 481px; line-height: 1.364; }
   .hero__texto :global(.botao) { margin-top: auto; }
-  .hero__visual { position: relative; margin-right: 4px; }
-  .hero__visual > :global(picture img), .hero__visual > :global(img) { width: 100%; height: auto; }
+  .hero__visual { position: relative; margin: 0 4px 0 -4px; } /* 925px a 739px da esquerda, como no Figma */
+  .formas-hero { position: relative; aspect-ratio: 925 / 894; overflow: hidden; }
+  .formas-hero :global(.formas-hero__item) { position: absolute; height: auto; max-width: none; }
   .dado { position: absolute; left: 0; top: 32.2%; width: 100%; aspect-ratio: 925 / 318; border-radius: 22.5px; overflow: hidden; background: var(--cor-branco); }
   .dado :global(.dado__video), .dado :global(.dado__video video) { width: 100%; height: 100%; object-fit: cover; }
   .dado__texto { position: absolute; left: 3.8%; top: 22%; color: var(--cor-azul-escuro); }
@@ -126,7 +136,7 @@ const hrefVideo = resolverLink(idioma, d.video.link);
   .como-funciona h2 { margin: 37px auto 0; max-width: 1277px; min-height: 168px; font-size: var(--tamanho-extra-7); }
   .caixas-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; max-width: 1603px; margin: 39px auto 0; text-align: left; }
   .caixa-branca { background: var(--cor-branco); color: var(--cor-azul-escuro); border-radius: 20px; padding: 56px 53px 45px; min-height: 611px; display: flex; flex-direction: column; gap: 85px; }
-  .caixa-branca :global(img) { width: 307px; max-width: 100%; height: auto; aspect-ratio: 307 / 305; object-fit: contain; }
+  .caixa-branca :global(img) { width: var(--largura-foto, 307px); max-width: 100%; height: auto; }
   .caixa-branca p { max-width: 411px; }
 
   .depoimento { position: relative; min-height: 945px; display: flex; align-items: flex-start; }
@@ -147,6 +157,7 @@ const hrefVideo = resolverLink(idioma, d.video.link);
   @media (max-width: 1199px) {
     .hero { min-height: 0; padding-bottom: 56px; }
     .hero__grade { grid-template-columns: 1fr; gap: 48px; }
+    .hero__visual { margin: 0; }
     .hero__texto { padding-top: 56px; min-height: 0; }
     .hero__texto :global(.botao) { margin-top: 40px; }
     .caixas-3 { grid-template-columns: 1fr 1fr; }
@@ -171,16 +182,16 @@ const hrefVideo = resolverLink(idioma, d.video.link);
   @media (max-width: 640px) {
     .caixas-3 { grid-template-columns: 1fr; gap: 16px; }
     .caixa-branca { gap: 24px; padding: 24px; }
-    .caixa-branca :global(img) { width: 200px; }
+    .caixa-branca :global(img) { width: calc(var(--largura-foto, 307px) * 0.65); }
     /* "50%": cartão próprio (texto em cima, vídeo embaixo) */
-    .hero__visual { display: flex; flex-direction: column; margin-right: 0; }
+    .hero__visual { display: flex; flex-direction: column; }
     .dado { position: relative; top: auto; order: -1; aspect-ratio: auto; display: flex; flex-direction: column; }
     .dado__texto { position: static; order: -1; padding: 24px 20px 4px; }
     .dado :global(.dado__video) { aspect-ratio: 16 / 10; height: auto; }
     .dado :global(.dado__video video) { object-position: right center; }
     .dado__texto span { gap: 16px; margin-top: 12px; max-width: none; }
     .dado__texto :global(img) { width: 48px; }
-    .hero__visual > :global(picture), .hero__visual > :global(img) { display: none; } /* a imagem das formas já traz uma cópia do cartão "50%" */
+    .formas-hero { display: none; } /* no celular o cartão "50%" fica sozinho, sem as formas em volta */
     .video-capa { margin-top: 40px; }
     .video-capa :global(.play) { width: 72px; }
   }
