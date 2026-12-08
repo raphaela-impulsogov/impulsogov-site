@@ -60,3 +60,7 @@ npm run preview  # mostra o site final
 15. Transparência: layout da versão 1 do Figma; seção Relatórios inteira no azul do fundo da animação, com texto azul-escuro; etiqueta "Quem já apoiou" no azul médio do Figma (decisões de 08/12/2026).
 16. Sobre nós / Valores: versão 1 (texto aparece ao passar o mouse e o fundo clareia para azul-claro / laranja-claro da identidade; em telas de toque e < 1200px o texto fica sempre visível, já com o fundo claro). Texto sempre no azul-escuro do Figma.
 17. Botão "Copiar código Pix" (Apoie): ao passar o mouse fica azul-escuro (no Figma ficaria branco e sumiria sobre o cartão branco).
+18. Assinatura "Larissa" (Início) na Inter 17,2px (no Figma, Google Sans Flex 18px); mantém as 2 linhas do Figma.
+19. Menu principal nunca menor que 12px na tela (escala entre 1200 e 1440px).
+20. Espaçamento do bloco "Faça parte do impulso" varia por página, como no Figma (`data-pagina` no `<html>`).
+21. Transparência: botão "Seja um apoiador" sem o ícone de copiar do Figma.

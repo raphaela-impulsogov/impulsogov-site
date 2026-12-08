@@ -71,13 +71,13 @@ Branch: `astro` · Versão antiga (HTML) continua intacta no `main`.
 | 08/12 | Linha tracejada ligando os casos de sucesso do Portal incluída | Existe no Figma, faltava no site |
 | 08/12 | Página 404 com texto simples (não existe no Figma) | Exigência do projeto; texto a aprovar |
 | 08/12 | Código Pix "copia e cola" cadastrado (PT e EN), enviado pela Raphaela; o QR code do site já tinha exatamente o mesmo código (conferido lendo o QR) | Pedido explícito da Comunicação |
+| 08/12 | Assinatura "Larissa" (Início) na Inter, como o resto do site (no Figma está em Google Sans Flex), em 17,2px para manter as 2 linhas do Figma (a 18px o português iria para 3 linhas) | Decisão da Comunicação: mesma fonte do site |
+| 08/12 | Transparência: botão "Seja um apoiador" sem o ícone de copiar que aparece no Figma (sobra do botão do Pix) | Decisão da Comunicação |
 | 08/12 | Menu principal nunca menor que 12px na tela (escala entre 1200 e 1440px) | Decisão delegada pela Comunicação; legibilidade |
 | 08/12 | Links dos vídeos: Lídia https://youtu.be/MqifuDyQZ4E; Saúde Mental na APS https://youtu.be/xrfjFKeis2w | Enviados pela Comunicação |
 | 08/12 | "Faça parte do impulso" em azul médio sobre branco (2,9:1) e texto branco sobre azul médio em "Seja um apoiador" (Apoie) mantidos como no Figma | Decisão consciente da Comunicação, abaixo do mínimo de contraste recomendado |
 
 ## Dúvidas em aberto (para a Comunicação)
-11. Assinatura "Larissa" (Início): no Figma está em Google Sans Flex (única linha do site nessa fonte). Recomendação: trocar para Inter. Aguardando confirmação.
-12. Transparência, botão "Seja um apoiador": no Figma tem um ícone de copiar depois da seta (parece sobra do botão do Pix). Não incluído — confirmar.
 1. "Larissa Britto" (Home) ou "Larissa Brito" (Saúde Mental)? O Figma tem a mesma diferença.
 2. "+420 municípios" (Home, Sobre nós) ou "+430" (Apoie)? E "Mais de 410" em 2025 (linha do tempo).
 3. A faixa do topo fala do Relatório 2025, mas a seção de relatórios destaca o de 2026.
