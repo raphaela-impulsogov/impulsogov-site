@@ -28,7 +28,7 @@ cuidado_ativo:
     e identifica quem precisa de cuidado, com critérios
     alinhados aos indicadores e metas do programa
     de cofinanciamento federal.
-  botao: { texto: Entre em contato →, link: }
+  botao: { texto: Entre em contato →, link: "https://api.whatsapp.com/send/?phone=5511930949506&text=Ol%C3%A1%21+Vim+pelo+site+da+ImpulsoGov+e+quero+saber+mais+sobre+a+parceria&type=phone_number&app_absent=0" }
   animacao:
     descricao: "Animação: lista nominal com situação de exames"
   caso:
@@ -56,7 +56,7 @@ mensagem:
     Uma mensagem
     no tempo certo pode salvar uma vida.
   texto: Mensagens automáticas enviadas via WhatsApp para a população, com lembrete de consultas e exames preventivos em atraso, encaminhando à unidade de saúde de referência
-  botao: { texto: Entre em contato →, link: }
+  botao: { texto: Entre em contato →, link: "https://api.whatsapp.com/send/?phone=5511930949506&text=Ol%C3%A1%21+Vim+pelo+site+da+ImpulsoGov+e+quero+saber+mais+sobre+a+parceria&type=phone_number&app_absent=0" }
   animacao:
     descricao: "Animação: mensagem de lembrete no WhatsApp"
   caso:

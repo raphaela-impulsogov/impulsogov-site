@@ -31,7 +31,7 @@ relatorios:
   animacao:
     descricao: "Animation: photos of the ImpulsoGov team in brand shapes" # TRADUÇÃO PROVISÓRIA (não está no Figma)
   atual:
-    titulo: "Annual Report 2026 "
+    titulo: "Annual Report 2025 "
     botao: { texto: Access →, link: }
   # Lista que abre e fecha (a primeira começa aberta)
   anteriores:

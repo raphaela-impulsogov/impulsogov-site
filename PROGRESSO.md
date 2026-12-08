@@ -48,7 +48,8 @@ Branch: `astro` · Versão antiga (HTML) continua intacta no `main`.
 - (nada)
 
 ## Falta
-- [ ] Fotos originais em alta que não estavam no Drive (o conector do Drive não baixa arquivos acima de 10 MB): Conselho (Paulo, Márcia, Moisés, Luana), card "Para municípios", logos Arapyaú, Vetor Brasil, Vital Strategies, CLP e Insper (de preferência SVG); se possível, capa do vídeo de Saúde Mental e 3ª foto de fundo da doação.
+- [ ] Foto do card "Seja um município parceiro" em alta (arquivo do Drive acima de 10 MB). Conselho e logos ficam como estão por enquanto (decisão da Comunicação).
+- [ ] Links dos relatórios e demonstrações financeiras (Transparência), redes sociais, Termos de Uso e Política de Privacidade.
 - [ ] Para o time de tecnologia: a página "não encontrada" em inglês (`/en/404`) precisa de uma regra na hospedagem para aparecer em endereços `/en/...` inexistentes (sem ela, a Vercel mostra a 404 em português). Não configuramos a Vercel, por regra.
 
 ## Decisões tomadas
@@ -73,21 +74,22 @@ Branch: `astro` · Versão antiga (HTML) continua intacta no `main`.
 | 08/12 | Código Pix "copia e cola" cadastrado (PT e EN), enviado pela Raphaela; o QR code do site já tinha exatamente o mesmo código (conferido lendo o QR) | Pedido explícito da Comunicação |
 | 08/12 | Assinatura "Larissa" (Início) na Inter, como o resto do site (no Figma está em Google Sans Flex), em 17,2px para manter as 2 linhas do Figma (a 18px o português iria para 3 linhas) | Decisão da Comunicação: mesma fonte do site |
 | 08/12 | Transparência: botão "Seja um apoiador" sem o ícone de copiar que aparece no Figma (sobra do botão do Pix) | Decisão da Comunicação |
+| 08/12 | Respostas da Comunicação: "Larissa Britto"; 430 municípios; Relatório 2025 em destaque (sem o de 2026 por enquanto); "Cinira Marcondes"; "Saúde Mental" traduzido para "Mental Health" no inglês; inglês do Figma mantido onde difere do português | Decisão da Comunicação |
+| 08/12 | Links: "Seja um município parceiro", "Entre em contato" (Portal) e "Gestores de saúde" → WhatsApp com mensagem "Olá! Vim pelo site da ImpulsoGov e quero saber mais sobre a parceria"; "Saiba mais" do Portal na Início → portal.impulsogov.org; "Seja um apoiador"/"Seja nosso parceiro" (Apoie), "Fale conosco", "Financiadores e parceiros" → contato@; Ouvidoria → ouvidoria@; Imprensa → imprensa@; vagas → impulsogov.inhire.app; LinkedIn da diretoria e do conselho | Enviados pela Comunicação |
+| 08/12 | Doação: R$ 763 (um ano de vida saudável a mais) e R$ 570 (monitorar 1.000 pessoas com doenças crônicas por um ano); em inglês US$ 134 e US$ 100 (dólar a R$ 5,70, 04/12/2026 — provisório) | Pedido da Comunicação |
+| 08/12 | Conselho fica com as fotos atuais; logos com os arquivos atuais, por enquanto | Decisão da Comunicação |
 | 08/12 | Menu principal nunca menor que 12px na tela (escala entre 1200 e 1440px) | Decisão delegada pela Comunicação; legibilidade |
 | 08/12 | Links dos vídeos: Lídia https://youtu.be/MqifuDyQZ4E; Saúde Mental na APS https://youtu.be/xrfjFKeis2w | Enviados pela Comunicação |
 | 08/12 | "Faça parte do impulso" em azul médio sobre branco (2,9:1) e texto branco sobre azul médio em "Seja um apoiador" (Apoie) mantidos como no Figma | Decisão consciente da Comunicação, abaixo do mínimo de contraste recomendado |
 
 ## Dúvidas em aberto (para a Comunicação)
-1. "Larissa Britto" (Home) ou "Larissa Brito" (Saúde Mental)? O Figma tem a mesma diferença.
-2. "+420 municípios" (Home, Sobre nós) ou "+430" (Apoie)? E "Mais de 410" em 2025 (linha do tempo).
-3. A faixa do topo fala do Relatório 2025, mas a seção de relatórios destaca o de 2026.
-4. No rodapé em inglês, "Portal Impulso" e "Saúde Mental" ficam em português (nomes dos produtos)?
-5. Texto da página 404 (não existe no Figma).
-7. Traduções provisórias (não estão no Figma) para aprovar: títulos de aba e descrições do Google de cada página, descrições de imagens (para leitores de tela), avisos de "pendente", textos da 404. Estão marcados com `# TRADUÇÃO PROVISÓRIA` nos arquivos de `src/content/en/`.
-8. No Figma em inglês, alguns textos dizem coisas um pouco diferentes do português (ex.: "care that leaves no one behind" × "cuidado que ninguém esquece"). Mantivemos o inglês do Figma.
-9. No Figma em inglês, "Saúde Mental" fica em português no menu, no rodapé e na linha do tempo ("Saúde Mental by ImpulsoGov"). Mantivemos.
-10. "Cinira Marconde" (sem "s") está assim no Figma nas duas línguas — confirmar a grafia.
-6. Para onde levam os botões pendentes: "Seja um município parceiro", "Entre em contato" (Portal), "Seja um apoiador" e "Seja nosso parceiro" (Apoie), "Veja as vagas abertas" (Sobre nós)?
+1. Página "não encontrada" (404): texto provisório — aprovar ou enviar outro.
+2. Traduções provisórias em inglês (títulos de aba, descrições do Google, descrições de imagens, avisos, 404, valores de doação em dólar): marcadas com `# TRADUÇÃO PROVISÓRIA` em `src/content/en/`.
+3. "Portal Impulso" mantido como nome do produto em inglês (é como aparece nos textos em inglês do Figma); trocar por "Impulso Portal" se preferirem.
+4. Linha do tempo (Sobre nós), 2025: "Mais de 410 municípios já apoiados" — mantido (é o número daquele ano); confirmar.
+5. Links ainda pendentes: YouTube, LinkedIn e Instagram da ImpulsoGov; Termos de Uso e Política de Privacidade; PDFs dos relatórios anuais 2020–2025 (PT e EN), "Acessar" do Relatório 2025 e Demonstrações Financeiras 2021–2024 (chegam em 09/12).
+6. Transparência: o Relatório 2025 aparece em destaque e também na lista de anos anteriores — manter nos dois?
+7. Foto do card "Seja um município parceiro": o arquivo do Drive tem 12 MB e o conector só baixa até 10 MB — pedir versão menor ou enviar pelo chat.
 
 ## Auditoria da versão anterior (resumo)
 - 6 páginas em PT, `en/` vazia; 3 commits (base, ajustes de layout, tamanhos centralizados).

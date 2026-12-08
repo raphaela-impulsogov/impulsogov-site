@@ -37,7 +37,7 @@ numeros:
 seja_apoiador:
   titulo: Making care reach where it is needed most, right on time.
   texto: Thanks to donations from philanthropic foundations, private companies, individuals and public funds, we keep expanding our work, delivering innovative, scalable solutions focused on saving lives.
-  botao: { texto: Become a supporter →, link: }
+  botao: { texto: Become a supporter →, link: "mailto:contato@impulsogov.org" }
   # Faixa de imagens: 3 fotos recortadas, da esquerda para a direita (formas e símbolo entre elas são fixos)
   fotos:
     - { arquivo: comum/apoie-faixa-foto-1, descricao: "" }
@@ -77,7 +77,7 @@ depoimentos:
       cargo: Associate Director
       logo: { arquivo: comum/logos/co-impact-depoimento, descricao: Co-Impact }
     - texto: '"ImpulsoGov works from a collective vision of public health. Its ability to build health systems that support decision-making is what motivated us to support the organization, because it accelerates concrete improvements in public health in Brazil. That is incredible."'
-      nome: Cinira Marconde
+      nome: Cinira Marcondes
       cargo: Public Policy
       logo: { arquivo: comum/logos/msd, descricao: MSD }
     - texto: '"ImpulsoGov''s data-driven model is a powerful example of how to advance women''s health at a global scale. Its proven impact and ability to scale through partnerships make it a formidable force against health inequities."'
@@ -103,7 +103,7 @@ parceria:
   imagem: { arquivo: comum/apoie-sessao6-fundo, descricao: A woman in her home kitchen } # TRADUÇÃO PROVISÓRIA (não está no Figma)
   titulo: Data can save lives. Your support makes it possible.
   texto: As a nonprofit, ImpulsoGov looks for partners whose values and expertise align with our approach to systemic, sustainable impact.
-  botao: { texto: Become our partner →, link: }
+  botao: { texto: Become our partner →, link: "mailto:contato@impulsogov.org" }
 
 # 7. Doação e Pix
 doacao:
@@ -112,8 +112,9 @@ doacao:
     Brazil's public healthcare system.
   # "valor" vazio = pendente (amarelo)
   valores:
-    - { valor: , texto: help Brazil's public healthcare system monitor one person with a chronic condition for a year }
-    - { valor: , texto: prevent a healthy year of life from being lost to causes that proper follow-up in the public healthcare system can avoid }
+    # TRADUÇÃO PROVISÓRIA (valores convertidos com o dólar a R$ 5,70 em 04/12/2026 — confirmar)
+    - { valor: US$ 134, texto: contribute to one more year of healthy life for the people served by Brazil's public healthcare system }
+    - { valor: US$ 100, texto: "help Brazil's public healthcare system monitor 1,000 people with chronic conditions for a year" }
   valor_pendente: R$ XX
   pix:
     instrucao: Scan inside your bank's app

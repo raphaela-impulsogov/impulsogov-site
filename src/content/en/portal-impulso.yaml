@@ -27,7 +27,7 @@ cuidado_ativo:
   texto: |-
     A tool that reads Brazil's public healthcare electronic system  and identifies who needs care, with criteria
     aligned to the indicators and goals of the federal co-financing program.
-  botao: { texto: Get in touch →, link: }
+  botao: { texto: Get in touch →, link: "https://api.whatsapp.com/send/?phone=5511930949506&text=Ol%C3%A1%21+Vim+pelo+site+da+ImpulsoGov+e+quero+saber+mais+sobre+a+parceria&type=phone_number&app_absent=0" }
   animacao:
     descricao: "Animation: nominal list with exam status" # TRADUÇÃO PROVISÓRIA (não está no Figma)
   caso:
@@ -51,7 +51,7 @@ mensagem:
   etiqueta: Automated messaging
   titulo: A message at the right time can save a life.
   texto: Automated WhatsApp messages sent to the population, reminding people of overdue appointments and preventive exams and directing them to their reference health unit
-  botao: { texto: Get in touch →, link: }
+  botao: { texto: Get in touch →, link: "https://api.whatsapp.com/send/?phone=5511930949506&text=Ol%C3%A1%21+Vim+pelo+site+da+ImpulsoGov+e+quero+saber+mais+sobre+a+parceria&type=phone_number&app_absent=0" }
   animacao:
     descricao: "Animation: reminder message on WhatsApp" # TRADUÇÃO PROVISÓRIA (não está no Figma)
   caso:

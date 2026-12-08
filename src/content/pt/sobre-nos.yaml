@@ -21,7 +21,7 @@ hero:
 
 # 2. Nossa história (linha do tempo, em ordem de ano)
 historia:
-  titulo: De uma resposta à pandemia a parceira de soluções de prevenção de saúde em +420 municípios
+  titulo: De uma resposta à pandemia a parceira de soluções de prevenção de saúde em +430 municípios
   anos:
     - { ano: "2019", texto: Fundação da ImpulsoGov em São Paulo. }
     - { ano: "2020", texto: Primeiros projetos de suporte à gestão pública durante a pandemia de Covid-19. }
@@ -65,23 +65,23 @@ conselho:
     - nome: "Giovanni Salum"
       cargo: "Diretor Sênior de Programas Globais do Child Mind Institute"
       foto: { arquivo: comum/conselho-giovanni, descricao: "Giovanni Salum" }
-      linkedin:
+      linkedin: https://www.linkedin.com/in/giovanni-salum-45b53421/
     - nome: "Luana Araújo"
       cargo: "Gerente de Tecnologias Avançadas para Equidade em Saúde no Hospital Israelita Albert Einstein"
       foto: { arquivo: comum/conselho-luana, descricao: "Luana Araújo" }
-      linkedin:
+      linkedin: https://www.linkedin.com/in/drluanaaraujo/
     - nome: "Moisés Nascimento"
       cargo: "Fundador da Stealth Startup e Conselheiro do Insper e da ImpulsoGov"
       foto: { arquivo: comum/conselho-moises, descricao: "Moisés Nascimento" }
-      linkedin:
+      linkedin: https://www.linkedin.com/in/monascimento/
     - nome: "Márcia Castro"
       cargo: "Chefe do Departamento de Saúde Global e População da Escola de Saúde Publica de Harvard"
       foto: { arquivo: comum/conselho-marcia, descricao: "Márcia Castro" }
-      linkedin:
+      linkedin: https://www.linkedin.com/in/marcia-castro-7b908016/
     - nome: "Paulo Chapchap"
       cargo: "Diretor médico do Instituto de Estudos para Políticas de Saúde (IEPS)"
       foto: { arquivo: comum/conselho-paulo, descricao: "Paulo Chapchap" }
-      linkedin:
+      linkedin: https://www.linkedin.com/in/paulo-chapchap/
 
 # 6. Time
 time:
@@ -94,19 +94,19 @@ time:
     - nome: "João Abreu"
       cargo: "Co-fundador e Diretor Executivo da ImpulsoGov"
       foto: { arquivo: comum/diretoria-joao, descricao: "João Abreu" }
-      linkedin:
+      linkedin: https://www.linkedin.com/in/joao-moraes-abreu/
     - nome: "Isabel Opice"
       cargo: "Co-fundadora e Diretora de Operações da ImpulsoGov"
       foto: { arquivo: comum/diretoria-isabel, descricao: "Isabel Opice" }
-      linkedin:
+      linkedin: https://www.linkedin.com/in/isabel-opice-126b037a/
     - nome: "Victor Souza"
       cargo: "Diretor de tecnologia da ImpulsoGov"
       foto: { arquivo: comum/diretoria-victor, descricao: "Victor Souza" }
-      linkedin:
+      linkedin: https://www.linkedin.com/in/vhbsouza/
     - nome: "Araceli Correa"
       cargo: "Diretora de Produto da ImpulsoGov"
       foto: { arquivo: comum/diretoria-araceli, descricao: "Araceli Correa" }
-      linkedin:
+      linkedin: https://www.linkedin.com/in/araceli-correa-perez/
   time_titulo: Nosso time
   membros:
     - { nome: "Alexsandro Santos", cargo: "Data Engineering Lead", foto: comum/time/alexsandro-santos }
@@ -162,5 +162,5 @@ time:
 vagas:
   titulo: O que nos conecta é o impacto que buscamos gerar.
   texto: Buscamos pessoas que combinam competência técnica com compromisso real em salvar vidas.
-  botao: { texto: Veja as vagas abertas →, link: }
+  botao: { texto: Veja as vagas abertas →, link: "https://impulsogov.inhire.app/vagas/" }
   imagem: { arquivo: comum/sobre-vagas, descricao: Time da ImpulsoGov reunido }

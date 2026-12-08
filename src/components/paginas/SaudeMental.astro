@@ -38,7 +38,7 @@ const formasHero = [
   <section class="hero">
     <div class="conteiner hero__grade">
       <div class="hero__texto">
-        <p class="produto__marca" lang={idioma === 'en' ? 'pt-BR' : undefined}>{d.hero.marca}</p>
+        <p class="produto__marca" lang={idioma === 'en' && d.hero.marca === 'Saúde Mental' ? 'pt-BR' : undefined}>{d.hero.marca}</p>
         <h1 class="titulo" set:html={formatar(d.hero.titulo)} />
         <p class="texto" set:html={formatar(d.hero.texto)} />
         <Botao texto={d.hero.botao.texto} href={resolverLink(idioma, d.hero.botao.link)} cor="azul" hover="branco" rotuloPendente={a11y.pendente} />

@@ -29,7 +29,7 @@ relatorios:
   animacao:
     descricao: "Animação: fotos do time da ImpulsoGov em formas da marca"
   atual:
-    titulo: "Relatório Anual\n2026 "
+    titulo: "Relatório Anual\n2025 "
     botao: { texto: Acessar →, link: }
   # Lista que abre e fecha (a primeira começa aberta)
   anteriores:

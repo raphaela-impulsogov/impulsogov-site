@@ -23,7 +23,7 @@ hero:
     healthcare system.
   texto: We are a nonprofit public health innovation organization. We use data and technology to help municipalities strengthen primary care, the front door of Brazil's public healthcare system.
   numeros:
-    - { valor: "+420", legenda: partner municipalities }
+    - { valor: "+430", legenda: partner municipalities }
     - { valor: 4M, legenda: people reached }
     - { valor: 4x, legenda: more likely to get preventive exams }
   animacao:
@@ -63,7 +63,7 @@ transformamos:
     titulo: |-
       What changes
       in public healthcare
-    texto: Presence in 420 municipalities across 25 states. More than 4 million people followed up with support from our tools, with investment directed to where care has not yet reached.
+    texto: Presence in 430 municipalities across 25 states. More than 4 million people followed up with support from our tools, with investment directed to where care has not yet reached.
 
 # 4. Portal Impulso
 portal:
@@ -73,7 +73,7 @@ portal:
     to manage,
     identify and act.
   texto: Our digital solutions were built to work together. Each solves a specific challenge of Brazil's public healthcare system, and all connect in Portal Impulso.
-  botao: { texto: Learn more →, link: "pagina:portal-impulso" }
+  botao: { texto: Learn more →, link: "https://portal.impulsogov.org/" }
   animacao:
     descricao: "Animation: Portal Impulso screen with indicators and nominal lists" # TRADUÇÃO PROVISÓRIA (não está no Figma)
 

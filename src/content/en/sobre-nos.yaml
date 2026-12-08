@@ -23,13 +23,13 @@ hero:
 
 # 2. Nossa história (linha do tempo, em ordem de ano)
 historia:
-  titulo: From a pandemic response to a health prevention solutions partner in 420+ municipalities
+  titulo: From a pandemic response to a health prevention solutions partner in 430+ municipalities
   anos:
     - { ano: "2019", texto: ImpulsoGov founded in São Paulo. }
     - { ano: "2020", texto: First public management support projects during the Covid-19 pandemic. }
     - { ano: "2021", texto: First digital solutions developed for primary healthcare. }
     - { ano: "2022", texto: "Expansion to more than 100 partner municipalities. Partnership begins with the National Council of Municipal Health Secretaries. Selected for BNDES's matchfunding program" }
-    - { ano: "2023", texto: More than 200 municipalities reached. Launch of the Saúde Mental by ImpulsoGov initiative. }
+    - { ano: "2023", texto: More than 200 municipalities reached. Launch of the Mental Health by ImpulsoGov initiative. }
     - { ano: "2024", texto: "More than 330 municipalities reached. " }
     - { ano: "2025", texto: "More than 410 municipalities supported. US$ 9.1 million in cumulative philanthropic support. Partnership with the Ministry of Health begins." }
     - { ano: "2026", texto: "Launch of Portal Impulso, bringing the digital solutions together." }
@@ -67,23 +67,23 @@ conselho:
     - nome: "Giovanni Salum"
       cargo: "Senior Director of Global Programs at the Child Mind Institute"
       foto: { arquivo: comum/conselho-giovanni, descricao: "Giovanni Salum" }
-      linkedin:
+      linkedin: https://www.linkedin.com/in/giovanni-salum-45b53421/
     - nome: "Luana Araújo"
       cargo: "Manager of Advanced Technologies for Health Equity at Hospital Israelita Albert Einstein"
       foto: { arquivo: comum/conselho-luana, descricao: "Luana Araújo" }
-      linkedin:
+      linkedin: https://www.linkedin.com/in/drluanaaraujo/
     - nome: "Moisés Nascimento"
       cargo: "Founder of Stealth Startup and Advisor to Insper and ImpulsoGov"
       foto: { arquivo: comum/conselho-moises, descricao: "Moisés Nascimento" }
-      linkedin:
+      linkedin: https://www.linkedin.com/in/monascimento/
     - nome: "Márcia Castro"
       cargo: "Chair of the Department of Global Health and Population at the Harvard School of Public Health"
       foto: { arquivo: comum/conselho-marcia, descricao: "Márcia Castro" }
-      linkedin:
+      linkedin: https://www.linkedin.com/in/marcia-castro-7b908016/
     - nome: "Paulo Chapchap"
       cargo: "Medical Director at the Institute for Health Policy Studies (IEPS)"
       foto: { arquivo: comum/conselho-paulo, descricao: "Paulo Chapchap" }
-      linkedin:
+      linkedin: https://www.linkedin.com/in/paulo-chapchap/
 
 # 6. Time
 time:
@@ -96,19 +96,19 @@ time:
     - nome: "João Abreu"
       cargo: "Co-founder and Chief Executive Officer of ImpulsoGov"
       foto: { arquivo: comum/diretoria-joao, descricao: "João Abreu" }
-      linkedin:
+      linkedin: https://www.linkedin.com/in/joao-moraes-abreu/
     - nome: "Isabel Opice"
       cargo: "Co-founder and Chief Operating Officer of ImpulsoGov"
       foto: { arquivo: comum/diretoria-isabel, descricao: "Isabel Opice" }
-      linkedin:
+      linkedin: https://www.linkedin.com/in/isabel-opice-126b037a/
     - nome: "Victor Souza"
       cargo: "Chief Technology Officer of ImpulsoGov"
       foto: { arquivo: comum/diretoria-victor, descricao: "Victor Souza" }
-      linkedin:
+      linkedin: https://www.linkedin.com/in/vhbsouza/
     - nome: "Araceli Correa"
       cargo: "Chief Product Officer of ImpulsoGov"
       foto: { arquivo: comum/diretoria-araceli, descricao: "Araceli Correa" }
-      linkedin:
+      linkedin: https://www.linkedin.com/in/araceli-correa-perez/
   time_titulo: Our team
   membros:
     - { nome: "Alexsandro Santos", cargo: "Data Engineering Lead", foto: comum/time/alexsandro-santos }
@@ -164,5 +164,5 @@ time:
 vagas:
   titulo: What connects us is the impact we seek to create.
   texto: We look for people who combine technical expertise with a real commitment to saving lives.
-  botao: { texto: See open positions →, link: }
+  botao: { texto: See open positions →, link: "https://impulsogov.inhire.app/vagas/" }
   imagem: { arquivo: comum/sobre-vagas, descricao: The ImpulsoGov team together } # TRADUÇÃO PROVISÓRIA (não está no Figma)

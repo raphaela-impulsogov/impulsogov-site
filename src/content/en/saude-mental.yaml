@@ -12,7 +12,7 @@ seo:
 
 # 1. Abertura
 hero:
-  marca: Saúde Mental
+  marca: Mental Health
   titulo: Mental health care can also start close to home.
   texto: We support municipalities in improving mental health care in primary health clinics, the front door of Brazil's public healthcare system.
   botao: { texto: Get in touch →, link: "#contato" }
@@ -56,7 +56,7 @@ depoimentos:
     texto: |-
       Dona Zilda spent her life in the countryside, in the interior of Sergipe.
       As she grew older, she moved to Aracaju to be near her children, but lost her autonomy and the rhythm of rural life.
-      And so the suffering arrived in silence. That was when Larissa Brito, a professional trained by the Mental Health in Primary Care program, invited her to join the welcoming sessions.
+      And so the suffering arrived in silence. That was when Larissa Britto, a professional trained by the Mental Health in Primary Care program, invited her to join the welcoming sessions.
   - etiqueta: IN THE WORDS OF THOSE WHO MAKE IT HAPPEN
     foto: { arquivo: comum/sm-depoimento-2, descricao: "Débora Leite, from the Aracaju Health Department" } # TRADUÇÃO PROVISÓRIA (não está no Figma)
     citacao: '"The great impact of this partnership  is the humanization of care."'

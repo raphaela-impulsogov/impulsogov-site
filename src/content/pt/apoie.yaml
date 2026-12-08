@@ -35,7 +35,7 @@ numeros:
 seja_apoiador:
   titulo: Fazer o cuidado chegar onde mais precisa, no tempo certo.
   texto: Graças a doações de fundações filantrópicas, empresas privadas, pessoas físicas e recursos públicos, seguimos expandindo nossa atuação, levando soluções inovadoras, escaláveis e centradas em salvar vidas.
-  botao: { texto: Seja um apoiador →, link: }
+  botao: { texto: Seja um apoiador →, link: "mailto:contato@impulsogov.org" }
   # Faixa de imagens: 3 fotos recortadas, da esquerda para a direita (formas e símbolo entre elas são fixos)
   fotos:
     - { arquivo: comum/apoie-faixa-foto-1, descricao: "" }
@@ -75,7 +75,7 @@ depoimentos:
       cargo: Diretora Associada
       logo: { arquivo: comum/logos/co-impact-depoimento, descricao: Co-Impact }
     - texto: '"A ImpulsoGov atua a partir de uma visão coletiva da saúde pública. Sua capacidade de trabalhar sistemas de saúde que apoiam o processo decisório foi o que nos motivou a apoiar a organização, por acelerar melhorias concretas na saúde pública no Brasil. Isso é incrível."'
-      nome: Cinira Marconde
+      nome: Cinira Marcondes
       cargo: Políticas Públicas
       logo: { arquivo: comum/logos/msd, descricao: MSD }
     - texto: '"O modelo orientado por dados da ImpulsoGov é um exemplo poderoso de como avançar a saúde da mulher em escala global. Seu impacto comprovado e capacidade de escala por meio de parcerias fazem dela uma força formidável contra as desigualdades em saúde."'
@@ -104,7 +104,7 @@ parceria:
     vidas. Seu apoio torna
     isso possível.
   texto: Como organização sem fins lucrativos, a ImpulsoGov busca parceiros cujos valores e expertise estejam alinhados com nossa abordagem de impacto sistêmico e sustentável.
-  botao: { texto: Seja nosso parceiro →, link: }
+  botao: { texto: Seja nosso parceiro →, link: "mailto:contato@impulsogov.org" }
 
 # 7. Doação e Pix
 doacao:
@@ -114,8 +114,8 @@ doacao:
     o Sistema Único de Saúde.
   # "valor" vazio = pendente (amarelo)
   valores:
-    - { valor: , texto: ajudar o SUS a monitorar uma pessoa com doenças crônicas durante um ano }
-    - { valor: , texto: evitar que um ano de vida saudável seja perdido por causas evitáveis pelo acompanhamento adequado no SUS }
+    - { valor: R$ 763, texto: contribuir para um ano de vida saudável a mais na população atendida pelo SUS }
+    - { valor: R$ 570, texto: ajudar o SUS a monitorar 1.000 pessoas com doenças crônicas durante um ano }
   valor_pendente: R$ XX
   pix:
     instrucao: Scanear dentro do app do Banco

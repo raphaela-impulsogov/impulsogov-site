@@ -25,7 +25,7 @@ faixa_topo:
 menu:
   solucoes: Solutions
   portal: Portal Impulso
-  saude_mental: Saúde Mental
+  saude_mental: Mental Health
   sobre: About us
   apoie: Support
   transparencia: Transparency
@@ -52,7 +52,7 @@ rodape:
     - titulo: Solutions
       itens:
         - { texto: Portal Impulso, link: "pagina:portal-impulso" }
-        - { texto: Saúde Mental, link: "pagina:saude-mental" }
+        - { texto: Mental Health, link: "pagina:saude-mental" }
     - titulo: About Us
       link: pagina:sobre-nos
       itens:
@@ -67,11 +67,11 @@ rodape:
     - titulo: Contact
       id: contato
       itens:
-        - { texto: Contact us, link: }
-        - { texto: Ombudsman, link: }
-        - { texto: Funders and partners, link: }
-        - { texto: Public health managers, link: }
-        - { texto: Press office, link: }
+        - { texto: Contact us, link: "mailto:contato@impulsogov.org" }
+        - { texto: Ombudsman, link: "mailto:ouvidoria@impulsogov.org" }
+        - { texto: Funders and partners, link: "mailto:contato@impulsogov.org" }
+        - { texto: Public health managers, link: "https://api.whatsapp.com/send/?phone=5511930949506&text=Ol%C3%A1%21+Vim+pelo+site+da+ImpulsoGov+e+quero+saber+mais+sobre+a+parceria&type=phone_number&app_absent=0" }
+        - { texto: Press office, link: "mailto:imprensa@impulsogov.org" }
   redes_titulo: Follow our work
   redes:
     - { nome: YouTube, icone: youtube, link: }
@@ -101,7 +101,7 @@ cta_final:
   texto: If you are a health manager, bring our solutions to your municipality. If you want to invest in a stronger public healthcare system, become our partner. Get in touch and start being part of it.
   municipio:
     texto: Become a partner municipality →
-    link:
+    link: "https://api.whatsapp.com/send/?phone=5511930949506&text=Ol%C3%A1%21+Vim+pelo+site+da+ImpulsoGov+e+quero+saber+mais+sobre+a+parceria&type=phone_number&app_absent=0"
     imagem: { arquivo: comum/cta-municipio, descricao: "" }
   apoiador:
     texto: Become a supporter →

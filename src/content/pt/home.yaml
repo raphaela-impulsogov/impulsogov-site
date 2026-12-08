@@ -17,7 +17,7 @@ hero:
   titulo: Nenhuma vida invisível para o SUS
   texto: Somos uma organização sem fins lucrativos de inovação em saúde pública. Usamos dados e tecnologia para ajudar municípios a fortalecer o cuidado na porta de entrada do SUS.
   numeros:
-    - { valor: "+420", legenda: municípios parceiros }
+    - { valor: "+430", legenda: municípios parceiros }
     - { valor: 4M, legenda: de pessoas alcançadas }
     - { valor: 4x, legenda: mais chances de realizar exames preventivos }
   animacao:
@@ -57,7 +57,7 @@ transformamos:
     titulo: |-
       O que muda
       no SUS
-    texto: Presença em 420 municípios, em 25 estados. Mais de 4 milhões de pessoas acompanhadas com apoio das nossas ferramentas, com o investimento direcionado para onde o cuidado ainda não chegou.
+    texto: Presença em 430 municípios, em 25 estados. Mais de 4 milhões de pessoas acompanhadas com apoio das nossas ferramentas, com o investimento direcionado para onde o cuidado ainda não chegou.
 
 # 4. Portal Impulso
 portal:
@@ -67,7 +67,7 @@ portal:
     para gerir,
     identificar e agir.
   texto: Nossas soluções digitais foram construídas para funcionar juntas. Cada uma resolve um problema específico do SUS, e todas se conectam no Portal Impulso.
-  botao: { texto: Saiba mais →, link: "pagina:portal-impulso" }
+  botao: { texto: Saiba mais →, link: "https://portal.impulsogov.org/" }
   animacao:
     descricao: "Animação: tela do Portal Impulso com indicadores e listas nominais"
 
