@@ -48,7 +48,6 @@ const tamanhoLogo = (arquivo: string) => LOGOS[arquivo.split('/').pop()!.replace
 
   <section class="relatorios" id="relatorios">
     <div class="conteiner relatorios__grade">
-      <Animacao class="relatorios__animacao" nome="transparencia-relatorios" descricao={r.animacao.descricao} largura={870} idioma={idioma} rotuloPausar={a11y.pausar_animacao} rotuloTocar={a11y.tocar_animacao} />
       <div class="relatorios__texto">
         <h2 set:html={formatar(r.titulo)} />
         <p class="texto" set:html={formatar(r.texto)} />
@@ -70,6 +69,9 @@ const tamanhoLogo = (arquivo: string) => LOGOS[arquivo.split('/').pop()!.replace
           ))}
         </div>
       </div>
+      {/* Vem depois do texto no código para o botão "Pausar animação" receber o foco depois da lista;
+          na tela continua à esquerda (order: -1). */}
+      <Animacao class="relatorios__animacao" nome="transparencia-relatorios" descricao={r.animacao.descricao} largura={870} idioma={idioma} rotuloPausar={a11y.pausar_animacao} rotuloTocar={a11y.tocar_animacao} />
     </div>
   </section>
 
@@ -157,8 +159,9 @@ const tamanhoLogo = (arquivo: string) => LOGOS[arquivo.split('/').pop()!.replace
   .relatorios { background: var(--cor-azul); color: var(--cor-azul-escuro); }
   .relatorios :focus-visible { outline-color: var(--cor-azul-escuro); }
   .relatorios__grade { display: grid; grid-template-columns: 749px 829px; column-gap: 44px; align-items: start; min-height: 1138px; }
-  .relatorios :global(.relatorios__animacao) { align-self: stretch; margin-left: calc(-1 * var(--margem-lateral)); overflow: hidden; }
-  .relatorios :global(.relatorios__animacao video) { height: 100%; object-fit: cover; object-position: left center; }
+  .relatorios :global(.relatorios__animacao) { order: -1; align-self: stretch; margin-left: calc(-1 * var(--margem-lateral)); overflow: hidden; }
+  /* Seletor mais forte que o do Animacao (".animacao video { height: auto }"), para o site final ficar igual ao de teste */
+  .relatorios :global(.animacao.relatorios__animacao video) { height: 100%; object-fit: cover; object-position: left center; }
   .relatorios__texto { padding-top: 74px; padding-bottom: 40px; }
   .relatorios h2 { font-size: var(--tamanho-extra-9); line-height: 1; }
   .relatorios .texto { margin-top: 27px; max-width: 765px; line-height: 1.5; }
@@ -187,12 +190,12 @@ const tamanhoLogo = (arquivo: string) => LOGOS[arquivo.split('/').pop()!.replace
   .documento h3 { font-size: var(--tamanho-subtitulo); line-height: 1; min-height: 48px; }
   .documento__acao { display: inline-block; margin-top: 29px; font: inherit; font-size: var(--tamanho-texto-menor); line-height: 1.54; text-decoration: underline; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
   button.documento__acao { margin-top: 23px; }
-  .documento ul { display: grid; gap: 16px; margin-top: 16px; font-size: 16px; }
+  .documento ul { display: grid; gap: 16px; margin-top: 16px; font-size: 16px; line-height: 1; }
   .documento ul:not([hidden]) + .documento__acao { margin-top: 16px; }
   .documento ul a, .documento ul span { font-size: 16px; line-height: 1; }
 
   /* 4. Quem já apoiou (Figma 364:2954) */
-  .apoiadores { background: var(--cor-azul-claro-fundo); text-align: center; padding-top: 66px; }
+  .apoiadores { background: var(--cor-azul-claro-fundo); text-align: center; padding-top: 66px; padding-bottom: 66px; }
   .apoiadores .etiqueta { color: var(--cor-azul); }
   .apoiadores h2 { margin: 37px auto 0; max-width: 1277px; font-size: var(--tamanho-extra-7); line-height: 1; }
   .apoiadores__grade { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; margin-top: 71px; }
@@ -217,15 +220,26 @@ const tamanhoLogo = (arquivo: string) => LOGOS[arquivo.split('/').pop()!.replace
     .lista-relatorios { width: 100%; margin-top: 48px; }
     .documentos { padding-top: 56px; }
     .documentos__grade { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; margin-top: 40px; }
-    .apoiadores { padding-top: 56px; }
+    .apoiadores { padding-top: 56px; padding-bottom: var(--espaco-secao); }
     .apoiadores h2 { margin-top: 24px; }
     .apoiadores__grade { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 40px; }
+  }
+  /* Celular e telas de toque: áreas de toque com pelo menos 44px de altura */
+  @media (max-width: 1199px), (pointer: coarse) {
+    .lista-relatorios details, .lista-relatorios details[open] { padding-bottom: 4px; }
+    .lista-relatorios details + details { margin-top: 4px; }
+    .lista-relatorios summary { min-height: 44px; align-items: center; }
+    .idiomas { margin-top: 0; }
+    .idiomas a, .idiomas span { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+    .documento ul { gap: 0; margin-top: 8px; }
+    .documento ul a, .documento ul span:not(.pendente-nota) { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+    .documento__acao { display: inline-flex; align-items: center; min-height: 44px; }
+    .documento__acao, button.documento__acao, .documento ul:not([hidden]) + .documento__acao { margin-top: 8px; }
   }
   @media (max-width: 640px) {
     .relatorios :global(.relatorios__animacao) { max-height: 360px; }
     .documentos__grade { grid-template-columns: minmax(0, 1fr); row-gap: 32px; }
     .documento h3 { min-height: 0; }
-    .documento__acao, button.documento__acao, .documento ul:not([hidden]) + .documento__acao { margin-top: 12px; }
     .apoiadores__grade { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 32px; }
     .apoiadores__grade li { padding: 6px; border-radius: var(--canto-botao); }
     .apoiadores__grade li.medido { padding: 0; }

@@ -56,7 +56,9 @@ const tamanhoLogo = (arquivo: string) => LOGOS[arquivo.split('/').pop()!.replace
   </section>
 
   <section class:list={["numeros", `numeros--${idioma}`]}>
-    <Foto class="fundo" arquivo={d.numeros.imagem.arquivo} descricao={d.numeros.imagem.descricao} sizes="100vw" />
+    {/* sizes: no celular a foto preenche 340px de altura (recorte "cover"), então fica mais larga que a tela.
+        EN no desktop: seção mais alta (958px no Figma 494:4839), foto ~107% da largura. */}
+    <Foto class="fundo" arquivo={d.numeros.imagem.arquivo} descricao={d.numeros.imagem.descricao} sizes={idioma === 'en' ? '(max-width: 679px) 660px, (max-width: 1199px) 100vw, 108vw' : '(max-width: 679px) 660px, 100vw'} />
     <div class="conteiner numeros__conteiner">
       <div class="caixa-branca numeros__caixa">
         <h2 class="titulo-destaque" set:html={formatar(d.numeros.titulo)} />
@@ -122,7 +124,7 @@ const tamanhoLogo = (arquivo: string) => LOGOS[arquivo.split('/').pop()!.replace
   </section>
 
   <section class="parceria">
-    <Foto class="fundo" arquivo={d.parceria.imagem.arquivo} descricao={d.parceria.imagem.descricao} sizes="100vw" />
+    <Foto class="fundo" arquivo={d.parceria.imagem.arquivo} descricao={d.parceria.imagem.descricao} sizes="(max-width: 699px) 690px, 100vw" />
     <div class="conteiner parceria__conteiner">
       <div class="caixa-branca parceria__caixa">
         <h2 class="titulo-grande" set:html={formatar(d.parceria.titulo)} />
@@ -154,7 +156,7 @@ const tamanhoLogo = (arquivo: string) => LOGOS[arquivo.split('/').pop()!.replace
         )}
         <p>{pix.ou}</p>
         <button class="botao-pix" type="button" data-copiar-pix data-pix={pix.codigo ?? ''} data-copiado={pix.copiado} data-sem-codigo={pix.sem_codigo}>
-          {pix.botao}
+          <span>{pix.botao}</span>
           <svg viewBox="0 0 26 26" aria-hidden="true"><rect x="1.25" y="1.25" width="16.5" height="16.5" rx="3"></rect><rect class="frente" x="8.25" y="8.25" width="16.5" height="16.5" rx="3"></rect></svg>
         </button>
         <p class="pix__aviso" role="status" data-aviso-pix></p>
@@ -176,8 +178,12 @@ const tamanhoLogo = (arquivo: string) => LOGOS[arquivo.split('/').pop()!.replace
     };
     const atualizar = () => {
       const max = trilho.scrollWidth - trilho.clientWidth - 2;
+      const focado = document.activeElement;
       anterior.disabled = trilho.scrollLeft <= 2;
       proximo.disabled = trilho.scrollLeft >= max;
+      // Quem usa o teclado não perde o foco quando a seta em foco fica desativada (fim/início da lista)
+      if (focado === proximo && proximo.disabled) (anterior.disabled ? trilho : anterior).focus();
+      if (focado === anterior && anterior.disabled) (proximo.disabled ? trilho : proximo).focus();
     };
     anterior.addEventListener('click', () => trilho.scrollBy({ left: -passo(), behavior: suave() }));
     proximo.addEventListener('click', () => trilho.scrollBy({ left: passo(), behavior: suave() }));
@@ -235,6 +241,8 @@ const tamanhoLogo = (arquivo: string) => LOGOS[arquivo.split('/').pop()!.replace
   .numeros--en .numeros__caixa h2 + .texto { margin-top: 46px; }
   .numeros--en .numeros__caixa .texto + .texto { margin-top: 36px; }
   .numeros__caixa :global(.botao) { margin-top: 35px; min-width: 299px; }
+  /* EN: foto presa à esquerda (no Figma EN a foto é a mesma, maior e alinhada à esquerda da seção de 958px) */
+  .numeros--en :global(.fundo) { object-position: left center; }
 
   /* S3 · Seja um apoiador: seção de 985px */
   .seja-apoiador { background: var(--cor-azul); color: var(--cor-branco); text-align: center; padding: 87px 0 126px; }
@@ -298,7 +306,8 @@ const tamanhoLogo = (arquivo: string) => LOGOS[arquivo.split('/').pop()!.replace
   .pix { position: relative; width: 432px; max-width: 100%; background: var(--cor-branco); border-radius: 20px; padding: 48px 44px 38px; text-align: center; flex: none; }
   .pix p { font-size: var(--tamanho-pix); font-weight: var(--peso-medio); line-height: 1.4; }
   .pix__qr { width: 258px; height: 258px; margin: 30px auto; display: grid; place-items: center; }
-  .botao-pix { display: flex; width: 100%; height: 61px; align-items: center; justify-content: flex-start; gap: 95px; margin-top: 21px; padding: 0 32px; border: 0; border-radius: var(--canto-botao); background: var(--cor-laranja); color: var(--cor-azul-escuro); font: var(--peso-negrito) var(--tamanho-botao)/0.91 var(--fonte); cursor: pointer; transition: background-color var(--tempo-transicao), color var(--tempo-transicao); }
+  /* Botão 352 × 61 em x = 44 do cartão (Figma 438:11088): passa 8px da margem direita; texto numa linha, ícone a 32px da borda */
+  .botao-pix { display: flex; width: calc(100% + 8px); margin-right: -8px; height: 61px; align-items: center; justify-content: space-between; gap: 12px; margin-top: 21px; padding: 0 32px; white-space: nowrap; border: 0; border-radius: var(--canto-botao); background: var(--cor-laranja); color: var(--cor-azul-escuro); font: var(--peso-negrito) var(--tamanho-botao)/0.91 var(--fonte); cursor: pointer; transition: background-color var(--tempo-transicao), color var(--tempo-transicao); }
   .botao-pix:hover { background: var(--cor-azul-escuro); color: var(--cor-laranja); }
   .botao-pix svg { width: 26px; height: 26px; flex: none; }
   .botao-pix rect { fill: none; stroke: currentColor; stroke-width: 2.5; }
@@ -338,7 +347,10 @@ const tamanhoLogo = (arquivo: string) => LOGOS[arquivo.split('/').pop()!.replace
     .carrossel__setas { margin-top: 32px; }
     .parceria__caixa { min-height: 0; }
     .parceria__caixa .texto { margin: 32px 0 36px; }
-    .botao-pix { justify-content: space-between; gap: 12px; }
+    .botao-pix { width: 100%; margin-right: 0; }
+    .numeros--en :global(.fundo) { object-position: center; }
+    .parceria :global(.fundo) { object-position: 78% center; } /* mulher à direita da foto continua visível */
+    .parceria__caixa h2 { white-space: normal; } /* quebras do Figma só no desktop */
     .doacao { padding-block: var(--espaco-secao); }
     .doacao { min-height: 0; }
     .numeros { padding-block: 0; }
