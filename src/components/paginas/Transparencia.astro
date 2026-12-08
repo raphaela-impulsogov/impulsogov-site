@@ -208,11 +208,11 @@ const tamanhoLogo = (arquivo: string) => LOGOS[arquivo.split('/').pop()!.replace
   @media (max-width: 1199px) {
     .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-bottom: 48px; }
     .hero__texto { padding-left: 0; }
-    .hero h1 { margin-top: 48px; }
+    .hero h1 { margin-top: 48px; white-space: normal; text-wrap: balance; } /* no celular as quebras do Figma não cabem: texto corre e equilibra as linhas */
     .hero .texto { margin-top: 24px; }
     .colagem { margin: 32px auto 0; width: 100%; max-width: 480px; }
     .relatorios__grade { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-    .relatorios :global(.relatorios__animacao) { margin: 0 calc(-1 * var(--margem-lateral)); max-height: 520px; }
+    .relatorios :global(.relatorios__animacao) { margin: 0 calc(-1 * var(--margem-lateral)); max-height: 520px; order: 0; } /* empilhado: animação depois do texto, para a ordem do Tab seguir a da tela */
     .relatorios__texto { min-width: 0; padding-top: 40px; padding-bottom: 56px; }
     .relatorios .texto { white-space: normal; }
     .relatorio-atual, .relatorio-atual--en { width: 100%; min-height: 0; padding: 28px 24px 24px; }
