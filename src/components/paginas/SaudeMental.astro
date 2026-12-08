@@ -97,62 +97,93 @@ const hrefVideo = resolverLink(idioma, d.video.link);
 <style>
   .hero { background: var(--cor-azul-escuro); color: var(--cor-branco); min-height: 894px; position: relative; overflow: hidden; }
   .hero__grade { display: grid; grid-template-columns: 506px 925px; justify-content: space-between; }
-  .hero__texto { padding-top: 120px; }
-  .produto__marca { font-size: var(--tamanho-extra-4); font-weight: var(--peso-medio); }
-  .hero h1 { margin-top: 52px; }
-  .hero .texto { margin-top: 42px; max-width: 481px; }
-  .hero__texto :global(.botao) { margin-top: 102px; }
-  .hero__visual { position: relative; }
+  .hero__texto { padding-top: 120px; display: flex; flex-direction: column; align-items: flex-start; align-self: start; min-height: 792px; } /* botão fixo a 731px do topo, como no Figma (PT e EN) */
+  .produto__marca { font-size: var(--tamanho-extra-4); font-weight: var(--peso-medio); line-height: 1.086; }
+  .hero h1 { margin-top: 52px; max-width: 464px; }
+  .hero .texto { margin-top: 42px; max-width: 481px; line-height: 1.364; }
+  .hero__texto :global(.botao) { margin-top: auto; }
+  .hero__visual { position: relative; margin-right: 4px; }
   .hero__visual > :global(picture img), .hero__visual > :global(img) { width: 100%; height: auto; }
   .dado { position: absolute; left: 0; top: 32.2%; width: 100%; aspect-ratio: 925 / 318; border-radius: 22.5px; overflow: hidden; background: var(--cor-branco); }
   .dado :global(.dado__video), .dado :global(.dado__video video) { width: 100%; height: 100%; object-fit: cover; }
   .dado__texto { position: absolute; left: 3.8%; top: 22%; color: var(--cor-azul-escuro); }
   .dado__texto strong { display: block; font-size: var(--tamanho-gigante); font-weight: var(--peso-medio); line-height: 0.92; }
   .dado__texto span { display: flex; align-items: flex-end; gap: 33px; margin-top: 38px; font-size: var(--tamanho-extra-1); line-height: 1.18; max-width: 360px; }
-  .dado__texto :global(img) { width: 80px; height: auto; flex: none; }
+  .dado__texto :global(img) { width: 80px; height: auto; flex: none; margin-bottom: 1px; }
 
-  .video-chamada { background: var(--cor-azul-claro-fundo); text-align: center; }
-  .video-chamada .texto { margin: 35px auto 0; max-width: 886px; }
-  .video-capa { position: relative; display: block; margin-top: 89px; border-radius: var(--canto-cartao); overflow: hidden; }
-  .video-capa :global(img) { width: 100%; height: auto; }
+  .video-chamada { background: var(--cor-azul-claro-fundo); text-align: center; padding-top: 119px; padding-bottom: 131px; }
+  .video-chamada .texto { margin: 35px auto 0; max-width: 886px; line-height: 1.364; }
+  .video-capa { position: relative; display: block; max-width: 1605px; margin: 97px auto 0; aspect-ratio: 1605 / 426; border-radius: var(--canto-cartao); overflow: hidden; background: var(--cor-azul-escuro); }
+  .video-chamada .conteiner { position: relative; }
+  .video-chamada .pendente-nota { position: absolute; left: 50%; transform: translateX(-50%); margin-top: 8px; }
+  .video-capa > :global(picture), .video-capa > :global(img) { display: block; width: 100%; height: 100%; }
+  .video-capa :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
+  /* Botão de play como no Figma: círculo azul-escuro translúcido com desfoque, 174px */
+  .video-capa :global(.play) { width: 174px; border-radius: 50%; backdrop-filter: blur(67px); -webkit-backdrop-filter: blur(67px); }
+  .video-capa :global(.play circle) { fill: var(--cor-azul-escuro); opacity: 0.5; }
 
-  .como-funciona { background: var(--cor-azul-escuro); color: var(--cor-branco); text-align: center; }
+  .como-funciona { background: var(--cor-azul-escuro); color: var(--cor-branco); text-align: center; padding-top: 130px; padding-bottom: 129px; }
   .como-funciona .etiqueta { color: var(--cor-azul-claro-fundo); }
-  .como-funciona h2 { margin: 37px auto 0; max-width: 1277px; }
-  .caixas-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 95px; text-align: left; }
-  .caixa-branca { background: var(--cor-branco); color: var(--cor-azul-escuro); border-radius: 20px; padding: 56px 53px 60px; min-height: 611px; display: flex; flex-direction: column; gap: 85px; }
-  .caixa-branca :global(img) { width: 307px; max-width: 100%; height: auto; }
+  /* caixas fixas a 392px do topo da seção, como no Figma (PT: título de 2 linhas; EN: 3 linhas) */
+  .como-funciona h2 { margin: 37px auto 0; max-width: 1277px; min-height: 168px; font-size: var(--tamanho-extra-7); }
+  .caixas-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; max-width: 1603px; margin: 39px auto 0; text-align: left; }
+  .caixa-branca { background: var(--cor-branco); color: var(--cor-azul-escuro); border-radius: 20px; padding: 56px 53px 45px; min-height: 611px; display: flex; flex-direction: column; gap: 85px; }
+  .caixa-branca :global(img) { width: 307px; max-width: 100%; height: auto; aspect-ratio: 307 / 305; object-fit: contain; }
+  .caixa-branca p { max-width: 411px; }
 
-  .depoimento { position: relative; min-height: 945px; display: flex; align-items: center; }
+  .depoimento { position: relative; min-height: 945px; display: flex; align-items: flex-start; }
   .depoimento > :global(picture), .depoimento > :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; }
   .depoimento :global(.depoimento__foto) { width: 100%; height: 100%; object-fit: cover; }
   .depoimento__gradiente { position: absolute; left: 0; top: 0; height: 100%; width: 59.7%; background: linear-gradient(90deg, var(--cor-azul-claro-fundo) 0%, transparent 100%); }
-  .depoimento .conteiner { position: relative; display: flex; }
+  .depoimento .conteiner { position: relative; display: flex; padding-top: 347px; padding-bottom: 80px; }
   .depoimento--direita .conteiner { justify-content: flex-end; }
   .depoimento__rotulo { position: absolute; top: 48px; left: 40px; z-index: 2; background: var(--cor-branco); border-radius: 21px; padding: 12px 20px; font-size: var(--tamanho-etiqueta); font-weight: var(--peso-semi); text-transform: uppercase; line-height: 0.91; }
   .depoimento--direita .depoimento__rotulo { left: auto; right: 40px; }
-  .depoimento__cartao { position: relative; background: var(--cor-branco); border-radius: var(--canto-cartao); padding: 40px; width: 728px; max-width: 100%; display: flex; flex-direction: column; gap: 47px; }
+  .depoimento__cartao { position: relative; background: var(--cor-branco); border-radius: var(--canto-cartao); padding: 40px; width: 728px; max-width: 100%; min-height: 517px; display: flex; flex-direction: column; justify-content: center; gap: 47px; }
+  .depoimento--direita .depoimento__cartao figcaption { max-width: 610px; }
+  .depoimento__cartao figcaption { min-height: 216px; } /* caixa de texto de 216px no Figma */
   .depoimento__cartao--largo { gap: 54px; }
+  .depoimento__cartao .citacao { white-space: pre-line; }
   .depoimento__cartao :global(.formas) { width: 211px; height: auto; }
 
   @media (max-width: 1199px) {
     .hero { min-height: 0; padding-bottom: 56px; }
     .hero__grade { grid-template-columns: 1fr; gap: 48px; }
-    .hero__texto { padding-top: 56px; }
+    .hero__texto { padding-top: 56px; min-height: 0; }
     .hero__texto :global(.botao) { margin-top: 40px; }
     .caixas-3 { grid-template-columns: 1fr 1fr; }
     .caixa-branca { min-height: 0; gap: 40px; padding: 32px; }
     .depoimento { min-height: 0; flex-direction: column; align-items: stretch; }
     .depoimento > :global(picture), .depoimento > :global(img) { position: relative; display: block; height: 380px; }
     .depoimento__gradiente { display: none; }
-    .depoimento .conteiner { margin-top: -80px; padding-bottom: 40px; flex-direction: column; align-items: flex-start; }
+    .video-chamada, .como-funciona { padding-block: var(--espaco-secao); }
+    .como-funciona h2 { min-height: 0; }
+    .caixas-3 { margin-top: 48px; }
+    .video-capa { margin-top: 48px; aspect-ratio: 16 / 9; }
+    .video-capa :global(.play) { width: 120px; }
+    .depoimento .conteiner { margin-top: -80px; padding-top: 0; padding-bottom: 40px; flex-direction: column; align-items: flex-start; }
+    .depoimento__cartao, .depoimento__cartao figcaption { min-height: 0; }
     .depoimento__rotulo { top: 16px; left: 16px !important; right: auto !important; }
     .depoimento__cartao { padding: 28px; gap: 28px !important; }
   }
+  @media (max-width: 767px) {
+    /* quebras de linha do Figma valem só no computador; no celular o texto corre livre */
+    .video-chamada h2, .como-funciona h2, .depoimento__cartao .citacao { white-space: normal; }
+  }
   @media (max-width: 640px) {
-    .caixas-3 { grid-template-columns: 1fr; }
-    .dado__texto span { gap: 12px; margin-top: 12px; }
-    .dado__texto :global(img) { width: 40px; }
+    .caixas-3 { grid-template-columns: 1fr; gap: 16px; }
+    .caixa-branca { gap: 24px; padding: 24px; }
+    .caixa-branca :global(img) { width: 200px; }
+    /* "50%": cartão próprio (texto em cima, vídeo embaixo) */
+    .hero__visual { display: flex; flex-direction: column; margin-right: 0; }
+    .dado { position: relative; top: auto; order: -1; aspect-ratio: auto; display: flex; flex-direction: column; }
+    .dado__texto { position: static; order: -1; padding: 24px 20px 4px; }
+    .dado :global(.dado__video) { aspect-ratio: 16 / 10; height: auto; }
+    .dado :global(.dado__video video) { object-position: right center; }
+    .dado__texto span { gap: 16px; margin-top: 12px; max-width: none; }
+    .dado__texto :global(img) { width: 48px; }
+    .hero__visual > :global(picture), .hero__visual > :global(img) { display: none; } /* a imagem das formas já traz uma cópia do cartão "50%" */
     .video-capa { margin-top: 40px; }
+    .video-capa :global(.play) { width: 72px; }
   }
 </style>

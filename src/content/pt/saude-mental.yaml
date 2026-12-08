@@ -34,7 +34,9 @@ video:
 # 3. Como funciona
 como_funciona:
   etiqueta: COMO FUNCIONA
-  titulo: A saúde mental é o 4º motivo mais frequente  de atendimentos na Atenção Primária do SUS
+  titulo: |-
+    A saúde mental é o 4º motivo mais frequente
+    de atendimentos na Atenção Primária do SUS
   caixas:
     - imagem: { arquivo: comum/saude-formacoes, descricao: "" }
       texto: Realizamos formações para fortalecer o cuidado em saúde mental nas unidades básicas de saúde
@@ -49,7 +51,9 @@ como_funciona:
 depoimentos:
   - etiqueta: NA VOZ DE QUEM É IMPACTADO
     foto: { arquivo: comum/sm-depoimento-1, descricao: Dona Zilda }
-    citacao: '"Me senti renovada com as palavras dela. Me deu força e me ajudou bastante!"'
+    citacao: |-
+      "Me senti renovada com as palavras dela.
+      Me deu força e me ajudou bastante!"
     texto: |-
       Dona Zilda passou a vida na roça, no interior de Sergipe.
       Ao envelhecer, mudou-se para Aracaju para ficar perto dos filhos, mas perdeu a autonomia e o ritmo da vida no campo.
@@ -57,7 +61,9 @@ depoimentos:
       Assim, o sofrimento chegou em silêncio. Foi então que Larissa Brito, profissional qualificada pelo programa de Saúde Mental na Atenção Primária, a convidou para participar dos acolhimentos.
   - etiqueta: NA VOZ DE QUEM FAZ ACONTECER
     foto: { arquivo: comum/sm-depoimento-2, descricao: "Débora Leite, da Secretaria de Saúde de Aracaju" }
-    citacao: '"O grande impacto dessa parceria  é a humanização do cuidado."'
+    citacao: |-
+      "O grande impacto dessa parceria
+      é a humanização do cuidado."
     texto: |-
       Para Débora Leite, da Secretaria de Saúde de Aracaju,
       a procura por saúde mental no município é crescente e exige resposta dentro da Atenção Primária. Parceira da ImpulsoGov desde 2019, as equipes de Aracaju participam das qualificações para identificar e acolher casos leves a moderados de sofrimento emocional.
