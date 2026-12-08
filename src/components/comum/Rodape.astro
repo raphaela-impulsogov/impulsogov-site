@@ -95,12 +95,14 @@ const selosNoLugar = rodape.selos.every((selo) => selo.arquivo in POSICAO_SELOS)
     </div>
     <div class="rodape__legal">
       <span>{rodape.direitos}</span>
-      <ul>
-        {rodape.legais.map((item) => {
-          const href = resolverLink(idioma, item.link);
-          return <li>{href ? <a href={href}>{item.texto}</a> : <span class="pendente" title={`${pend} ${item.texto}`}>{item.texto}</span>}</li>;
-        })}
-      </ul>
+      {rodape.legais.length > 0 && (
+        <ul>
+          {rodape.legais.map((item) => {
+            const href = resolverLink(idioma, item.link);
+            return <li>{href ? <a href={href}>{item.texto}</a> : <span class="pendente" title={`${pend} ${item.texto}`}>{item.texto}</span>}</li>;
+          })}
+        </ul>
+      )}
     </div>
   </div>
 </footer>
@@ -151,7 +153,7 @@ const selosNoLugar = rodape.selos.every((selo) => selo.arquivo in POSICAO_SELOS)
   .rodape__selos--figma :global(img) { width: 100%; max-height: none; }
   /* Figma (364:2407): bloco de 38px de altura, © centralizado na vertical, links legais com 23px entre linhas,
      começando em x = 1454 nos dois idiomas e 49px acima do fim do rodapé */
-  .rodape__legal { display: flex; justify-content: space-between; align-items: center; margin-top: 43px; font-size: var(--tamanho-rodape-legal); line-height: 15px; letter-spacing: 0.1em; text-transform: uppercase; gap: 20px; }
+  .rodape__legal { display: flex; justify-content: space-between; align-items: center; min-height: 38px; margin-top: 43px; font-size: var(--tamanho-rodape-legal); line-height: 15px; letter-spacing: 0.1em; text-transform: uppercase; gap: 20px; }
   /* 214px do Figma no mínimo; os links nunca quebram em duas linhas (na escala 1200–1727px a letra tem no mínimo 12px na tela e fica mais larga) */
   .rodape__legal ul { display: grid; gap: 8px; min-width: 214px; white-space: nowrap; }
   .rodape__legal a { text-decoration: none; }

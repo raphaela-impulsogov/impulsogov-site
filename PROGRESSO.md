@@ -48,7 +48,7 @@ Branch: `astro` · Versão antiga (HTML) continua intacta no `main`.
 - (nada)
 
 ## Falta
-- [ ] Links dos relatórios e demonstrações financeiras (Transparência), Termos de Uso e Política de Privacidade.
+- [ ] Links dos relatórios e demonstrações financeiras (Transparência).
 - [ ] Para o time de tecnologia: a página "não encontrada" em inglês (`/en/404`) precisa de uma regra na hospedagem para aparecer em endereços `/en/...` inexistentes (sem ela, a Vercel mostra a 404 em português). Não configuramos a Vercel, por regra.
 
 ## Decisões tomadas
@@ -77,6 +77,8 @@ Branch: `astro` · Versão antiga (HTML) continua intacta no `main`.
 | 08/12 | Links: "Seja um município parceiro", "Entre em contato" (Portal) e "Gestores de saúde" → WhatsApp com mensagem "Olá! Vim pelo site da ImpulsoGov e quero saber mais sobre a parceria"; "Saiba mais" do Portal na Início → portal.impulsogov.org; "Seja um apoiador"/"Seja nosso parceiro" (Apoie), "Fale conosco", "Financiadores e parceiros" → contato@; Ouvidoria → ouvidoria@; Imprensa → imprensa@; vagas → impulsogov.inhire.app; LinkedIn da diretoria e do conselho | Enviados pela Comunicação |
 | 08/12 | Doação: R$ 763 (um ano de vida saudável a mais) e R$ 570 (monitorar 1.000 pessoas com doenças crônicas por um ano); em inglês US$ 134 e US$ 100 (dólar a R$ 5,70, 04/12/2026 — provisório) | Pedido da Comunicação |
 | 08/12 | "Portal Impulso" fica igual em inglês (nome do produto); "Mais de 410" mantido em 2025 na linha do tempo; Relatório 2025 só no destaque (fora da lista); texto da página "não encontrada" aprovado; nova foto do card "Seja um município parceiro" (enviada pela Comunicação); redes sociais (YouTube, LinkedIn, Instagram) | Decisão da Comunicação |
+| 08/12 | Rodapé sem "Termos de Uso" e "Política de Privacidade" por enquanto (o site não coleta dados: sem formulários, cookies ou estatísticas). Se um dia entrar estatística de visitas, formulário ou newsletter, a Política de Privacidade passa a ser necessária (LGPD) | Decisão da Comunicação |
+| 08/12 | Foto nova do card "Seja um município parceiro" usada como enviada (camisa rosa; no Figma a camisa aparece clara) | Decisão da Comunicação |
 | 08/12 | Conselho fica com as fotos atuais; logos com os arquivos atuais, por enquanto | Decisão da Comunicação |
 | 08/12 | Menu principal nunca menor que 12px na tela (escala entre 1200 e 1440px) | Decisão delegada pela Comunicação; legibilidade |
 | 08/12 | Links dos vídeos: Lídia https://youtu.be/MqifuDyQZ4E; Saúde Mental na APS https://youtu.be/xrfjFKeis2w | Enviados pela Comunicação |
@@ -84,7 +86,7 @@ Branch: `astro` · Versão antiga (HTML) continua intacta no `main`.
 
 ## Dúvidas em aberto (para a Comunicação)
 2. Traduções provisórias em inglês (títulos de aba, descrições do Google, descrições de imagens, avisos, 404, valores de doação em dólar): marcadas com `# TRADUÇÃO PROVISÓRIA` em `src/content/en/`.
-5. Links ainda pendentes: Termos de Uso e Política de Privacidade; PDFs dos relatórios anuais 2020–2025 (PT e EN), "Acessar" do Relatório 2025 e Demonstrações Financeiras 2021–2024 (chegam em 09/12).
+5. Links ainda pendentes: PDFs dos relatórios anuais 2020–2025 (PT e EN), "Acessar" do Relatório 2025 e Demonstrações Financeiras 2021–2024 (chegam em 09/12).
 6. Doação em inglês: usar uma cotação média do ano (ou a mesma que o financeiro usa nos relatórios) em vez da cotação de um dia — aguardando o valor da cotação.
 
 ## Auditoria da versão anterior (resumo)
