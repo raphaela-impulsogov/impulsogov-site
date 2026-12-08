@@ -33,10 +33,10 @@ const ogUrl = og ? new URL(og.src, site).href : undefined;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    {!SITE_INDEXAVEL && <meta name="robots" content="noindex, nofollow" />}
+    {(!SITE_INDEXAVEL || !pagina) && <meta name="robots" content="noindex, nofollow" />}
     <title>{titulo}</title>
     <meta name="description" content={descricao} />
-    <link rel="canonical" href={urlAtual} />
+    {pagina && <link rel="canonical" href={urlAtual} />}
     {alternativas.map((a) => <link rel="alternate" hreflang={CODIGO_HTML[a.idioma]} href={a.href} />)}
     {pagina && <link rel="alternate" hreflang="x-default" href={new URL(link('pt', pagina), site).href} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
