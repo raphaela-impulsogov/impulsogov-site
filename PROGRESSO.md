@@ -48,8 +48,7 @@ Branch: `astro` · Versão antiga (HTML) continua intacta no `main`.
 - (nada)
 
 ## Falta
-- [ ] Foto do card "Seja um município parceiro" em alta (arquivo do Drive acima de 10 MB). Conselho e logos ficam como estão por enquanto (decisão da Comunicação).
-- [ ] Links dos relatórios e demonstrações financeiras (Transparência), redes sociais, Termos de Uso e Política de Privacidade.
+- [ ] Links dos relatórios e demonstrações financeiras (Transparência), Termos de Uso e Política de Privacidade.
 - [ ] Para o time de tecnologia: a página "não encontrada" em inglês (`/en/404`) precisa de uma regra na hospedagem para aparecer em endereços `/en/...` inexistentes (sem ela, a Vercel mostra a 404 em português). Não configuramos a Vercel, por regra.
 
 ## Decisões tomadas
@@ -77,19 +76,16 @@ Branch: `astro` · Versão antiga (HTML) continua intacta no `main`.
 | 08/12 | Respostas da Comunicação: "Larissa Britto"; 430 municípios; Relatório 2025 em destaque (sem o de 2026 por enquanto); "Cinira Marcondes"; "Saúde Mental" traduzido para "Mental Health" no inglês; inglês do Figma mantido onde difere do português | Decisão da Comunicação |
 | 08/12 | Links: "Seja um município parceiro", "Entre em contato" (Portal) e "Gestores de saúde" → WhatsApp com mensagem "Olá! Vim pelo site da ImpulsoGov e quero saber mais sobre a parceria"; "Saiba mais" do Portal na Início → portal.impulsogov.org; "Seja um apoiador"/"Seja nosso parceiro" (Apoie), "Fale conosco", "Financiadores e parceiros" → contato@; Ouvidoria → ouvidoria@; Imprensa → imprensa@; vagas → impulsogov.inhire.app; LinkedIn da diretoria e do conselho | Enviados pela Comunicação |
 | 08/12 | Doação: R$ 763 (um ano de vida saudável a mais) e R$ 570 (monitorar 1.000 pessoas com doenças crônicas por um ano); em inglês US$ 134 e US$ 100 (dólar a R$ 5,70, 04/12/2026 — provisório) | Pedido da Comunicação |
+| 08/12 | "Portal Impulso" fica igual em inglês (nome do produto); "Mais de 410" mantido em 2025 na linha do tempo; Relatório 2025 só no destaque (fora da lista); texto da página "não encontrada" aprovado; nova foto do card "Seja um município parceiro" (enviada pela Comunicação); redes sociais (YouTube, LinkedIn, Instagram) | Decisão da Comunicação |
 | 08/12 | Conselho fica com as fotos atuais; logos com os arquivos atuais, por enquanto | Decisão da Comunicação |
 | 08/12 | Menu principal nunca menor que 12px na tela (escala entre 1200 e 1440px) | Decisão delegada pela Comunicação; legibilidade |
 | 08/12 | Links dos vídeos: Lídia https://youtu.be/MqifuDyQZ4E; Saúde Mental na APS https://youtu.be/xrfjFKeis2w | Enviados pela Comunicação |
 | 08/12 | "Faça parte do impulso" em azul médio sobre branco (2,9:1) e texto branco sobre azul médio em "Seja um apoiador" (Apoie) mantidos como no Figma | Decisão consciente da Comunicação, abaixo do mínimo de contraste recomendado |
 
 ## Dúvidas em aberto (para a Comunicação)
-1. Página "não encontrada" (404): texto provisório — aprovar ou enviar outro.
 2. Traduções provisórias em inglês (títulos de aba, descrições do Google, descrições de imagens, avisos, 404, valores de doação em dólar): marcadas com `# TRADUÇÃO PROVISÓRIA` em `src/content/en/`.
-3. "Portal Impulso" mantido como nome do produto em inglês (é como aparece nos textos em inglês do Figma); trocar por "Impulso Portal" se preferirem.
-4. Linha do tempo (Sobre nós), 2025: "Mais de 410 municípios já apoiados" — mantido (é o número daquele ano); confirmar.
-5. Links ainda pendentes: YouTube, LinkedIn e Instagram da ImpulsoGov; Termos de Uso e Política de Privacidade; PDFs dos relatórios anuais 2020–2025 (PT e EN), "Acessar" do Relatório 2025 e Demonstrações Financeiras 2021–2024 (chegam em 09/12).
-6. Transparência: o Relatório 2025 aparece em destaque e também na lista de anos anteriores — manter nos dois?
-7. Foto do card "Seja um município parceiro": o arquivo do Drive tem 12 MB e o conector só baixa até 10 MB — pedir versão menor ou enviar pelo chat.
+5. Links ainda pendentes: Termos de Uso e Política de Privacidade; PDFs dos relatórios anuais 2020–2025 (PT e EN), "Acessar" do Relatório 2025 e Demonstrações Financeiras 2021–2024 (chegam em 09/12).
+6. Doação em inglês: usar uma cotação média do ano (ou a mesma que o financeiro usa nos relatórios) em vez da cotação de um dia — aguardando o valor da cotação.
 
 ## Auditoria da versão anterior (resumo)
 - 6 páginas em PT, `en/` vazia; 3 commits (base, ajustes de layout, tamanhos centralizados).

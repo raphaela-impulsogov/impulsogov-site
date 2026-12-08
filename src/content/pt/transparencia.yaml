@@ -33,10 +33,6 @@ relatorios:
     botao: { texto: Acessar →, link: }
   # Lista que abre e fecha (a primeira começa aberta)
   anteriores:
-    - titulo: Relatório Anual 2025
-      links:
-        - { texto: PT, link: }
-        - { texto: ENG, link: }
     - titulo: Relatório Anual 2024
       links:
         - { texto: PT, link: }

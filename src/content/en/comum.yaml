@@ -74,9 +74,9 @@ rodape:
         - { texto: Press office, link: "mailto:imprensa@impulsogov.org" }
   redes_titulo: Follow our work
   redes:
-    - { nome: YouTube, icone: youtube, link: }
-    - { nome: LinkedIn, icone: linkedin, link: }
-    - { nome: Instagram, icone: instagram, link: }
+    - { nome: YouTube, icone: youtube, link: "https://www.youtube.com/@impulsogov" }
+    - { nome: LinkedIn, icone: linkedin, link: "https://www.linkedin.com/company/impulsogov/" }
+    - { nome: Instagram, icone: instagram, link: "https://www.instagram.com/impulsogov/" }
   frase: From data to care, right on time.
   # Selos: descrições (para leitores de tela) provisórias, não estão no Figma. Posição de cada selo: Rodape.astro.
   selos:
