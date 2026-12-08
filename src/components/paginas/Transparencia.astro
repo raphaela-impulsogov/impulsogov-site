@@ -19,7 +19,7 @@ const r = d.relatorios;
 ---
 <Base idioma={idioma} pagina="transparencia" titulo={d.seo.titulo} descricao={d.seo.descricao} imagemCompartilhamento={d.seo.imagem_compartilhamento}>
   <section class="conteiner hero">
-    <div>
+    <div class="hero__texto">
       <h1 class="titulo-destaque" set:html={formatar(d.hero.titulo)} />
       <p class="texto" set:html={formatar(d.hero.texto)} />
     </div>
@@ -32,7 +32,7 @@ const r = d.relatorios;
       <div class="relatorios__texto">
         <h2 set:html={formatar(r.titulo)} />
         <p class="texto" set:html={formatar(r.texto)} />
-        <div class="relatorio-atual">
+        <div class:list={['relatorio-atual', idioma === 'en' && 'relatorio-atual--en']}>
           <p>{r.atual.titulo}</p>
           <Botao texto={r.atual.botao.texto} href={href(r.atual.botao.link)} cor="escuro" hover="azul" peso="medio" rotuloPendente={pend} />
         </div>
@@ -115,59 +115,86 @@ const r = d.relatorios;
 </script>
 
 <style>
+  /* 1. Abertura (Figma 364:3141): título e texto a 64px da esquerda; colagem de 620px a 1047px */
   .hero { display: grid; grid-template-columns: 1fr 640px; align-items: start; min-height: 894px; }
+  .hero__texto { padding-left: 4px; }
   .hero h1 { margin-top: 141px; }
   .hero .texto { margin-top: 58px; max-width: 720px; }
-  .hero > :global(picture), .hero > :global(img) { margin-top: 42px; }
+  .hero > :global(picture), .hero > :global(img) { margin-top: 42px; margin-left: 12px; margin-right: -12px; }
   .hero :global(img) { width: 640px; max-width: 100%; height: auto; }
 
-  /* Relatórios: layout da versão 1 do Figma, com fundo mais claro (decisão da Comunicação) para o texto ficar legível */
+  /* 2. Relatórios (Figma 364:6797): layout da versão 1, com fundo mais claro e texto escuro
+     (ajuste intencional 15: contraste AA). Tudo na seção usa o azul escuro sobre o azul claro. */
   .relatorios { background: var(--cor-azul-claro); color: var(--cor-azul-escuro); }
-  .relatorios__grade { display: grid; grid-template-columns: 749px 829px; justify-content: space-between; align-items: center; min-height: 1138px; }
+  .relatorios :focus-visible { outline-color: var(--cor-azul-escuro); }
+  .relatorios__grade { display: grid; grid-template-columns: 749px 829px; column-gap: 44px; align-items: start; min-height: 1138px; }
   .relatorios :global(.relatorios__animacao) { align-self: stretch; margin-left: calc(-1 * var(--margem-lateral)); overflow: hidden; }
   .relatorios :global(.relatorios__animacao video) { height: 100%; object-fit: cover; object-position: left center; }
+  .relatorios__texto { padding-top: 74px; padding-bottom: 40px; }
   .relatorios h2 { font-size: var(--tamanho-extra-9); line-height: 1; }
   .relatorios .texto { margin-top: 27px; max-width: 765px; line-height: 1.5; }
-  .relatorio-atual { background: var(--cor-azul-claro-fundo); border-radius: var(--canto-cartao); width: 524px; max-width: 100%; padding: 40px 28px 28px; margin-top: 37px; }
-  .relatorio-atual p { font-size: var(--tamanho-extra-6); line-height: 1; max-width: 313px; }
-  .relatorio-atual :global(.botao) { width: 100%; margin-top: 44px; padding: 22px 38px; font-size: var(--tamanho-extra-2); }
+  .relatorio-atual { background: var(--cor-azul-claro-fundo); border-radius: var(--canto-cartao); width: 524px; max-width: 100%; min-height: 257px; padding: 39px 28px 19px; margin-top: 37px; }
+  .relatorio-atual p { font-size: var(--tamanho-extra-6); line-height: 1; white-space: pre-line; }
+  .relatorio-atual :global(.botao) { width: 458px; max-width: 100%; height: 66px; margin-top: 45px; padding: 0 38px; font-size: var(--tamanho-extra-2); }
+  /* EN: título numa linha só (Figma 494:5485), por isso o bloco desce um pouco */
+  .relatorio-atual--en { padding-top: 54px; }
+  .relatorio-atual--en :global(.botao) { margin-top: 30px; }
+  /* Lista que abre e fecha (Figma 275:1890): só um item aberto por vez (atributo name) */
   .lista-relatorios { width: 524px; max-width: 100%; margin-top: 77px; }
-  .lista-relatorios details { border-bottom: 1px solid currentColor; padding: 16px 0; }
-  .lista-relatorios details:first-child { padding-top: 0; }
-  .lista-relatorios summary { display: flex; justify-content: space-between; cursor: pointer; list-style: none; font-size: var(--tamanho-texto); font-weight: var(--peso-medio); line-height: 1; }
+  .lista-relatorios details { border-bottom: 1px solid currentColor; padding-bottom: 18px; }
+  .lista-relatorios details[open] { padding-bottom: 15px; }
+  .lista-relatorios details + details { margin-top: 16px; }
+  .lista-relatorios summary { display: flex; justify-content: space-between; gap: 16px; cursor: pointer; list-style: none; font-size: var(--tamanho-texto); font-weight: var(--peso-medio); line-height: 1; }
   .lista-relatorios summary::-webkit-details-marker { display: none; }
   .lista-relatorios summary::after { content: '+'; font-weight: var(--peso-normal); }
-  .lista-relatorios details[open] summary::after { content: '−'; }
-  .idiomas { display: flex; gap: 16px; margin-top: 16px; font-weight: var(--peso-medio); }
+  .lista-relatorios details[open] summary::after { content: '-'; }
+  .lista-relatorios summary:hover { text-decoration: underline; }
+  .idiomas { display: flex; gap: 16px; margin-top: 16px; font-size: var(--tamanho-texto); font-weight: var(--peso-medio); line-height: 1; }
+  .idiomas a { color: inherit; text-decoration: underline; }
 
+  /* 3. Demonstrações e documentos (Figma 364:3117): colunas de 272px a cada 355px */
   .documentos { background: var(--cor-azul-claro-fundo); padding-top: 70px; padding-bottom: 48px; }
-  .documentos__grade { display: grid; grid-template-columns: repeat(5, 272px); justify-content: space-between; gap: 30px; margin-top: 53px; }
+  .documentos__grade { display: grid; grid-template-columns: repeat(4, 272px) minmax(0, 1fr); column-gap: 83px; row-gap: 40px; margin-top: 53px; }
   .documento h3 { font-size: var(--tamanho-subtitulo); line-height: 1; min-height: 48px; }
-  .documento__acao { display: inline-block; margin-top: 23px; font: inherit; font-size: var(--tamanho-texto-menor); line-height: 1.54; text-decoration: underline; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  .documento__acao { display: inline-block; margin-top: 29px; font: inherit; font-size: var(--tamanho-texto-menor); line-height: 1.54; text-decoration: underline; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  button.documento__acao { margin-top: 23px; }
   .documento ul { display: grid; gap: 16px; margin-top: 16px; font-size: 16px; }
+  .documento ul:not([hidden]) + .documento__acao { margin-top: 16px; }
   .documento ul a, .documento ul span { font-size: 16px; line-height: 1; }
 
+  /* 4. Quem já apoiou (Figma 364:2954) */
   .apoiadores { background: var(--cor-azul-claro-fundo); text-align: center; padding-top: 66px; }
   .apoiadores .etiqueta { color: var(--cor-azul-escuro); }
-  .apoiadores h2 { margin: 37px auto 0; max-width: 1277px; font-size: var(--tamanho-extra-7); }
-  .apoiadores__grade { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; margin-top: 71px; }
+  .apoiadores h2 { margin: 37px auto 0; max-width: 1277px; font-size: var(--tamanho-extra-7); line-height: 1; }
+  .apoiadores__grade { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; margin-top: 71px; }
   .apoiadores__grade li { background: var(--cor-branco); border-radius: var(--canto-cartao); aspect-ratio: 307 / 140; display: grid; place-items: center; padding: 24px 32px; }
   .apoiadores__grade :global(img) { max-width: 100%; max-height: 92px; width: auto; height: auto; }
 
   @media (max-width: 1199px) {
-    .hero { grid-template-columns: 1fr; min-height: 0; padding-bottom: 60px; }
+    .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-bottom: 48px; }
+    .hero__texto { padding-left: 0; }
     .hero h1 { margin-top: 48px; }
-    .hero .texto { margin-top: 32px; }
-    .relatorios__grade { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-bottom: 60px; }
+    .hero .texto { margin-top: 24px; }
+    .hero > :global(picture), .hero > :global(img) { margin: 32px auto 0; max-width: 480px; }
+    .relatorios__grade { grid-template-columns: minmax(0, 1fr); min-height: 0; }
     .relatorios :global(.relatorios__animacao) { margin: 0 calc(-1 * var(--margem-lateral)); max-height: 520px; }
-    .relatorios__texto { min-width: 0; padding-top: 40px; }
-    .relatorio-atual, .lista-relatorios { width: 100%; }
-    .documentos__grade { grid-template-columns: 1fr 1fr; }
-    .apoiadores__grade { grid-template-columns: repeat(3, 1fr); }
+    .relatorios__texto { min-width: 0; padding-top: 40px; padding-bottom: 56px; }
+    .relatorios .texto { white-space: normal; }
+    .relatorio-atual, .relatorio-atual--en { width: 100%; min-height: 0; padding: 28px 24px 24px; }
+    .relatorio-atual :global(.botao), .relatorio-atual--en :global(.botao) { width: 100%; height: auto; min-height: 56px; margin-top: 28px; padding: 16px 24px; }
+    .lista-relatorios { width: 100%; margin-top: 48px; }
+    .documentos { padding-top: 56px; }
+    .documentos__grade { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; margin-top: 40px; }
+    .apoiadores { padding-top: 56px; }
+    .apoiadores h2 { margin-top: 24px; }
+    .apoiadores__grade { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 40px; }
   }
   @media (max-width: 640px) {
-    .documentos__grade { grid-template-columns: 1fr; }
-    .apoiadores__grade { grid-template-columns: 1fr 1fr; gap: 12px; }
-    .apoiadores__grade li { padding: 16px; }
+    .relatorios :global(.relatorios__animacao) { max-height: 360px; }
+    .documentos__grade { grid-template-columns: minmax(0, 1fr); row-gap: 32px; }
+    .documento h3 { min-height: 0; }
+    .documento__acao, button.documento__acao, .documento ul:not([hidden]) + .documento__acao { margin-top: 12px; }
+    .apoiadores__grade { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 32px; }
+    .apoiadores__grade li { padding: 6px; border-radius: var(--canto-botao); }
   }
 </style>

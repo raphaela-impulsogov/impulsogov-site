@@ -26,7 +26,7 @@ relatorios:
   animacao:
     descricao: "Animação: fotos do time da ImpulsoGov em formas da marca"
   atual:
-    titulo: "Relatório Anual 2026 "
+    titulo: "Relatório Anual\n2026 "
     botao: { texto: Acessar →, link: }
   # Lista que abre e fecha (a primeira começa aberta)
   anteriores:
@@ -73,9 +73,13 @@ documentos:
       anos_abertos: false
       anos: []
       nota_pendente: Faltam os anos e os arquivos
-    - titulo: Política de Proteção de Dados
+    - titulo: |-
+        Política de Proteção
+        de Dados
       link:
-    - titulo: Estatuto da ImpulsoGov
+    - titulo: |-
+        Estatuto da
+        ImpulsoGov
       link:
     - titulo: |-
         Código
