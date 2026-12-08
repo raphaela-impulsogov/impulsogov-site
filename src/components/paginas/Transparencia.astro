@@ -125,7 +125,8 @@ const r = d.relatorios;
 
   /* 2. Relatórios (Figma 364:6797): layout da versão 1, com fundo mais claro e texto escuro
      (ajuste intencional 15: contraste AA). Tudo na seção usa o azul escuro sobre o azul claro. */
-  .relatorios { background: var(--cor-azul-claro); color: var(--cor-azul-escuro); }
+  /* Fundo no mesmo tom do fundo da animação (decisão da Comunicação, 08/12) */
+  .relatorios { background: var(--cor-azul); color: var(--cor-azul-escuro); }
   .relatorios :focus-visible { outline-color: var(--cor-azul-escuro); }
   .relatorios__grade { display: grid; grid-template-columns: 749px 829px; column-gap: 44px; align-items: start; min-height: 1138px; }
   .relatorios :global(.relatorios__animacao) { align-self: stretch; margin-left: calc(-1 * var(--margem-lateral)); overflow: hidden; }
@@ -164,7 +165,7 @@ const r = d.relatorios;
 
   /* 4. Quem já apoiou (Figma 364:2954) */
   .apoiadores { background: var(--cor-azul-claro-fundo); text-align: center; padding-top: 66px; }
-  .apoiadores .etiqueta { color: var(--cor-azul-escuro); }
+  .apoiadores .etiqueta { color: var(--cor-azul); }
   .apoiadores h2 { margin: 37px auto 0; max-width: 1277px; font-size: var(--tamanho-extra-7); line-height: 1; }
   .apoiadores__grade { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; margin-top: 71px; }
   .apoiadores__grade li { background: var(--cor-branco); border-radius: var(--canto-cartao); aspect-ratio: 307 / 140; display: grid; place-items: center; padding: 24px 32px; }

@@ -57,5 +57,6 @@ npm run preview  # mostra o site final
 12. Coluna "Apoie" do rodapé escondida; parágrafo oculto da seção 9 da Home fora; botões de ano da linha do tempo fora.
 13. Vídeo dos "50%" em Saúde Mental (sequência de fotos).
 14. Pendências em amarelo para tudo que falta.
-15. Transparência: layout da versão 1 do Figma, com fundo mais claro e texto escuro na seção Relatórios (decisão de 08/12/2026).
-16. Sobre nós / Valores: versão 1 (texto aparece ao passar o mouse; sempre visível em telas de toque e < 1200px).
+15. Transparência: layout da versão 1 do Figma; seção Relatórios inteira no azul do fundo da animação, com texto azul-escuro; etiqueta "Quem já apoiou" no azul médio do Figma (decisões de 08/12/2026).
+16. Sobre nós / Valores: versão 1 (texto aparece ao passar o mouse e o fundo clareia para azul-claro / laranja-claro da identidade; em telas de toque e < 1200px o texto fica sempre visível, já com o fundo claro). Texto sempre no azul-escuro do Figma.
+17. Botão "Copiar código Pix" (Apoie): ao passar o mouse fica azul-escuro (no Figma ficaria branco e sumiria sobre o cartão branco).

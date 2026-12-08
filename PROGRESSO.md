@@ -31,7 +31,11 @@ Branch: `astro` · Versão antiga (HTML) continua intacta no `main`.
 | Data | Decisão | Por quê |
 |---|---|---|
 | 08/12 | Pix (código e QR) fica para depois | Pedido da Comunicação |
-| 08/12 | Transparência: versão 1 com fundo mais claro (texto escuro) na seção Relatórios | Decisão da Comunicação; texto branco no azul não passava no contraste |
+| 08/12 | Transparência: versão 1; Relatórios inteira no tom do fundo da animação (azul), texto azul-escuro | Decisão da Comunicação. Obs.: azul-escuro sobre azul médio tem contraste 3,7 (o mínimo do padrão é 4,5) — escolha consciente |
+| 08/12 | Transparência: etiqueta "Quem já apoiou" no azul médio do Figma | Decisão da Comunicação (contraste abaixo do padrão, escolha consciente) |
+| 08/12 | Valores (Sobre nós): fundo clareia para azul-claro/laranja-claro da identidade ao mostrar o texto; texto no azul-escuro do Figma | Decisão da Comunicação (intenção da agência no protótipo) |
+| 08/12 | Botões laranja e azul médio: texto no azul-escuro do Figma, sem mudança | Decisão da Comunicação (contraste 4,1 e 3,7, abaixo do mínimo 4,5 — escolha consciente) |
+| 08/12 | Botão Pix: hover azul-escuro (não branco) | Decisão da Comunicação; no Figma sumiria sobre o cartão branco |
 | 08/12 | Sobre nós / Valores: versão 1 (texto no hover) | Decisão da Comunicação |
 | 08/12 | Animações: usar vídeos enviados pela Comunicação (Drive) | Decisão da Comunicação |
 | 08/12 | "Não indexar" ligado por uma opção única (`SITE_INDEXAVEL`) | Decisão da Comunicação; Lighthouse de SEO medido com ela desligada |
