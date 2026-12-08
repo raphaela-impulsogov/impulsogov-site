@@ -21,7 +21,7 @@ Branch: `astro` · Versão antiga (HTML) continua intacta no `main`.
 - [x] README em linguagem simples.
 - [x] Conferência de links: 0 links internos quebrados, 0 âncoras quebradas, nenhuma GIF.
 
-- [x] Lighthouse no celular, nas 14 páginas, com `SITE_INDEXAVEL=true` (08/12/2026, servidor local simples, sem compressão — na Vercel tende a ser igual ou melhor):
+- [x] Lighthouse no celular, nas 14 páginas, com `SITE_INDEXAVEL=true` (08/12/2026, refeito depois da 3ª rodada, servidor local simples, sem compressão — na Vercel tende a ser igual ou melhor):
 
 | Página | Velocidade | Acessibilidade | Boas práticas | Google (SEO) |
 |---|---|---|---|---|
@@ -34,7 +34,7 @@ Branch: `astro` · Versão antiga (HTML) continua intacta no `main`.
 | 404 (PT) | 100 | 96 | 100 | 66* |
 | /en/ | 99 | 97 | 100 | 100 |
 | /en/portal-impulso/ | 99 | 96 | 100 | 100 |
-| /en/saude-mental/ | 99 | 96 | 100 | 100 |
+| /en/saude-mental/ | 100 | 96 | 100 | 100 |
 | /en/sobre-nos/ | 99 | 96 | 100 | 100 |
 | /en/apoie/ | 99 | 96 | 100 | 100 |
 | /en/transparencia/ | 99 | 96 | 100 | 100 |
