@@ -128,4 +128,4 @@ doacao:
       (aguardando o código)
     qr_descricao: QR code do Pix para doação à ImpulsoGov
     # ATENÇÃO: o código Pix só muda com pedido explícito, conferido com a diretoria.
-    codigo:
+    codigo: "00020126360014br.gov.bcb.pix0114370963670001605204000053039865802BR5910IMPULSOGOV6009SAO PAULO62140510DOACAOSITE6304FF5B"

@@ -49,6 +49,8 @@ Branch: `astro` · Versão antiga (HTML) continua intacta no `main`.
 | 08/12 | Setas do carrossel ficam claras/desativadas nas pontas | Como no Figma |
 | 08/12 | Linha tracejada ligando os casos de sucesso do Portal incluída | Existe no Figma, faltava no site |
 | 08/12 | Página 404 com texto simples (não existe no Figma) | Exigência do projeto; texto a aprovar |
+| 08/12 | Código Pix "copia e cola" cadastrado (PT e EN), enviado pela Raphaela; o QR code do site já tinha exatamente o mesmo código (conferido lendo o QR) | Pedido explícito da Comunicação |
+| 08/12 | "Faça parte do impulso" em azul médio sobre branco (2,9:1) e texto branco sobre azul médio em "Seja um apoiador" (Apoie) mantidos como no Figma | Decisão consciente da Comunicação, abaixo do mínimo de contraste recomendado |
 
 ## Dúvidas em aberto (para a Comunicação)
 1. "Larissa Britto" (Home) ou "Larissa Brito" (Saúde Mental)? O Figma tem a mesma diferença.
