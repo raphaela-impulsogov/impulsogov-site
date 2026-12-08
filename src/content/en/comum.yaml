@@ -9,6 +9,7 @@
 #   https://...             → site externo
 #   (vazio)                 → link ainda pendente: aparece em amarelo no site
 # Marcações nos textos: **negrito**  e  [azul]palavras coloridas[/azul]
+# Faixa do topo: [sublinhado]palavras[/sublinhado] escolhe o trecho sublinhado (sem isso, o "destaque" fica sublinhado).
 # Linhas marcadas com "TRADUÇÃO PROVISÓRIA (não está no Figma)" foram traduzidas
 # sem texto em inglês no Figma: revisar.
 # ==========================================================
@@ -16,9 +17,9 @@
 nome_do_site: ImpulsoGov
 
 faixa_topo:
-  # No Figma em inglês a frase inteira é sublinhada; aqui "Download" fica no destaque e o resto no texto.
+  # Como no Figma em inglês, só o trecho entre [sublinhado] e [/sublinhado] aparece sublinhado.
   destaque: Download
-  texto: the 2025 Annual Activity Report now and explore the real data and stories behind our impact on Brazil's public healthcare system
+  texto: "[sublinhado]the 2025 Annual Activity Report[/sublinhado] now and explore the real data and stories behind our impact on Brazil's public healthcare system"
   link: pagina:transparencia#relatorios
 
 menu:
@@ -92,9 +93,10 @@ rodape:
 
 cta_final:
   titulo_destaque: Be part of Impulso.
+  # No Figma em inglês o título inteiro é azul ([azul]...[/azul])
   titulo: |-
-    Each one
-    in their own way.
+    [azul]Each one
+    in their own way.[/azul]
   texto: If you are a health manager, bring our solutions to your municipality. If you want to invest in a stronger public healthcare system, become our partner. Get in touch and start being part of it.
   municipio:
     texto: Become a partner municipality →

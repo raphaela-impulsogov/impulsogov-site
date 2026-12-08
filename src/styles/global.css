@@ -6,7 +6,8 @@
    ========================================================= */
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 120px; } /* links para um ponto da página (#relatorios...) não ficam escondidos sob o cabeçalho fixo (100px + folga) */
+@media (max-width: 1199px) { html { scroll-padding-top: 89px; } } /* cabeçalho do celular: 73px + folga */
 body {
   margin: 0;
   font-family: var(--fonte);
@@ -39,6 +40,8 @@ b, strong { font-weight: var(--peso-semi); }
 
 /* Textos comuns */
 .etiqueta { font-size: var(--tamanho-etiqueta); font-weight: var(--peso-medio); line-height: 0.91; text-transform: uppercase; }
+/* No celular, etiquetas que quebram em duas linhas não podem se sobrepor */
+@media (max-width: 1199px) { .etiqueta { line-height: 1.15; } }
 .etiqueta--forte { font-weight: var(--peso-semi); }
 .titulo-destaque { font-size: var(--tamanho-destaque); line-height: 0.92; }
 .titulo-grande { font-size: var(--tamanho-titulo-grande); line-height: 1; }

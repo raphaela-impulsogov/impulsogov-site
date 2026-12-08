@@ -103,7 +103,7 @@ const selosNoLugar = rodape.selos.every((selo) => selo.arquivo in POSICAO_SELOS)
 
 <style>
   .rodape { background: var(--cor-azul-escuro); color: var(--cor-branco); position: relative; overflow: hidden; }
-  .rodape__conteudo { max-width: var(--largura-maxima); margin: 0 auto; padding: 93px var(--margem-lateral) 50px; position: relative; }
+  .rodape__conteudo { max-width: var(--largura-maxima); margin: 0 auto; padding: 93px var(--margem-lateral) 49px; position: relative; }
   .rodape__topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; }
   .rodape__logo { margin-top: 11px; }
   .rodape__logo img { width: 391px; height: auto; }
@@ -138,8 +138,10 @@ const selosNoLugar = rodape.selos.every((selo) => selo.arquivo in POSICAO_SELOS)
   .rodape__selos--figma { display: block; position: relative; width: 506px; max-width: 100%; aspect-ratio: 506 / 143.5; flex: none; margin-right: 24px; }
   .rodape__selos--figma li { position: absolute; }
   .rodape__selos--figma :global(img) { width: 100%; max-height: none; }
-  .rodape__legal { display: flex; justify-content: space-between; margin-top: 42px; font-size: var(--tamanho-rodape-legal); letter-spacing: 0.1em; text-transform: uppercase; gap: 20px; }
-  .rodape__legal ul { display: grid; gap: 8px; }
+  /* Figma (364:2407): bloco de 38px de altura, © centralizado na vertical, links legais com 23px entre linhas,
+     começando em x = 1454 nos dois idiomas e 49px acima do fim do rodapé */
+  .rodape__legal { display: flex; justify-content: space-between; align-items: center; margin-top: 43px; font-size: var(--tamanho-rodape-legal); line-height: 15px; letter-spacing: 0.1em; text-transform: uppercase; gap: 20px; }
+  .rodape__legal ul { display: grid; gap: 8px; width: 214px; }
   .rodape__legal a { text-decoration: none; }
 
   @media (max-width: 1199px) {
@@ -153,5 +155,6 @@ const selosNoLugar = rodape.selos.every((selo) => selo.arquivo in POSICAO_SELOS)
     .rodape__selos { justify-content: flex-start; }
     .rodape__selos--figma { margin-right: 0; }
     .rodape__formas { margin-right: 0; }
+    .rodape__legal ul { width: auto; }
   }
 </style>

@@ -17,6 +17,11 @@ export default defineConfig({
     sitemap({
       i18n: { defaultLocale: 'pt', locales: { pt: 'pt-BR', en: 'en' } },
       filter: (pagina) => !pagina.includes('/404'),
+      // Acrescenta o "x-default" (versão em português) às alternativas de idioma de cada página
+      serialize: (item) => {
+        const pt = item.links?.find((l) => l.lang === 'pt-BR');
+        return pt ? { ...item, links: [...item.links, { lang: 'x-default', url: pt.url }] } : item;
+      },
     }),
   ],
   image: {

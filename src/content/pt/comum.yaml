@@ -8,6 +8,7 @@
 #   https://...             → site externo
 #   (vazio)                 → link ainda pendente: aparece em amarelo no site
 # Marcações nos textos: **negrito**  e  [azul]palavras coloridas[/azul]
+# Faixa do topo: [sublinhado]palavras[/sublinhado] escolhe o trecho sublinhado (sem isso, o "destaque" fica sublinhado).
 # ==========================================================
 
 nome_do_site: ImpulsoGov

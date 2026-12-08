@@ -113,6 +113,8 @@ const h = imagemPoster?.height;
     box-shadow: 0 2px 10px var(--cor-sombra);
     opacity: 0.75; transition: opacity var(--tempo-transicao);
   }
+  /* área de toque de 48×48px (o círculo visível continua com 36px) */
+  .animacao__controle::before { content: ''; position: absolute; inset: -6px; border-radius: 50%; }
   .animacao__controle:hover, .animacao__controle:focus-visible { opacity: 1; }
   .animacao__controle svg { width: 14px; height: 14px; fill: currentColor; }
   .animacao__controle .icone-pausar { display: none; }

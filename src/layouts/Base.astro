@@ -29,7 +29,7 @@ const og = nomeOg ? await getImage({ src: imagem(nomeOg), format: 'jpg', width: 
 const ogUrl = og ? new URL(og.src, site).href : undefined;
 ---
 <!doctype html>
-<html lang={CODIGO_HTML[idioma]}>
+<html lang={CODIGO_HTML[idioma]} data-pagina={pagina}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -49,8 +49,9 @@ const ogUrl = og ? new URL(og.src, site).href : undefined;
     <meta property="og:site_name" content={comum.nome_do_site} />
     <meta property="og:title" content={titulo} />
     <meta property="og:description" content={descricao} />
-    <meta property="og:url" content={urlAtual} />
+    {pagina && <meta property="og:url" content={urlAtual} />}
     <meta property="og:locale" content={CODIGO_OG[idioma]} />
+    {pagina && IDIOMAS.filter((l) => l !== idioma).map((l) => <meta property="og:locale:alternate" content={CODIGO_OG[l]} />)}
     {ogUrl && <meta property="og:image" content={ogUrl} />}
     {og && <meta property="og:image:width" content="1200" />}
     {og && <meta property="og:image:height" content="630" />}
@@ -64,7 +65,10 @@ const ogUrl = og ? new URL(og.src, site).href : undefined;
         var raiz = document.documentElement;
         function escalar() {
           var w = window.innerWidth;
-          raiz.style.zoom = w >= 1200 && w < 1728 ? String(w / 1728) : '';
+          var escala = w >= 1200 && w < 1728 ? w / 1728 : 1;
+          raiz.style.zoom = escala < 1 ? String(escala) : '';
+          /* fator de escala em CSS (--escala), para letras pequenas não ficarem abaixo de 12px (identidade.css) */
+          raiz.style.setProperty('--escala', String(escala));
         }
         escalar();
         window.addEventListener('resize', escalar);
