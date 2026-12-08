@@ -31,7 +31,7 @@ const pasta = existe(idioma, 'mp4') ? idioma : 'pt';
 if (!existe(pasta, 'mp4')) throw new Error(`Vídeo "${nome}" não encontrado em public/animacoes/${pasta}/`);
 const temWebm = existe(pasta, 'webm');
 
-const candidatosPoster = [poster, `${idioma}/${nome}-poster`, `comum/${nome}-poster`, `pt/${nome}-poster`, `posters/${pasta}/${nome}`].filter(Boolean) as string[];
+const candidatosPoster = [poster, `${idioma}/${nome}-poster`, `comum/${nome}-poster`, `pt/${nome}-poster`].filter(Boolean) as string[];
 const nomePoster = candidatosPoster.find(existeImagem);
 const imagemPoster = nomePoster ? imagem(nomePoster) : undefined;
 const posterOtimizado = imagemPoster

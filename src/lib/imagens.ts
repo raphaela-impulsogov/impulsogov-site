@@ -5,21 +5,14 @@
 import type { ImageMetadata } from 'astro';
 
 const arquivos = import.meta.glob<{ default: ImageMetadata }>(
-  '/src/assets/{imagens,posters}/**/*.{png,jpg,jpeg,webp,avif,svg}',
+  '/src/assets/imagens/**/*.{png,jpg,jpeg,webp,avif,svg}',
   { eager: true },
 );
 
-// TEMPORÁRIO durante a migração: imagens antigas usadas só se a nova ainda não existir. Será removido.
-const provisorias = import.meta.glob<{ default: ImageMetadata }>('/src/assets/_provisorio/**/*.{png,jpg,jpeg,svg}', { eager: true });
 
 const porNome = new Map<string, ImageMetadata>();
-for (const [caminho, modulo] of Object.entries(provisorias)) {
-  const relativo = caminho.replace(/^\/src\/assets\/_provisorio\//, '');
-  porNome.set(relativo, modulo.default);
-  porNome.set(relativo.replace(/\.[a-z]+$/, ''), modulo.default);
-}
 for (const [caminho, modulo] of Object.entries(arquivos)) {
-  const relativo = caminho.replace(/^\/src\/assets\/imagens\//, '').replace(/^\/src\/assets\//, '');
+  const relativo = caminho.replace(/^\/src\/assets\/imagens\//, '');
   porNome.set(relativo, modulo.default);
   porNome.set(relativo.replace(/\.[a-z]+$/, ''), modulo.default);
 }
