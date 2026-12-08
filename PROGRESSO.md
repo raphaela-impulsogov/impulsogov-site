@@ -13,19 +13,22 @@ Branch: `astro` · Versão antiga (HTML) continua intacta no `main`.
 - [x] Sobre nós (PT e EN) comparada com o Figma: linha do tempo e prêmios nas posições exatas; anos em ordem no celular (linha do tempo vertical); time em 2 colunas e cartões mais baixos no celular.
 - [x] Conferência automática dos textos: se uma vírgula "quebrar" um texto no arquivo, o site não é gerado e aparece um aviso (antes o texto era cortado em silêncio — aconteceu em 2025 e 2026 da linha do tempo, já corrigido).
 - [x] robots.txt (com link do sitemap) e sitemap com as duas línguas.
-- [x] Vídeos atuais convertidos para MP4 + WebM (de ~20 MB para ~2,3 MB) — PROVISÓRIOS até chegarem os vídeos certos do Drive.
+- [x] As 6 páginas, PT e EN, comparadas com o Figma (1728 e 375px).
+- [x] 216 imagens reexportadas do Figma em 2x / SVG (origem de cada uma em `ferramentas/assets-manifesto.md`); imagens antigas em 1x removidas. Composições separadas em camadas (forma + foto + símbolo), logos sem o cartão "assado".
+- [x] Fotos da Lídia (Apoie) e da Ivanir (Portal) refeitas a partir dos originais em alta do Drive; o play da Lídia agora é desenhado pelo site.
+- [x] Animações exportadas direto do Figma ("[ Animações & Componentes ]" PT e ENG) em 2x, MP4 + WebM, cada idioma com a sua. Exceção: "50%" de Saúde Mental (sequência de fotos, sem versão nova).
+- [x] Favicon (svg, ico, apple-touch-icon) e imagem de compartilhamento (1200×630, só logo e formas da marca).
+- [x] README em linguagem simples.
+- [x] Conferência de links: 0 links internos quebrados, 0 âncoras quebradas, nenhuma GIF.
 
 ## Em andamento
-- [ ] Exportação das imagens do Figma em 2x / SVG (substitui as imagens antigas em 1x).
-- [ ] Comparação com o Figma (1728 e 375px, PT e EN) de Home, Portal Impulso, Saúde Mental, Apoie e Transparência — em paralelo.
-- [ ] Revisão adversarial de cada página.
+- [ ] Correções da 1ª rodada de revisão adversarial (abaixo).
 
 ## Falta
-- [ ] Vídeos certos (link do Drive que a Comunicação vai enviar).
-- [ ] Páginas EN conferidas.
-- [ ] Imagens de compartilhamento (Open Graph), favicon, verificação Lighthouse, links, teclado.
-- [ ] README em linguagem simples.
-- [ ] Remover a pasta temporária `src/assets/_provisorio` (imagens antigas usadas só enquanto as novas não chegam).
+- [ ] 2ª rodada de revisão adversarial, até não sobrar nada relevante.
+- [ ] Tabela Lighthouse (14 páginas, celular) com `SITE_INDEXAVEL=true`.
+- [ ] Fotos originais em alta que não estavam no Drive (o conector do Drive não baixa arquivos acima de 10 MB): Conselho (Paulo, Márcia, Moisés, Luana), card "Para municípios", logos Arapyaú, Vetor Brasil, Vital Strategies, CLP e Insper (de preferência SVG); se possível, capa do vídeo de Saúde Mental e 3ª foto de fundo da doação.
+- [ ] Para o time de tecnologia: a página "não encontrada" em inglês (`/en/404`) precisa de uma regra na hospedagem para aparecer em endereços `/en/...` inexistentes (sem ela, a Vercel mostra a 404 em português). Não configuramos a Vercel, por regra.
 
 ## Decisões tomadas
 | Data | Decisão | Por quê |
@@ -68,3 +71,23 @@ Branch: `astro` · Versão antiga (HTML) continua intacta no `main`.
 
 ## Revisões adversariais
 (registro das rodadas: o que foi encontrado e corrigido)
+
+### Rodada 1 (08/12/2026) — 3 revisores novos, PT e EN, 1728 → 320px, texto × Figma, teclado, nitidez, SEO
+- **Sem problemas:** nenhum texto diferente do Figma; nenhuma rolagem lateral em nenhuma largura; sem erros no console nem arquivos faltando; "pular para o conteúdo", foco visível, menus por teclado, troca de idioma mantendo a página, âncoras, vídeos pausáveis e parados com "reduzir movimento"; título, descrição, canonical, hreflang, imagem de compartilhamento e noindex nas 14 páginas; imagens nítidas em 2x (fora a lista conhecida de baixa resolução).
+- **Encontrado (≈50 itens, 1 alto):**
+  - texto do botão "Copiar código Pix" quebrando em 2 linhas (alto);
+  - espaçamentos 10–60px diferentes do Figma em várias seções, sobretudo no inglês, onde os títulos têm menos linhas;
+  - espaçamento do bloco "Faça parte do impulso" diferente por página;
+  - posição de "Contact/English" no menu em inglês;
+  - quebras de linha dos cartões do Conselho/Diretoria e dos cards "O que muda";
+  - forma do valor "Cuidamos" sumindo no fundo claro;
+  - fotos um pouco suaves no celular (tamanho pedido não considerava o recorte);
+  - letreiro de logos sem botão de pausa;
+  - âncoras escondidas sob o menu fixo;
+  - áreas de toque < 44px;
+  - carrossel perdendo o foco do teclado;
+  - vídeo dos Relatórios mais baixo no site final;
+  - textos muito pequenos na escala 1200px;
+  - menu do celular sem fechar ao tocar fora.
+- **Correções:** em andamento (4 agentes em paralelo, por grupo de arquivos).
+
