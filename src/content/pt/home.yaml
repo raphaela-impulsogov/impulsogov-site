@@ -46,9 +46,9 @@ transformamos:
       no dia a dia
     texto: Os dados mostram à equipe de saúde onde agir primeiro. Isso organiza a rotina, prioriza a busca ativa e amplia o cuidado sem sobrecarregar quem está na ponta.
   destaques:
-    - imagem: { arquivo: comum/home-atendimento, descricao: "" }
+    - imagem: { arquivo: comum/home-atendimento-foto, descricao: "" }
       texto: 1 atendimento de prevenção a cada 10 min
-    - imagem: { arquivo: comum/home-vida-salva, descricao: "" }
+    - imagem: { arquivo: comum/home-vida-salva-foto, descricao: "" }
       texto: |-
         1 vida salva
         a cada dia
@@ -129,4 +129,4 @@ transparencia:
     e compromisso com
     o impacto real.
   botao: { texto: Acesse nossos relatórios de impacto →, link: "pagina:transparencia" }
-  imagem: { arquivo: comum/home-transparencia, descricao: "" }
+  imagem: { arquivo: comum/home-transparencia-foto, descricao: "" }

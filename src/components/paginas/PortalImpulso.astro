@@ -25,7 +25,7 @@ const recursos = [
 <Base idioma={idioma} pagina="portal-impulso" titulo={d.seo.titulo} descricao={d.seo.descricao} imagemCompartilhamento={d.seo.imagem_compartilhamento}>
   <section class:list={['hero', `hero--${idioma}`]}>
     <div class="conteiner">
-      <p class="produto__marca"><Image src={imagem('comum/icone-portal-impulso')} alt="" />{d.hero.marca}</p>
+      <p class="produto__marca"><span class="produto__icone"><Image src={imagem('comum/icone-portal-impulso')} alt="" /></span>{d.hero.marca}</p>
       <h1 class="titulo" set:html={formatar(d.hero.titulo)} />
       <p class="texto" set:html={formatar(d.hero.texto)} />
     </div>
@@ -70,7 +70,9 @@ const recursos = [
 <style>
   .hero { padding-top: 35px; text-align: center; }
   .produto__marca { display: flex; align-items: center; justify-content: center; gap: 16px; font-size: var(--tamanho-extra-4); font-weight: var(--peso-medio); }
-  .produto__marca :global(img) { width: 64px; height: 64px; }
+  /* Figma 364:4285: quadrado branco 64×64 com borda clara e o símbolo de 37×18 no centro */
+  .produto__icone { display: flex; align-items: center; justify-content: center; flex: none; width: 64px; height: 64px; background: var(--cor-branco); border: 1px solid var(--cor-borda-icone-portal); border-radius: var(--canto-icone-portal); }
+  .produto__icone :global(img) { display: block; width: 36.6px; height: auto; }
   .hero h1 { margin: 24px auto 0; max-width: 911px; }
   .hero .texto { margin: 32px auto 0; max-width: 911px; }
   /* Figma EN: título e texto mais largos (1123px e 1172px) para caberem em 2 linhas */

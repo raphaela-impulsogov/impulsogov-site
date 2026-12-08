@@ -76,7 +76,11 @@ const [a, b, c] = caso.indicadores;
   .indicador--marca { background: var(--cor-branco); justify-content: center; }
   .indicador :global(.indicador__forma) { width: 137px; height: auto; flex: none; }
   .indicador .circulo { width: 144px; height: 144px; border-radius: 50%; background: var(--cor-laranja-claro); flex: none; margin: 0; }
-  .indicador--marca :global(img) { max-width: 100%; height: auto; }
+  .indicador--marca :global(img) { display: block; max-width: 100%; height: auto; }
+  /* Tamanho do brasão/marca no Figma (438:8241 e 438:8400); os arquivos novos têm mais pixels */
+  .caso--laranja .indicador--marca :global(img) { width: 121px; }
+  .caso--verde .indicador--marca :global(img) { width: 292px; }
+  .caso--verde .indicador--marca { padding-inline: 20px; } /* a marca de 292px cabe no cartão de 358px, como no Figma */
 
   @media (max-width: 1199px) {
     .caso { padding: 56px 0 56px; }

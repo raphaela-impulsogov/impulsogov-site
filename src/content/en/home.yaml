@@ -52,9 +52,9 @@ transformamos:
       day to day
     texto: Data shows the health team where to act first. It organizes the routine, prioritizes active outreach and expands care without overloading those on the front line.
   destaques:
-    - imagem: { arquivo: comum/home-atendimento, descricao: "" }
+    - imagem: { arquivo: comum/home-atendimento-foto, descricao: "" }
       texto: 1 prevention visit every 10 min
-    - imagem: { arquivo: comum/home-vida-salva, descricao: "" }
+    - imagem: { arquivo: comum/home-vida-salva-foto, descricao: "" }
       texto: |-
         1 life saved
         every day
@@ -136,4 +136,4 @@ transparencia:
     and commitment to
     real impact.
   botao: { texto: Access our impact reports →, link: "pagina:transparencia" }
-  imagem: { arquivo: comum/home-transparencia, descricao: "" }
+  imagem: { arquivo: comum/home-transparencia-foto, descricao: "" }
