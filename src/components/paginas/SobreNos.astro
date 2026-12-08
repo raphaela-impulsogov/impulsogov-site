@@ -226,6 +226,28 @@ const valores = [
   .membro strong { display: block; margin-top: 14px; font-size: var(--tamanho-membro-nome); font-weight: var(--peso-normal); line-height: 1.5; }
   .membro span { display: block; margin-top: 6px; font-size: var(--tamanho-membro-cargo); line-height: 1.27; }
 
+  /* Computador (≥ 1200px): espaçamentos de cada seção medidos no Figma (PT e EN iguais) */
+  @media (min-width: 1200px) {
+    .conselho { padding-top: 105px; padding-bottom: 107px; } /* seção de 1366px */
+    .equipe { padding-top: 114px; padding-bottom: 104px; }
+    /* No Figma a faixa "Diretoria" fica sempre no mesmo lugar: o texto de apresentação em inglês (3 linhas)
+       ocupa parte do espaço acima da faixa em vez de empurrá-la para baixo */
+    .equipe__titulo { height: 356px; }
+    .faixa-diretoria { margin-top: 70px; }
+    .time { padding-top: 77px; }
+    /* Linhas do time com altura fixa, como no Figma (foto de 89.84px + 44px entre linhas): um cargo em 3 linhas
+       ocupa o espaço entre as linhas em vez de deixar a grade irregular */
+    .time { grid-auto-rows: 89.84px; }
+    .time__titulo { min-height: 0; }
+    .vagas-secao { padding-bottom: 104px; }
+  }
+  /* Escala proporcional (1200–1727px): letras com tamanho mínimo podem ocupar mais linhas; todas as linhas
+     do time crescem juntas (mesma altura = a do cartão mais alto), para o espaçamento continuar regular */
+  @media (min-width: 1200px) and (max-width: 1727.98px) {
+    .time { grid-auto-rows: 1fr; }
+    .equipe__titulo { height: auto; min-height: 356px; }
+  }
+
   .vagas-secao { padding-top: 0; }
   .vagas { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
   .vagas__texto { background: var(--cor-azul-claro-fundo); border-radius: var(--canto-cartao); padding: 64px; display: flex; flex-direction: column; justify-content: space-between; gap: 60px; min-height: 686px; }

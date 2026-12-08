@@ -189,6 +189,7 @@
     --tamanho-pequeno: max(14px, calc(12px / var(--escala, 1)));
     --tamanho-rodape-legal: max(12.45px, calc(12px / var(--escala, 1)));
     --tamanho-membro-cargo: max(12px, calc(12px / var(--escala, 1)));
+    --tamanho-membro-nome: max(18px, calc(14px / var(--escala, 1))); /* nomes da equipe: no mínimo 14px na tela, acima dos cargos (12px) */
     --tamanho-pessoa-cargo: max(16px, calc(12px / var(--escala, 1)));
     --tamanho-nota: max(13px, calc(12px / var(--escala, 1)));
     --tamanho-menu: max(16px, calc(12px / var(--escala, 1))); /* menu principal: no mínimo 12px na tela */
