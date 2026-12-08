@@ -1,0 +1,127 @@
+# ==========================================================
+# PÁGINA APOIE — versão em português
+# Endereço: /apoie
+# Instruções de preenchimento: veja o topo de home.yaml e de comum.yaml.
+# ==========================================================
+
+seo:
+  titulo: Apoie | ImpulsoGov
+  descricao: Com seu apoio, o cuidado no SUS pode chegar ainda mais longe. Faça sua doação ou seja um parceiro da ImpulsoGov.
+
+# 1. Abertura (vídeo da Lídia)
+hero:
+  titulo: |-
+    "Por favor,
+    não parem.
+    Isso salva vidas."
+  texto: Sem sintomas. Sem urgência aparente. Mas uma mensagem a levou a identificar o diagnóstico a tempo. Conheça a história de Lídia e veja o impacto que sua doação pode tornar possível.
+  video_capa: { arquivo: comum/apoie-hero-lidia, descricao: Assistir ao vídeo com a história de Lídia }
+  # Endereço do vídeo da Lídia (ex.: https://www.youtube.com/watch?v=...). Vazio = pendente.
+  video_link:
+  nota_pendente: Falta o link do vídeo da Lídia
+
+# 2. Números
+numeros:
+  imagem: { arquivo: comum/apoie-sessao2-fundo, descricao: Profissional de saúde mede a pressão de uma paciente }
+  titulo: |-
+    Evitar milhares
+    de mortes por ano é possível.
+  textos:
+    - Desde 2020, recebemos mais de R$45,7 milhões em apoio filantrópico e fortalecemos o SUS em +430 municípios, onde vivem 17 milhões de pessoas que dependem exclusivamente dele.
+    - Com seu apoio, esse cuidado pode chegar **ainda mais longe.**
+  botao: { texto: Doe agora →, link: "#doacao" }
+
+# 3. Seja um apoiador
+seja_apoiador:
+  titulo: Fazer o cuidado chegar onde mais precisa, no tempo certo.
+  texto: Graças a doações de fundações filantrópicas, empresas privadas, pessoas físicas e recursos públicos, seguimos expandindo nossa atuação, levando soluções inovadoras, escaláveis e centradas em salvar vidas.
+  botao: { texto: Seja um apoiador →, link: }
+  imagem: { arquivo: comum/apoie-faixa-imagens, descricao: "" }
+
+# 4. Parceiros atuais
+parceiros:
+  etiqueta: Nossos parceiros atuais
+  logos:
+    - { arquivo: comum/logos/apoie-mulago, descricao: Mulago }
+    - { arquivo: comum/logos/apoie-co-impact, descricao: Co-Impact }
+    - { arquivo: comum/logos/apoie-100x-impact-accelerator, descricao: 100x Impact Accelerator }
+    - { arquivo: comum/logos/apoie-aiep, descricao: AIEP }
+    - { arquivo: comum/logos/apoie-bndes, descricao: BNDES }
+    - { arquivo: comum/logos/apoie-j-j-foundation, descricao: "J&J Foundation" }
+    - { arquivo: comum/logos/apoie-fundacao-lemann, descricao: Fundação Lemann }
+    - { arquivo: comum/logos/apoie-idis, descricao: IDIS }
+    - { arquivo: comum/logos/apoie-ieps, descricao: IEPS }
+    - { arquivo: comum/logos/apoie-insper, descricao: Insper }
+    - { arquivo: comum/logos/apoie-instituto-betty-e-jacob-lafer, descricao: Instituto Betty e Jacob Lafer }
+    - { arquivo: comum/logos/apoie-patrick-j-mcgovern-foundation, descricao: Patrick J. McGovern Foundation }
+    - { arquivo: comum/logos/apoie-instituto-devive, descricao: Instituto Devive }
+    - { arquivo: comum/logos/apoie-instituto-dynamo, descricao: Instituto Dynamo }
+    - { arquivo: comum/logos/apoie-umane, descricao: Umane }
+    - { arquivo: comum/logos/apoie-conasems, descricao: Conasems }
+    - { arquivo: comum/logos/apoie-msd, descricao: MSD }
+
+# 5. Depoimentos (carrossel)
+depoimentos:
+  etiqueta: O que dizem sobre o nosso trabalho
+  anterior: Depoimento anterior
+  proximo: Próximo depoimento
+  itens:
+    - texto: '"O fato de uma organização ter acesso a tantos dados e, ao mesmo tempo, pensar na utilidade desses dados para que eles realmente sirvam ao propósito do usuário final é uma grande referência. Não só para a América Latina, mas também para outros países."'
+      nome: Letícia Born
+      cargo: Diretora Associada
+      logo: { arquivo: comum/logos/co-impact-depoimento, descricao: Co-Impact }
+    - texto: '"A ImpulsoGov atua a partir de uma visão coletiva da saúde pública. Sua capacidade de trabalhar sistemas de saúde que apoiam o processo decisório foi o que nos motivou a apoiar a organização, por acelerar melhorias concretas na saúde pública no Brasil. Isso é incrível."'
+      nome: Cinira Marconde
+      cargo: Políticas Públicas
+      logo: { arquivo: comum/logos/msd, descricao: MSD }
+    - texto: '"O modelo orientado por dados da ImpulsoGov é um exemplo poderoso de como avançar a saúde da mulher em escala global. Seu impacto comprovado e capacidade de escala por meio de parcerias fazem dela uma força formidável contra as desigualdades em saúde."'
+      nome: Georgia Kewley
+      cargo: Diretora
+      logo: { arquivo: comum/logos/100x-impact-accelerator, descricao: 100x Impact Accelerator }
+    - texto: '"Fazia 21 anos desde meu último exame preventivo, mesmo sempre tendo sido uma pessoa que cuida muito de si. Fui renovar uma receita, e a equipe de saúde — que visita minha casa regularmente nas rondas da comunidade — insistiu para que eu fizesse o exame. Fiquei muito feliz por eles terem insistido, porque se não fosse por isso, eu não teria ido."'
+      nome: Maria de Souza
+      cargo: paciente do SUS, identificada por profissionais de saúde usando as ferramentas da ImpulsoGov.
+    - texto: '"Todas as manhãs, abro o Prontuário Eletrônico do Cidadão, do Ministério da Saúde, e o Impulso Previne (da ImpulsoGov). Quando um paciente chega, consigo verificar se ele tem diabetes ou hipertensão. Se uma criança estiver com vacinas atrasadas, trato disso na consulta e a encaminho para a sala de vacinação."'
+      nome: Virgínia Souza
+      cargo: profissional da saúde pública em Pacoti (CE), Brasil
+    - texto: '"O Instituto Devive atua há mais de 20 anos na área da saúde. Desde o primeiro contato, a ImpulsoGov se destacou. Vejo a organização como uma referência: um time jovem, bem preparado e formado nas melhores universidades, dedicado a enfrentar um dos desafios sociais mais relevantes do mundo: a saúde."'
+      nome: Renata Biselli
+      cargo: Superintendente Executiva
+      logo: { arquivo: comum/logos/instituto-devive, descricao: Instituto Devive }
+    - texto: '"Às vezes nos sentimos inseguros e não sabemos o que dizer às pessoas durante os atendimentos de apoio psicológico — temos medo de piorar ainda mais a situação... O projeto da ImpulsoGov nos ajuda oferecendo ferramentas para lidar com isso."'
+      nome: Agente comunitária de saúde
+      cargo: capacitada pelo projeto Saúde Mental para Todos da ImpulsoGov
+
+# 6. Seja nosso parceiro
+parceria:
+  imagem: { arquivo: comum/apoie-sessao6-fundo, descricao: Mulher na cozinha de casa }
+  titulo: |-
+    Dados podem salvar
+    vidas. Seu apoio torna
+    isso possível.
+  texto: Como organização sem fins lucrativos, a ImpulsoGov busca parceiros cujos valores e expertise estejam alinhados com nossa abordagem de impacto sistêmico e sustentável.
+  botao: { texto: Seja nosso parceiro →, link: }
+
+# 7. Doação e Pix
+doacao:
+  titulo: |-
+    Faça sua **doação **
+    e ajude a fortalecer
+    o Sistema Único de Saúde.
+  # "valor" vazio = pendente (amarelo)
+  valores:
+    - { valor: , texto: ajudar o SUS a monitorar uma pessoa com doenças crônicas durante um ano }
+    - { valor: , texto: evitar que um ano de vida saudável seja perdido por causas evitáveis pelo acompanhamento adequado no SUS }
+  valor_pendente: R$ XX
+  pix:
+    instrucao: Scanear dentro do app do Banco
+    ou: "ou "
+    botao: Copiar código pix
+    copiado: Código Pix copiado!
+    sem_codigo: Código Pix ainda não cadastrado.
+    qr_pendente: |-
+      QR code Pix
+      (aguardando o código)
+    qr_descricao: QR code do Pix para doação à ImpulsoGov
+    # ATENÇÃO: o código Pix só muda com pedido explícito, conferido com a diretoria.
+    codigo:

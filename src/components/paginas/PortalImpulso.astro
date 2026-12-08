@@ -1,0 +1,101 @@
+---
+/* PÁGINA PORTAL IMPULSO. Textos e imagens em src/content/<idioma>/portal-impulso.yaml. */
+import { getEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Botao from '../comum/Botao.astro';
+import Animacao from '../comum/Animacao.astro';
+import CtaFinal from '../comum/CtaFinal.astro';
+import Caso from '../portal/Caso.astro';
+import Depoimento from '../portal/Depoimento.astro';
+import { imagem } from '../../lib/imagens';
+import { formatar } from '../../lib/texto';
+import { resolverLink, type Idioma } from '../../lib/idiomas';
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+const comum = (await getEntry('comum', `${idioma}/comum`))!.data;
+const d = (await getEntry('portal', `${idioma}/portal-impulso`))!.data;
+const a11y = comum.acessibilidade;
+const anim = { idioma, rotuloPausar: a11y.pausar_animacao, rotuloTocar: a11y.tocar_animacao };
+const recursos = [
+  { id: 'cuidado-ativo', r: d.cuidado_ativo, video: 'portal-listas-nominais', tema: 'laranja' as const },
+  { id: 'mensagem', r: d.mensagem, video: 'portal-mensagem', tema: 'verde' as const },
+];
+---
+<Base idioma={idioma} pagina="portal-impulso" titulo={d.seo.titulo} descricao={d.seo.descricao} imagemCompartilhamento={d.seo.imagem_compartilhamento}>
+  <section class="hero">
+    <div class="conteiner">
+      <p class="produto__marca"><Image src={imagem('comum/icone-portal-impulso')} alt="" />{d.hero.marca}</p>
+      <h1 class="titulo" set:html={formatar(d.hero.titulo)} />
+      <p class="texto" set:html={formatar(d.hero.texto)} />
+    </div>
+    <Animacao class="hero__animacao" nome="portal-abertura" descricao={d.hero.animacao.descricao} largura={1728} {...anim} />
+  </section>
+
+  {recursos.map(({ id, r, video, tema }) => (
+    <section class:list={['secao', 'recurso-secao', `recurso-secao--${tema}`]} id={id}>
+      <div class="conteiner">
+        <div class="recurso">
+          <div>
+            <p class="etiqueta">{r.etiqueta}</p>
+            <h2 class="titulo" set:html={formatar(r.titulo)} />
+            <p class="texto" set:html={formatar(r.texto)} />
+            <Botao texto={r.botao.texto} href={resolverLink(idioma, r.botao.link)} cor="escuro" hover="azul" textoBranco rotuloPendente={a11y.pendente} />
+          </div>
+          <Animacao class="recurso__animacao" nome={video} descricao={r.animacao.descricao} largura={792} {...anim} />
+        </div>
+        <Caso caso={r.caso} tema={tema} />
+      </div>
+      <Depoimento depoimento={r.depoimento} tema={tema} />
+    </section>
+  ))}
+
+  <section class="secao">
+    <div class="conteiner">
+      <div class="gestao">
+        <div class="gestao__texto">
+          <h2 class="titulo" set:html={formatar(d.gestao.titulo)} />
+          <ul class="gestao__tags texto">
+            {d.gestao.itens.map((item, i) => <li><Image src={imagem(`comum/portal-tag-${i + 1}`)} alt="" />{item}</li>)}
+          </ul>
+        </div>
+        <Animacao nome="portal-gestao" descricao={d.gestao.animacao.descricao} largura={1110} {...anim} />
+      </div>
+    </div>
+  </section>
+
+  <CtaFinal idioma={idioma} comum={comum} />
+</Base>
+
+<style>
+  .hero { padding-top: 35px; text-align: center; }
+  .produto__marca { display: flex; align-items: center; justify-content: center; gap: 16px; font-size: var(--tamanho-extra-4); font-weight: var(--peso-medio); }
+  .produto__marca :global(img) { width: 64px; height: 64px; }
+  .hero h1 { margin: 24px auto 0; max-width: 911px; }
+  .hero .texto { margin: 32px auto 0; max-width: 911px; }
+  .hero :global(.hero__animacao) { margin-top: 12px; }
+
+  .recurso-secao { padding-bottom: 0; }
+  .recurso-secao--laranja { background: var(--cor-cinza); }
+  .recurso { display: grid; grid-template-columns: 591px 792px; justify-content: space-between; align-items: start; gap: 40px; }
+  .recurso .etiqueta { width: 713px; max-width: 100%; }
+  .recurso h2 { margin-top: 52px; }
+  #cuidado-ativo .recurso h2 { max-width: 540px; }
+  .recurso .texto { margin-top: 52px; }
+  .recurso :global(.botao) { margin-top: 104px; }
+  .recurso :global(.recurso__animacao) { border-radius: 20px; overflow: hidden; }
+
+  .gestao { background: var(--cor-azul-claro-fundo); border-radius: 20px; display: grid; grid-template-columns: 498px 1fr; align-items: center; overflow: hidden; }
+  .gestao__texto { padding: 121px 0 121px 69px; }
+  .gestao__texto h2 { width: 420px; }
+  .gestao__tags { display: grid; gap: 20px; margin-top: 64px; }
+  .gestao__tags li { display: flex; align-items: center; gap: 16px; }
+  .gestao__tags :global(img) { width: 28px; height: 28px; flex: none; }
+
+  @media (max-width: 1199px) {
+    .recurso, .gestao { grid-template-columns: 1fr; }
+    .recurso .etiqueta, .gestao__texto h2 { width: auto; }
+    .recurso :global(.botao) { margin-top: 40px; }
+    .gestao__texto { padding: 48px 28px; }
+  }
+</style>

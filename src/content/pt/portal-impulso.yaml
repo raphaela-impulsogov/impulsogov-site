@@ -1,0 +1,79 @@
+# ==========================================================
+# PÁGINA PORTAL IMPULSO — versão em português
+# Endereço: /portal-impulso
+# Instruções de preenchimento: veja o topo de home.yaml e de comum.yaml.
+# ==========================================================
+
+seo:
+  titulo: Portal Impulso | ImpulsoGov
+  descricao: O Portal Impulso integra soluções digitais para ajudar equipes de saúde a identificar quem precisa de cuidado.
+
+# 1. Abertura
+hero:
+  marca: Portal Impulso
+  titulo: Um ecossistema de soluções que impulsiona a força do SUS.
+  texto: O Portal Impulso integra nossas soluções digitais em um só lugar, ajudando equipes de saúde a identificar quem precisa de cuidado e fazer com que ele chegue na hora certa.
+  animacao:
+    descricao: "Animação: telas do Portal Impulso e mensagem no celular"
+
+# 2. Cuidado ativo (listas nominais) + caso de Palmeira das Missões + depoimento da Paula
+cuidado_ativo:
+  etiqueta: Busca nominal inteligente para que ninguém fique fora do radar
+  titulo: |-
+    Cuidado ativo  para quem
+    mais precisa
+  texto: |-
+    Ferramenta que lê o sistema eletrônico do SUS  e identifica quem precisa de cuidado, com critérios
+    alinhados aos indicadores e metas do programa  de cofinanciamento federal.
+  botao: { texto: Entre em contato →, link: }
+  animacao:
+    descricao: "Animação: lista nominal com situação de exames"
+  caso:
+    etiqueta: CASO DE sucesso
+    titulo: Palmeira das Missões ampliou o cuidado  e fez a prevenção chegar a mais pessoas.
+    texto: 3 quadrimestres de crescimento contínuo após o início da parceria com a ImpulsoGov
+    indicadores:
+      - { valor: "+25%", texto: no acompanhamento de consultas e exames para hipertensão }
+      - { valor: "+31%", texto: a cobertura do exame preventivo do câncer do colo do útero }
+      - { valor: "+18%", texto: no acompanhamento de consultas e exames para diabetes }
+    marca: { arquivo: comum/brasao-palmeira-das-missoes, descricao: Brasão de Palmeira das Missões }
+  depoimento:
+    etiqueta: NA VOZ DE QUEM FAZ ACONTECER
+    foto: { arquivo: comum/portal-depoimento-paula, descricao: "Paula Alynne, enfermeira do SUS" }
+    citacao: '"Todos os dias eu uso o Portal Impulso. Essas ferramentas vieram pra aproximar a gente do cidadão"'
+    autor: { nome: "Paula Alynne, ", descricao: enfermeira do SUS no município de Itapiúna (CE) }
+    resumo: Paula Alynne utiliza nossa ferramenta para organizar o cuidado e identificar, no dia a dia, quem precisa de acompanhamento no território.
+
+# 3. Mensagens automáticas + caso de Croatá + depoimento da Ivanir
+mensagem:
+  etiqueta: Envio de mensagens automaticamente
+  titulo: Uma mensagem no tempo certo pode salvar uma vida.
+  texto: Mensagens automáticas enviadas via WhatsApp para a população, com lembrete de consultas e exames preventivos em atraso, encaminhando à unidade de saúde de referência
+  botao: { texto: Entre em contato →, link: }
+  animacao:
+    descricao: "Animação: mensagem de lembrete no WhatsApp"
+  caso:
+    etiqueta: CASO DE sucesso
+    titulo: Croatá avançou no acompanhamento das linhas de cuidado prioritárias da Atenção Primária.
+    texto: Com o Portal Impulso, o município superou as metas federais em todas as principais frentes acompanhadas.
+    indicadores:
+      - { valor: "+34%", texto: no acompanhamento de consultas e exames para hipertensão }
+      - { valor: "+19%", texto: na cobertura do exame preventivo do câncer do colo do útero }
+      - { valor: "+24%", texto: no acompanhamento de consultas e exames para diabetes }
+    marca: { arquivo: comum/marca-croata, descricao: Prefeitura de Croatá }
+  depoimento:
+    etiqueta: NA VOZ DE QUEM É IMPACTADO
+    foto: { arquivo: comum/portal-depoimento-ivanir, descricao: "Ivanir Araújo, moradora de Itapiúna (CE)" }
+    citacao: '"A última vez que tinha feito o exame tinha sido em 2012. Se eu não tivesse recebido a mensagem, talvez nem fosse mais"'
+    autor: { nome: "Ivanir Araújo, ", descricao: "mulher, mãe e residente do município de Itapiúna (CE)" }
+    resumo: Com uma rotina intensa de cuidados com a filha autista, Ivanir Araújo estava há mais de 13 anos sem realizar o exame preventivo do câncer do colo do útero. Um lembrete por mensagem fez com que ela retomasse esse cuidado.
+
+# 4. Resultados à vista da gestão
+gestao:
+  titulo: Resultados  à vista da gestão
+  itens:
+    - Gestão orientada por dados
+    - Visão completa dos indicadores
+    - Atualização em tempo real
+  animacao:
+    descricao: "Animação: painel de gestão com indicadores do Conecta Cidadão"

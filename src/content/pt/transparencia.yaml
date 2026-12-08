@@ -1,0 +1,128 @@
+# ==========================================================
+# PÁGINA TRANSPARÊNCIA — versão em português
+# Endereço: /transparencia
+# Instruções de preenchimento: veja o topo de home.yaml e de comum.yaml.
+# Arquivos para baixar (PDF): coloque em public/documentos/ e escreva o link como /documentos/nome-do-arquivo.pdf
+# ==========================================================
+
+seo:
+  titulo: Transparência | ImpulsoGov
+  descricao: Relatórios anuais, demonstrações financeiras e documentos de governança da ImpulsoGov.
+
+# 1. Abertura
+hero:
+  titulo: |-
+    Rigor e transparência
+    são parte do que entregamos.
+  texto: Como uma organização sem fins lucrativos, a ImpulsoGov é financiada por recursos filantrópicos, públicos e privados. Medimos, reportamos e revisamos nossa atuação com base em evidências.
+  imagem: { arquivo: comum/transparencia-hero, descricao: "" }
+
+# 2. Relatórios anuais
+relatorios:
+  titulo: Publicamos o que aprendemos e o que fizemos com os recursos recebidos.
+  texto: |-
+    Nossos relatórios anuais de atividades estão disponíveis em português
+    e inglês. Cada um deles detalha projetos, resultados e aprendizados.
+  animacao:
+    descricao: "Animação: fotos do time da ImpulsoGov em formas da marca"
+  atual:
+    titulo: "Relatório Anual 2026 "
+    botao: { texto: Acessar →, link: }
+  # Lista que abre e fecha (a primeira começa aberta)
+  anteriores:
+    - titulo: Relatório Anual 2025
+      links:
+        - { texto: PT, link: }
+        - { texto: ENG, link: }
+    - titulo: Relatório Anual 2024
+      links:
+        - { texto: PT, link: }
+        - { texto: ENG, link: }
+    - titulo: Relatório Anual 2023
+      links:
+        - { texto: PT, link: }
+        - { texto: ENG, link: }
+    - titulo: Relatório Anual 2022
+      links:
+        - { texto: PT, link: }
+        - { texto: ENG, link: }
+    - titulo: Relatório Anual 2021
+      links:
+        - { texto: PT, link: }
+        - { texto: ENG, link: }
+    - titulo: Relatório Anual 2020
+      links:
+        - { texto: PT, link: }
+        - { texto: ENG, link: }
+
+# 3. Demonstrações e documentos
+documentos:
+  etiqueta: DEMONSTRAÇÕES E DOCUMENTOS
+  ver_por_ano: Ver por ano
+  fechar: Fechar
+  baixar: Baixar
+  itens:
+    - titulo: Demonstrações Financeiras
+      anos_abertos: true
+      anos:
+        - { texto: "2024", link: }
+        - { texto: "2023", link: }
+        - { texto: "2022", link: }
+        - { texto: "2021", link: }
+    - titulo: Demonstrações Financeiras Auditadas
+      anos_abertos: false
+      anos: []
+      nota_pendente: Faltam os anos e os arquivos
+    - titulo: Política de Proteção de Dados
+      link:
+    - titulo: Estatuto da ImpulsoGov
+      link:
+    - titulo: |-
+        Código
+        de Ética
+      link:
+
+# 4. Quem já apoiou
+apoiadores:
+  etiqueta: Quem já apoiou nosso trabalho
+  titulo: Transparência também significa reconhecer quem tornou tudo isso possível.
+  logos:
+    - { arquivo: comum/logos/card-mulago, descricao: "Mulago" }
+    - { arquivo: comum/logos/card-astrazeneca, descricao: "AstraZeneca" }
+    - { arquivo: comum/logos/card-100x-impact-accelerator, descricao: "100x Impact Accelerator" }
+    - { arquivo: comum/logos/card-aiep, descricao: "AIEP" }
+    - { arquivo: comum/logos/card-bndes, descricao: "BNDES" }
+    - { arquivo: comum/logos/card-cbl, descricao: "CBL" }
+    - { arquivo: comum/logos/card-fundacao-lemann, descricao: "Fundação Lemann" }
+    - { arquivo: comum/logos/card-idis, descricao: "IDIS" }
+    - { arquivo: comum/logos/card-ieps, descricao: "IEPS" }
+    - { arquivo: comum/logos/card-insper, descricao: "Insper" }
+    - { arquivo: comum/logos/card-instituto-betty-e-jacob-lafer, descricao: "Instituto Betty e Jacob Lafer" }
+    - { arquivo: comum/logos/card-instituto-cactus, descricao: "Instituto Cactus" }
+    - { arquivo: comum/logos/card-instituto-devive, descricao: "Instituto Devive" }
+    - { arquivo: comum/logos/card-instituto-dynamo, descricao: "Instituto Dynamo" }
+    - { arquivo: comum/logos/card-instituto-votorantim, descricao: "Instituto Votorantim" }
+    - { arquivo: comum/logos/card-msd, descricao: "MSD" }
+    - { arquivo: comum/logos/card-rd-saude, descricao: "RD Saúde" }
+    - { arquivo: comum/logos/card-roche, descricao: "Roche" }
+    - { arquivo: comum/logos/card-umane, descricao: "Umane" }
+    - { arquivo: comum/logos/card-j-j-foundation, descricao: "J&J Foundation" }
+    - { arquivo: comum/logos/card-co-impact, descricao: "Co-Impact" }
+    - { arquivo: comum/logos/card-albert-einstein, descricao: "Albert Einstein" }
+    - { arquivo: comum/logos/card-arapyau, descricao: "Arapyaú" }
+    - { arquivo: comum/logos/card-artemisia, descricao: "Artemisia" }
+    - { arquivo: comum/logos/card-clp, descricao: "CLP" }
+    - { arquivo: comum/logos/card-conasems, descricao: "Conasems" }
+    - { arquivo: comum/logos/card-fnp, descricao: "FNP" }
+    - { arquivo: comum/logos/card-fundacao-behring, descricao: "Fundação Behring" }
+    - { arquivo: comum/logos/card-inloco, descricao: "inloco" }
+    - { arquivo: comum/logos/card-instituto-opy, descricao: "Instituto OPY" }
+    - { arquivo: comum/logos/card-novo-nordisk, descricao: "Novo Nordisk" }
+    - { arquivo: comum/logos/card-raps, descricao: "RAPS" }
+    - { arquivo: comum/logos/card-republica-org, descricao: "República.org" }
+    - { arquivo: comum/logos/card-sanofi, descricao: "Sanofi" }
+    - { arquivo: comum/logos/card-turn-io, descricao: "turn.io" }
+    - { arquivo: comum/logos/card-vetor-brasil, descricao: "Vetor Brasil" }
+    - { arquivo: comum/logos/card-vital-strategies, descricao: "Vital Strategies" }
+    - { arquivo: comum/logos/card-work-co, descricao: "Work & Co" }
+    - { arquivo: comum/logos/card-patrick-j-mcgovern-foundation, descricao: "Patrick J. McGovern Foundation" }

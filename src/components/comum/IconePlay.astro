@@ -1,0 +1,13 @@
+---
+/* Botão de "play" desenhado por cima das capas de vídeo. */
+---
+<span class="play" aria-hidden="true">
+  <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="60" /><path d="M48 38v44l36-22z" /></svg>
+</span>
+<style>
+  .play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: clamp(64px, 7vw, 120px); pointer-events: none; transition: transform var(--tempo-transicao); }
+  .play svg { width: 100%; height: auto; }
+  .play circle { fill: var(--cor-branco); opacity: 0.92; }
+  .play path { fill: var(--cor-azul-escuro); }
+  :global(a:hover) > .play { transform: translate(-50%, -50%) scale(1.06); }
+</style>

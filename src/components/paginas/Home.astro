@@ -1,0 +1,292 @@
+---
+/* PÁGINA INICIAL. Os textos e imagens ficam em src/content/<idioma>/home.yaml. */
+import { getEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Botao from '../comum/Botao.astro';
+import Foto from '../comum/Foto.astro';
+import Animacao from '../comum/Animacao.astro';
+import CtaFinal from '../comum/CtaFinal.astro';
+import { imagem } from '../../lib/imagens';
+import { formatar } from '../../lib/texto';
+import { resolverLink, type Idioma } from '../../lib/idiomas';
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+const comum = (await getEntry('comum', `${idioma}/comum`))!.data;
+const d = (await getEntry('home', `${idioma}/home`))!.data;
+const a11y = comum.acessibilidade;
+const anim = { idioma, rotuloPausar: a11y.pausar_animacao, rotuloTocar: a11y.tocar_animacao };
+const href = (l?: string | null) => resolverLink(idioma, l);
+---
+<Base idioma={idioma} pagina="home" titulo={d.seo.titulo} descricao={d.seo.descricao} imagemCompartilhamento={d.seo.imagem_compartilhamento}>
+  <section class="hero">
+    <div class="conteiner">
+      <div class="hero__texto">
+        <h1 set:html={formatar(d.hero.titulo)} />
+        <p class="texto" set:html={formatar(d.hero.texto)} />
+      </div>
+      <ul class="numeros">
+        {d.hero.numeros.map((n) => <li class="numero"><strong>{n.valor}</strong><span>{n.legenda}</span></li>)}
+      </ul>
+    </div>
+    <Animacao class="hero__animacao" nome="home-abertura" descricao={d.hero.animacao.descricao} largura={934} {...anim} />
+  </section>
+
+  <section class="secao desafio">
+    <div class="conteiner desafio__grade">
+      <div class="desafio__imagem">
+        <Foto arquivo={d.desafio.imagem.arquivo} descricao={d.desafio.imagem.descricao} sizes="(max-width: 1199px) 90vw, 455px" />
+        <p class="desafio__caixa"><strong set:html={formatar(d.desafio.numero)} /><span set:html={formatar(d.desafio.numero_legenda)} /></p>
+      </div>
+      <div class="desafio__texto">
+        <p class="etiqueta">{d.desafio.etiqueta}</p>
+        <h2 class="titulo" set:html={formatar(d.desafio.titulo)} />
+        <p class="texto" set:html={formatar(d.desafio.texto)} />
+      </div>
+    </div>
+  </section>
+
+  <section class="secao transformamos">
+    <div class="conteiner">
+      <h2 class="titulo centro" set:html={formatar(d.transformamos.titulo)} />
+      <div class="grade-2x2">
+        <div class="bloco bloco--branco">
+          <p class="etiqueta">{d.transformamos.gestores.etiqueta}</p>
+          <h3 class="titulo" set:html={formatar(d.transformamos.gestores.titulo)} />
+          <p class="texto" set:html={formatar(d.transformamos.gestores.texto)} />
+        </div>
+        {d.transformamos.destaques.map((x) => (
+          <div class="bloco bloco--escuro">
+            <Foto arquivo={x.imagem.arquivo} descricao={x.imagem.descricao} sizes="(max-width: 640px) 60vw, (max-width: 1199px) 40vw, 263px" />
+            <p set:html={formatar(x.texto)} />
+          </div>
+        ))}
+        <div class="bloco bloco--branco bloco--sus">
+          <p class="etiqueta">{d.transformamos.sus.etiqueta}</p>
+          <h3 class="titulo" set:html={formatar(d.transformamos.sus.titulo)} />
+          <p class="texto" set:html={formatar(d.transformamos.sus.texto)} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-portal">
+    <div class="conteiner">
+      <div class="home-portal__texto produto">
+        <p class="produto__marca"><Image src={imagem('comum/icone-portal-impulso')} alt="" />{d.portal.marca}</p>
+        <h2 set:html={formatar(d.portal.titulo)} />
+        <p class="texto" set:html={formatar(d.portal.texto)} />
+        <Botao texto={d.portal.botao.texto} href={href(d.portal.botao.link)} cor="azul-claro" hover="escuro" rotuloPendente={a11y.pendente} />
+      </div>
+      <Animacao class="home-portal__video" nome="home-portal" descricao={d.portal.animacao.descricao} largura={1170} {...anim} />
+    </div>
+  </section>
+  <Image class="divisoria divisoria--1" src={imagem('comum/home-divisoria-1')} alt="" />
+
+  <section class="home-apoie">
+    <div class="conteiner">
+      <Animacao class="home-apoie__video" nome="home-apoie" descricao={d.apoie.animacao.descricao} largura={926} {...anim} />
+      <div class="home-apoie__texto">
+        <h2 class="titulo" set:html={formatar(d.apoie.titulo)} />
+        <p class="texto" set:html={formatar(d.apoie.texto)} />
+        <Botao texto={d.apoie.botao.texto} href={href(d.apoie.botao.link)} cor="escuro" hover="laranja" rotuloPendente={a11y.pendente} />
+      </div>
+    </div>
+  </section>
+  <Image class="divisoria divisoria--2" src={imagem('comum/home-divisoria-2')} alt="" />
+
+  <section class="home-mensagem">
+    <div class="conteiner">
+      <div class="home-mensagem__texto">
+        <h2 class="titulo" set:html={formatar(d.mensagem.titulo)} />
+        <p class="texto" set:html={formatar(d.mensagem.texto)} />
+        <Botao texto={d.mensagem.botao.texto} href={href(d.mensagem.botao.link)} cor="escuro" hover="verde" rotuloPendente={a11y.pendente} />
+      </div>
+      <Animacao class="home-mensagem__video" nome="home-mensagem" descricao={d.mensagem.animacao.descricao} largura={1000} {...anim} />
+    </div>
+  </section>
+
+  <section class="saude">
+    <div class="saude__foto">
+      <Foto arquivo={d.saude_mental.imagem.arquivo} descricao={d.saude_mental.imagem.descricao} sizes="(max-width: 1199px) 100vw, 1057px" />
+    </div>
+    <div class="saude__painel">
+      <p class="etiqueta">{d.saude_mental.etiqueta}</p>
+      <h2 class="titulo" set:html={formatar(d.saude_mental.titulo)} />
+      <p class="texto" set:html={formatar(d.saude_mental.texto)} />
+      <Botao texto={d.saude_mental.botao.texto} href={href(d.saude_mental.botao.link)} cor="branco" hover="azul" rotuloPendente={a11y.pendente} />
+      <Image class="saude__formas" src={imagem('comum/formas-saude-mental')} alt="" />
+    </div>
+    <figure class="saude__depoimento">
+      <blockquote class="citacao" set:html={formatar(d.saude_mental.citacao)} />
+      <figcaption class="assinatura">
+        {d.saude_mental.autor.foto && <Foto arquivo={d.saude_mental.autor.foto.arquivo} descricao={d.saude_mental.autor.foto.descricao} sizes="84px" />}
+        <span><b>{d.saude_mental.autor.nome}</b> {d.saude_mental.autor.descricao}</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="secao parceiros">
+    <div class="conteiner">
+      <h2 class="titulo centro" set:html={formatar(d.parceiros.titulo)} />
+      <div class="parceiros__botao">
+        <Botao texto={d.parceiros.botao.texto} href={href(d.parceiros.botao.link)} cor="azul-claro" hover="escuro" rotuloPendente={a11y.pendente} />
+      </div>
+    </div>
+    {[false, true].map((reverso) => (
+      <div class:list={['letreiro', reverso && 'letreiro--reverso']} role={reverso ? undefined : 'list'} aria-hidden={reverso ? 'true' : undefined}>
+        <div class="letreiro__faixa">
+          {[0, 1].map((copia) =>
+            d.parceiros.logos.map((logo) => (
+              <div role={!reverso && copia === 0 ? 'listitem' : undefined} aria-hidden={!reverso && copia === 1 ? 'true' : undefined}>
+                <Foto arquivo={logo.arquivo} descricao={reverso || copia === 1 ? '' : logo.descricao} sizes="220px" />
+              </div>
+            )),
+          )}
+        </div>
+      </div>
+    ))}
+  </section>
+
+  <section class="secao">
+    <div class="conteiner">
+      <div class="transparencia">
+        <div>
+          <h2 class="titulo" set:html={formatar(d.transparencia.titulo)} />
+          <Botao texto={d.transparencia.botao.texto} href={href(d.transparencia.botao.link)} cor="azul-claro" hover="escuro" rotuloPendente={a11y.pendente} />
+        </div>
+        <Foto arquivo={d.transparencia.imagem.arquivo} descricao={d.transparencia.imagem.descricao} sizes="(max-width: 1199px) 90vw, 479px" />
+      </div>
+    </div>
+  </section>
+
+  <CtaFinal idioma={idioma} comum={comum} />
+</Base>
+
+<style>
+  /* 1. Abertura */
+  .hero { position: relative; min-height: 849px; overflow: hidden; }
+  .hero__texto { position: relative; z-index: 2; padding-top: 71px; max-width: 890px; }
+  .hero h1 { max-width: 890px; font-size: var(--tamanho-extra-12); line-height: 1.037; }
+  .hero__texto .texto { margin-top: 45px; max-width: 719px; line-height: 30px; }
+  .hero :global(.hero__animacao) { position: absolute; right: 0; top: 0; width: 54.05%; max-width: 934px; }
+  .numeros { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, 349px); gap: 18px; margin-top: 103px; }
+  .numero { background: var(--cor-azul-escuro); border-radius: var(--canto-cartao); padding: 38px 25px 38px 35px; min-height: 288px; display: flex; flex-direction: column; gap: 38px; }
+  .numero strong { font-size: var(--tamanho-numero); font-weight: var(--peso-normal); line-height: 0.92; color: var(--cor-azul-claro); }
+  .numero span { font-size: var(--tamanho-extra-3); line-height: 1.18; color: var(--cor-azul-claro-fundo); }
+
+  /* 2. Desafio */
+  .desafio { background: var(--cor-azul-claro-fundo); }
+  .desafio__grade { display: grid; grid-template-columns: 455px 990px; justify-content: space-between; align-items: start; gap: 40px; padding-top: 6px; }
+  .desafio__imagem { position: relative; }
+  .desafio__imagem :global(img) { border-radius: var(--canto-cartao); }
+  .desafio__caixa { position: absolute; left: 29.67%; top: 59.27%; width: 70.33%; background: var(--cor-azul-escuro); border-radius: var(--canto-cartao); padding: 24px 29px 28px; }
+  .desafio__caixa strong { display: block; font-size: var(--tamanho-extra-11); font-weight: var(--peso-normal); line-height: 0.85; color: var(--cor-azul-claro); white-space: pre-line; }
+  .desafio__caixa span { display: block; margin-top: 21px; font-size: var(--tamanho-texto-menor); line-height: 1.3; color: var(--cor-branco); }
+  .desafio__texto .titulo { font-size: var(--tamanho-extra-9); line-height: 1.18; margin-top: 43px; max-width: 927px; }
+  .desafio__texto .texto { margin-top: 98px; line-height: 1.5; }
+
+  /* 3. Transformamos */
+  .transformamos { background: var(--cor-azul-claro-fundo); padding-top: 50px; }
+  .transformamos > .conteiner > .titulo { max-width: 973px; margin: 0 auto; }
+  .grade-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 21px; margin-top: 102px; }
+  .bloco { border-radius: var(--canto-cartao-grande); min-height: 429px; padding: 64px 72px; display: flex; flex-direction: column; justify-content: center; }
+  .bloco--branco { background: var(--cor-branco); }
+  .bloco--escuro { background: var(--cor-azul-escuro); flex-direction: row; align-items: center; gap: 38px; padding: 64px 62px; }
+  .bloco--escuro :global(picture), .bloco--escuro :global(img) { width: 263px; flex: none; }
+  .bloco--escuro p { font-size: var(--tamanho-extra-8); line-height: 1; color: var(--cor-azul-claro); white-space: pre-line; }
+  .bloco .etiqueta + .titulo { margin-top: 34px; }
+  .bloco .titulo + .texto { margin-top: 34px; line-height: 1.5; }
+  .bloco--sus .titulo, .bloco--sus .texto { margin-top: 38px !important; }
+
+  /* 4-6. Seções com animação (posições exatas do Figma no desktop — ajuste intencional) */
+  .home-portal, .home-apoie, .home-mensagem { position: relative; }
+  .home-portal .conteiner, .home-apoie .conteiner, .home-mensagem .conteiner { position: relative; }
+  .home-portal .conteiner { height: 902px; }
+  .home-portal__texto { position: absolute; left: 60px; top: 183px; width: 491px; }
+  .home-portal :global(.home-portal__video) { position: absolute; left: 558px; top: -22px; width: 1170px; }
+  .produto__marca { display: flex; align-items: center; gap: 16px; font-size: var(--tamanho-extra-4); font-weight: var(--peso-medio); }
+  .produto__marca :global(img) { width: 64px; height: 64px; }
+  .produto h2 { margin-top: 34px; font-size: var(--tamanho-titulo); line-height: 1.086; color: var(--cor-preto); }
+  .produto .texto { margin-top: 28px; line-height: 1.5; color: var(--cor-preto); }
+  .produto :global(.botao) { margin-top: 82px; }
+  .divisoria { display: block; margin: 0 auto 12px; height: auto; }
+  .divisoria--1 { width: 1196px; }
+  .divisoria--2 { width: 894px; }
+
+  .home-apoie .conteiner { height: 726px; }
+  .home-apoie :global(.home-apoie__video) { position: absolute; left: 0; top: 0; width: 926px; }
+  .home-apoie__texto { position: absolute; left: 951px; top: 111px; width: 717px; }
+  .home-apoie__texto h2 { max-width: 690px; }
+  .home-apoie__texto .texto { margin-top: 38px; max-width: 656px; }
+  .home-apoie__texto :global(.botao) { margin-top: 60px; }
+
+  .home-mensagem .conteiner { height: 877px; }
+  .home-mensagem :global(.home-mensagem__video) { position: absolute; left: 728px; top: 0; width: 1000px; }
+  .home-mensagem__texto { position: absolute; left: 61px; top: 184px; width: 618px; color: var(--cor-texto-mensagem); }
+  .home-mensagem__texto .texto { margin-top: 38px; max-width: 462px; }
+  .home-mensagem__texto :global(.botao) { margin-top: 150px; }
+
+  /* 7. Saúde mental */
+  .saude { background: var(--cor-azul); position: relative; min-height: 946px; display: grid; grid-template-columns: 1fr 671px; }
+  .saude__foto { position: relative; overflow: hidden; }
+  .saude__foto :global(picture), .saude__foto :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left center; }
+  .saude__painel { background: var(--cor-azul-escuro); color: var(--cor-branco); padding: 85px 69px 60px; display: flex; flex-direction: column; }
+  .saude__painel .etiqueta { color: var(--cor-azul-claro); }
+  .saude__painel h2 { margin-top: 49px; line-height: 1.02; max-width: 377px; }
+  .saude__painel .texto { margin-top: 60px; max-width: 472px; }
+  .saude__painel :global(.botao) { margin-top: 70px; align-self: flex-start; }
+  .saude__painel :global(.saude__formas) { margin-top: auto; width: 542px; max-width: 100%; height: auto; }
+  .saude__depoimento { position: absolute; left: 124px; bottom: 77px; width: 840px; max-width: calc(100% - 40px); background: var(--cor-branco); border-radius: var(--canto-cartao); padding: 44px 40px 40px; }
+  .assinatura { display: flex; align-items: center; gap: 27px; margin-top: 30px; font-size: var(--tamanho-assinatura); line-height: 1.39; }
+  .assinatura :global(img) { width: 84px; height: 84px; flex: none; border-radius: 50%; object-fit: cover; }
+  .assinatura :global(picture) { flex: none; }
+
+  /* 8. Parceiros (letreiro) */
+  .parceiros { padding-top: 59px; padding-bottom: 50px; }
+  .parceiros .titulo { max-width: 734px; margin: 0 auto; }
+  .parceiros__botao { display: flex; justify-content: center; margin-top: 46px; }
+  .letreiro { overflow: hidden; margin-top: 41px; }
+  .letreiro__faixa { display: flex; align-items: center; gap: 44px; width: max-content; animation: letreiro 40s linear infinite; }
+  .letreiro__faixa > div { flex: none; }
+  .letreiro--reverso .letreiro__faixa { animation-direction: reverse; }
+  .letreiro :global(img) { height: auto; max-height: 90px; width: auto; }
+  .letreiro:hover .letreiro__faixa { animation-play-state: paused; }
+  @keyframes letreiro { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 22px)); } }
+
+  /* 9. Transparência */
+  .transparencia { background: var(--cor-azul-claro-fundo); border-radius: 20px; display: grid; grid-template-columns: 1fr 479px; align-items: center; gap: 40px; padding: 4px 100px 0 89px; min-height: 548px; }
+  .transparencia :global(.botao) { margin-top: 70px; }
+
+  /* CELULAR E TABLET */
+  @media (max-width: 1199px) {
+    .hero { min-height: 0; padding-bottom: 56px; }
+    .hero :global(.hero__animacao) { position: relative; width: 100%; max-width: 560px; margin: 32px auto 0; }
+    .numeros { grid-template-columns: 1fr; margin-top: 48px; }
+    .numero { min-height: 0; }
+    .desafio__grade, .grade-2x2, .transparencia { grid-template-columns: 1fr; }
+    .desafio__imagem { max-width: 455px; }
+    .desafio__texto .texto { margin-top: 40px; }
+    .bloco, .bloco--escuro { padding: 40px 28px; min-height: 0; }
+    .bloco--escuro :global(picture), .bloco--escuro :global(img) { width: 40%; }
+    .home-portal .conteiner, .home-apoie .conteiner, .home-mensagem .conteiner { height: auto; display: grid; gap: 32px; padding-block: 56px; }
+    .home-portal__texto, .home-apoie__texto, .home-mensagem__texto,
+    .home-portal :global(.home-portal__video), .home-apoie :global(.home-apoie__video), .home-mensagem :global(.home-mensagem__video) { position: static; width: auto; }
+    .home-apoie :global(.home-apoie__video) { order: 2; }
+    .produto :global(.botao), .home-mensagem__texto :global(.botao), .home-apoie__texto :global(.botao) { margin-top: 40px; }
+    .divisoria { width: 90% !important; }
+    .saude { grid-template-columns: 1fr; min-height: 0; }
+    .saude__foto { min-height: 420px; }
+    .saude__depoimento { position: relative; left: auto; bottom: auto; width: auto; margin: -80px var(--margem-lateral) 30px; grid-row: 2; }
+    .saude__painel { padding: 60px var(--margem-lateral); grid-row: 3; }
+    .saude__painel :global(.saude__formas) { margin-top: 60px; }
+    .letreiro :global(img) { max-height: 56px; }
+    .transparencia { padding: 40px 28px; }
+  }
+  @media (max-width: 640px) {
+    .grade-2x2 { margin-top: 48px; }
+    .bloco--escuro { flex-direction: column; align-items: flex-start; }
+    .bloco--escuro :global(picture), .bloco--escuro :global(img) { width: 60%; }
+    .assinatura { flex-direction: column; align-items: flex-start; gap: 16px; }
+  }
+</style>

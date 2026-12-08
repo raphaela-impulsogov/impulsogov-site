@@ -1,0 +1,166 @@
+# ==========================================================
+# PÁGINA SOBRE NÓS — versão em português
+# Endereço: /sobre-nos
+# Instruções de preenchimento: veja o topo de home.yaml e de comum.yaml.
+# Pessoas: para incluir alguém, copie um bloco "- nome:" inteiro e troque os dados.
+#          Fotos do time ficam em src/assets/imagens/comum/time/ (quadradas).
+# ==========================================================
+
+seo:
+  titulo: Sobre nós | ImpulsoGov
+  descricao: Conheça a história, os valores, o conselho e o time da ImpulsoGov.
+
+# 1. Abertura
+hero:
+  titulo: Transformamos dados em cuidado que ninguém esquece.
+  texto: "O Brasil tem o maior sistema público de saúde do mundo e registra, todos os dias, quem está sendo atendido e quem ficou de fora. O desafio, em muitos municípios, é fazer esse registro chegar à equipe a tempo de virar cuidado. É essa lacuna que nos move: partir de uma pergunta concreta, quem está sem cuidado agora e o que é possível fazer hoje para mudar isso?"
+  botoes:
+    - { texto: Veja as vagas abertas →, link: "#vagas" }
+    - { texto: Conheça nosso time →, link: "#time" }
+  imagem: { arquivo: comum/sobre-hero, descricao: "" }
+
+# 2. Nossa história (linha do tempo, em ordem de ano)
+historia:
+  titulo: De uma resposta à pandemia a parceira de soluções de prevenção de saúde em +420 municípios
+  anos:
+    - { ano: "2019", texto: Fundação da ImpulsoGov em São Paulo. }
+    - { ano: "2020", texto: Primeiros projetos de suporte à gestão pública durante a pandemia de Covid-19. }
+    - { ano: "2021", texto: Desenvolvimento das primeiras soluções digitais para Atenção Primária à saúde. }
+    - { ano: "2022", texto: Expansão para mais de 100 municípios parceiros. Início da parceria com o Conselho Nacional das Secretarias Municipais de Saúde. Seleção para programa de matchfunding do BNDES }
+    - { ano: "2023", texto: Mais de 200 municípios alcançados. Início da frente Saúde Mental por ImpulsoGov. }
+    - { ano: "2024", texto: "Mais de 330 municípios já alcançados. " }
+    - { ano: "2025", texto: Mais de 410 municípios já apoiados. US$ 9,1 milhões em apoio filantrópico acumulado. Início da parceria com o Ministério da Saúde. }
+    - { ano: "2026", texto: Lançamento do Portal Impulso, reunindo as soluções digitais. }
+
+# 3. Prêmios
+premios:
+  etiqueta: Prêmios e reconhecimentos
+  titulo: Destaque entre quem entende de impacto
+  texto: Nossa atuação lado a lado com municípios brasileiros teve repercussão dentro e fora do país.
+  selos:
+    - { arquivo: comum/premios/doebem, descricao: doebem }
+    - { arquivo: comum/premios/mulago, descricao: Mulago }
+    - { arquivo: comum/premios/wsa, descricao: WSA Winner 2025 }
+    - { arquivo: comum/premios/health-seal, descricao: Health Seal 2025 / MIT Solve }
+    - { arquivo: comum/premios/100x, descricao: 100x Impact Accelerator }
+    - { arquivo: comum/premios/melhores-ongs, descricao: Melhores ONGs 2025 }
+
+# 4. Valores (o texto aparece ao passar o mouse no cartão)
+valores:
+  etiqueta: nossos valores
+  titulo: A forma como escolhemos estar aqui
+  itens:
+    - { titulo: Impactamos primeiro, texto: "Tomamos decisões orientadas por evidências e propósito público, priorizando o que gera a melhor saúde para os usuários do SUS." }
+    - { titulo: Crescemos juntos, texto: "O desenvolvimento é coletivo: crescemos como pessoas, profissionais e organização e aprendemos uns com os outros, com transparência, respeito e diversidade." }
+    - { titulo: Inovamos com excelência, texto: "Buscamos sempre formas melhores de realizar nosso propósito, com barra alta de qualidade nas nossas apostas." }
+    - { titulo: Cuidamos uns dos outros, texto: "Cultivamos relações humanas baseadas em compaixão, segurança psicológica e apoio." }
+
+# 5. Conselho ("linkedin": endereço do perfil; vazio = pendente)
+conselho:
+  etiqueta: NOSSO CONSELHO
+  titulo: |-
+    Um conselho que conecta experiência, inovação
+    e saúde pública.
+  pessoas:
+    - nome: "Giovanni Salum"
+      cargo: "Diretor Sênior de Programas Globais do Child Mind Institute"
+      foto: { arquivo: comum/conselho-giovanni, descricao: "Giovanni Salum" }
+      linkedin:
+    - nome: "Luana Araújo"
+      cargo: "Gerente de Tecnologias Avançadas para Equidade em Saúde no Hospital Israelita Albert Einstein"
+      foto: { arquivo: comum/conselho-luana, descricao: "Luana Araújo" }
+      linkedin:
+    - nome: "Moisés Nascimento"
+      cargo: "Fundador da Stealth Startup e Conselheiro do Insper e da ImpulsoGov"
+      foto: { arquivo: comum/conselho-moises, descricao: "Moisés Nascimento" }
+      linkedin:
+    - nome: "Márcia Castro"
+      cargo: "Chefe do Departamento de Saúde Global e População da Escola de Saúde Publica de Harvard"
+      foto: { arquivo: comum/conselho-marcia, descricao: "Márcia Castro" }
+      linkedin:
+    - nome: "Paulo Chapchap"
+      cargo: "Diretor médico do Instituto de Estudos para Políticas de Saúde (IEPS)"
+      foto: { arquivo: comum/conselho-paulo, descricao: "Paulo Chapchap" }
+      linkedin:
+
+# 6. Time
+time:
+  etiqueta: NOSSO TIME
+  titulo: Um time que vem da saúde, da tecnologia e da gestão pública. E que escolheu o impacto social em saúde.
+  texto: "Multidisciplinar e remoto, trabalhando de todo Brasil e do mundo, o foco é único: fazer o cuidado chegar a quem mais precisa."
+  linkedin_rotulo: LinkedIn de
+  diretoria_titulo: Diretoria
+  diretoria:
+    - nome: "João Abreu"
+      cargo: "Co-fundador e Diretor Executivo da ImpulsoGov"
+      foto: { arquivo: comum/diretoria-joao, descricao: "João Abreu" }
+      linkedin:
+    - nome: "Isabel Opice"
+      cargo: "Co-fundadora e Diretora de Operações da ImpulsoGov"
+      foto: { arquivo: comum/diretoria-isabel, descricao: "Isabel Opice" }
+      linkedin:
+    - nome: "Victor Souza"
+      cargo: "Diretor de tecnologia da ImpulsoGov"
+      foto: { arquivo: comum/diretoria-victor, descricao: "Victor Souza" }
+      linkedin:
+    - nome: "Araceli Correa"
+      cargo: "Diretora de Produto da ImpulsoGov"
+      foto: { arquivo: comum/diretoria-araceli, descricao: "Araceli Correa" }
+      linkedin:
+  time_titulo: Nosso time
+  membros:
+    - { nome: "Alexsandro Santos", cargo: "Data Engineering Lead", foto: comum/time/alexsandro-santos }
+    - { nome: "Ana Paula Araujo", cargo: "Gerente Sênior de Estratégia e Operações", foto: comum/time/ana-paula-araujo }
+    - { nome: "Ana Paula Sales", cargo: "Analista de Comunicação Pleno", foto: comum/time/ana-paula-sales }
+    - { nome: "Ari Cunha", cargo: "Software Engineer", foto: comum/time/ari-cunha }
+    - { nome: "Beatriz Patrício", cargo: "Coordenadora de Operações", foto: comum/time/beatriz-patricio }
+    - { nome: "Bruna Quintino", cargo: "Analista de Gestão Interna Pleno", foto: comum/time/bruna-quintino }
+    - { nome: "Carol Braga", cargo: "Analista de Operações Sênior", foto: comum/time/carol-braga }
+    - { nome: "Danilo Lopes", cargo: "Software Engineer", foto: comum/time/danilo-lopes }
+    - { nome: "Denise Magalhães", cargo: "Analista de Operações Pleno", foto: comum/time/denise-magalhaes }
+    - { nome: "Diego Silva", cargo: "Associate Business Analyst", foto: comum/time/diego-silva }
+    - { nome: "Elicelli Alves", cargo: "Analista de Operações Pleno", foto: comum/time/elicelli-alves }
+    - { nome: "Evelyn Bitencourt", cargo: "Gerente de Saúde Mental", foto: comum/time/evelyn-bitencourt }
+    - { nome: "Fabio Santos", cargo: "Gerente Sênior de Estratégias Complementares", foto: comum/time/fabio-santos }
+    - { nome: "Fernanda Soares", cargo: "Especialista em Saúde Pública I", foto: comum/time/fernanda-soares }
+    - { nome: "Gabriela Veiga", cargo: "Analista de Operações Pleno", foto: comum/time/gabriela-veiga }
+    - { nome: "Gabrielle Akemi", cargo: "Coordenadora de Pessoas e Cultura", foto: comum/time/gabrielle-akemi }
+    - { nome: "Gessika Cavalcante", cargo: "Analista de Operações Pleno", foto: comum/time/gessika-cavalcante }
+    - { nome: "Glória Ribeiro", cargo: "Coordenadora de Saúde Mental", foto: comum/time/gloria-ribeiro }
+    - { nome: "Helena Alves", cargo: "Technical Product Lead", foto: comum/time/helena-alves }
+    - { nome: "Iara Batista", cargo: "Analista de Gestão Interna Sênior", foto: comum/time/iara-batista }
+    - { nome: "Isabela dos Santos", cargo: "Product Manager Junior", foto: comum/time/isabela-dos-santos }
+    - { nome: "João Cavalcante", cargo: "Staff Data Scientist", foto: comum/time/joao-cavalcante }
+    - { nome: "João Nascimento", cargo: "Junior Software Engineer", foto: comum/time/joao-nascimento }
+    - { nome: "Juliana Ramalho", cargo: "Gerente de Relações Governamentais", foto: comum/time/juliana-ramalho }
+    - { nome: "Krislaine Varela", cargo: "Gerente Sênior de Comunicação Institucional", foto: comum/time/krislaine-varela }
+    - { nome: "Letícia Aparecida", cargo: "Analista de Pessoas e Cultura Pleno", foto: comum/time/leticia-aparecida }
+    - { nome: "Lorrayne Magalhães", cargo: "Tech Lead", foto: comum/time/lorrayne-magalhaes }
+    - { nome: "Lucas Sena", cargo: "Tech Lead", foto: comum/time/lucas-sena }
+    - { nome: "Ludmylla Reis", cargo: "Analista de Implementação Pleno", foto: comum/time/ludmylla-reis }
+    - { nome: "Lumi Shine", cargo: "Analista de Operações Pleno", foto: comum/time/lumi-shine }
+    - { nome: "Mairla Protazio", cargo: "Especialista de Saúde Mental I", foto: comum/time/mairla-protazio }
+    - { nome: "Mariana Macedo", cargo: "Associate Business Analyst", foto: comum/time/mariana-macedo }
+    - { nome: "Marília Mugnol", cargo: "Product Manager", foto: comum/time/marilia-mugnol }
+    - { nome: "Maurício Itagaki", cargo: "Senior Data Engineer", foto: comum/time/mauricio-itagaki }
+    - { nome: "Mayara Matos", cargo: "Coordenadora de Relações Institucionais", foto: comum/time/mayara-matos }
+    - { nome: "Murilo Celli", cargo: "Product Manager", foto: comum/time/murilo-celli }
+    - { nome: "Nathalia Ribeiro", cargo: "Especialista em Desenvolvimento Institucional", foto: comum/time/nathalia-ribeiro }
+    - { nome: "Nina Palermo", cargo: "Gerente Sênior de Relações Institucionais e Gestão Interna", foto: comum/time/nina-palermo }
+    - { nome: "Odemar Dal Pizzol", cargo: "Staff Cloud Engineer", foto: comum/time/odemar-dal-pizzol }
+    - { nome: "Pedro Carvalho", cargo: "Software Engineer", foto: comum/time/pedro-carvalho }
+    - { nome: "Rachel Bedatt", cargo: "Analista de Saúde Mental Pleno", foto: comum/time/rachel-bedatt }
+    - { nome: "Raphaela Ramos", cargo: "Coordenadora de Comunicação Institucional", foto: comum/time/raphaela-ramos }
+    - { nome: "Richard Roberts", cargo: "Senior Business Analyst", foto: comum/time/richard-roberts }
+    - { nome: "Roberta Thompson", cargo: "Junior Product Designer", foto: comum/time/roberta-thompson }
+    - { nome: "Samara Izidoro", cargo: "Analista de Comunicação Institucional Junior", foto: comum/time/samara-izidoro }
+    - { nome: "Tainá Santana", cargo: "Software Engineer", foto: comum/time/taina-santana }
+    - { nome: "Walter Damaceno", cargo: "Data Engineer", foto: comum/time/walter-damaceno }
+    - { nome: "Yan Cantuaria", cargo: "Gerente Sênior de Operações", foto: comum/time/yan-cantuaria }
+
+# 7. Vagas
+vagas:
+  titulo: O que nos conecta é o impacto que buscamos gerar.
+  texto: Buscamos pessoas que combinam competência técnica com compromisso real em salvar vidas.
+  botao: { texto: Veja as vagas abertas →, link: }
+  imagem: { arquivo: comum/sobre-vagas, descricao: Time da ImpulsoGov reunido }

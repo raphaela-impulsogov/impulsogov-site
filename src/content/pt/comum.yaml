@@ -1,0 +1,104 @@
+# ==========================================================
+# TEXTOS QUE APARECEM EM TODAS AS PÁGINAS (versão em português)
+# Faixa do topo, menu, rodapé, bloco "Faça parte do impulso" e página de erro.
+#
+# Como escrever links ("link:"):
+#   pagina:apoie            → outra página do site (portal-impulso, saude-mental, sobre-nos, apoie, transparencia, home)
+#   pagina:apoie#doacao     → um ponto específico de outra página
+#   https://...             → site externo
+#   (vazio)                 → link ainda pendente: aparece em amarelo no site
+# Marcações nos textos: **negrito**  e  [azul]palavras coloridas[/azul]
+# ==========================================================
+
+nome_do_site: ImpulsoGov
+
+faixa_topo:
+  destaque: Baixe agora
+  texto: o Relatório Anual de Atividades de 2025 e conheça os dados e histórias reais do nosso impacto no SUS
+  link: pagina:transparencia#relatorios
+
+menu:
+  solucoes: Soluções
+  portal: Portal Impulso
+  saude_mental: Saúde Mental
+  sobre: Sobre nós
+  apoie: Apoie
+  transparencia: Transparência
+  contato: Contato
+  rotulo: Menu principal
+  abrir_menu: Abrir menu
+  inicio: ImpulsoGov, página inicial
+
+idioma:
+  este: Português
+  outro: English
+  rotulo: Escolher idioma
+
+acessibilidade:
+  pular_conteudo: Pular para o conteúdo
+  pausar_animacao: Pausar animação
+  tocar_animacao: Tocar animação
+  pendente: "Pendente:"
+
+rodape:
+  sobre: A ImpulsoGov é uma organização sem fins lucrativos de inovação em saúde pública. Desenvolvemos soluções tecnológicas baseadas em dados e estratégias de implementação para ampliar o acesso ao cuidado no SUS.
+  colunas:
+    - titulo: Soluções
+      itens:
+        - { texto: Portal Impulso, link: "pagina:portal-impulso" }
+        - { texto: Saúde Mental, link: "pagina:saude-mental" }
+    - titulo: Sobre Nós
+      link: pagina:sobre-nos
+      itens:
+        - { texto: Nossa história, link: "pagina:sobre-nos#historia" }
+        - { texto: ImpulsoGov, link: "pagina:sobre-nos" }
+        - { texto: Faça parte do time, link: "pagina:sobre-nos#vagas" }
+    - titulo: Transparência
+      link: pagina:transparencia
+      itens:
+        - { texto: Relatórios Anuais, link: "pagina:transparencia#relatorios" }
+        - { texto: Governança e ética, link: "pagina:transparencia#documentos" }
+    - titulo: Contato
+      id: contato
+      itens:
+        - { texto: Fale conosco, link: }
+        - { texto: Ouvidoria, link: }
+        - { texto: Financiadores e parceiros, link: }
+        - { texto: Gestores de saúde, link: }
+        - { texto: Assessoria de imprensa, link: }
+  redes_titulo: Acompanhe nosso trabalho
+  redes:
+    - { nome: YouTube, icone: youtube, link: }
+    - { nome: LinkedIn, icone: linkedin, link: }
+    - { nome: Instagram, icone: instagram, link: }
+  frase: Do dado ao cuidado, no tempo certo.
+  selos: []
+  direitos: © 2026 IMPULSOGOV
+  legais:
+    - { texto: Termos de Uso, link: }
+    - { texto: Política de Privacidade, link: }
+
+cta_final:
+  titulo_destaque: |-
+    Faça parte
+    do impulso.
+  titulo: |-
+    Cada um
+    do seu jeito.
+  texto: Se você é gestor de saúde, leve nossas soluções para o seu município. Se você quer investir em um SUS mais forte, se torne nosso parceiro. Entre em contato e comece a fazer parte.
+  municipio:
+    texto: Seja um município parceiro →
+    link:
+    imagem: { arquivo: comum/cta-municipio, descricao: "" }
+  apoiador:
+    texto: Seja um apoiador →
+    link: pagina:apoie
+    imagem: { arquivo: comum/cta-apoiador, descricao: "" }
+
+pagina_404:
+  seo:
+    titulo: Página não encontrada | ImpulsoGov
+    descricao: A página que você procurou não existe ou mudou de endereço.
+  titulo: Página não encontrada
+  texto: A página que você procurou não existe ou mudou de endereço.
+  botao: { texto: Voltar para a página inicial →, link: "pagina:home" }

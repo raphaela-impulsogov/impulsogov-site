@@ -1,0 +1,120 @@
+---
+/* Rodapé: igual em todas as páginas. Textos em src/content/<idioma>/comum.yaml (parte "rodape"). */
+import { Image } from 'astro:assets';
+import Foto from './Foto.astro';
+import { imagem } from '../../lib/imagens';
+import { link, resolverLink, type Idioma } from '../../lib/idiomas';
+import type { CollectionEntry } from 'astro:content';
+interface Props {
+  idioma: Idioma;
+  comum: CollectionEntry<'comum'>['data'];
+}
+const { idioma, comum } = Astro.props;
+const { rodape } = comum;
+const pend = comum.acessibilidade.pendente;
+---
+<footer class="rodape">
+  <div class="rodape__conteudo">
+    <div class="rodape__topo">
+      <a class="rodape__logo" href={link(idioma, 'home')} aria-label={comum.menu.inicio}>
+        <Image src={imagem('comum/logo-impulsogov-rodape')} alt="" />
+      </a>
+      <div class="rodape__formas" aria-hidden="true">
+        <Image class="forma forma--gira" src={imagem('comum/forma-folha')} alt="" />
+        <span class="forma forma-circulo"></span>
+        <Image class="forma forma--gira" src={imagem('comum/forma-d-duplo')} alt="" />
+        <Image class="forma forma--gira" src={imagem('comum/forma-arco')} alt="" />
+      </div>
+    </div>
+    <div class="rodape__meio">
+      <p class="rodape__sobre">{rodape.sobre}</p>
+      <div class="rodape__menu">
+        {rodape.colunas.map((coluna) => {
+          const hrefTitulo = resolverLink(idioma, coluna.link);
+          return (
+            <nav id={coluna.id} aria-label={coluna.titulo}>
+              <p class="rodape__titulo">{hrefTitulo ? <a href={hrefTitulo}>{coluna.titulo}</a> : coluna.titulo}</p>
+              <ul>
+                {coluna.itens.map((item) => {
+                  const href = resolverLink(idioma, item.link);
+                  return <li>{href ? <a href={href}>{item.texto}</a> : <span class="pendente" title={`${pend} ${item.texto}`}>{item.texto}</span>}</li>;
+                })}
+              </ul>
+            </nav>
+          );
+        })}
+        <div class="rodape__redes">
+          <p>{rodape.redes_titulo}</p>
+          <ul>
+            {rodape.redes.map((rede) => {
+              const href = resolverLink(idioma, rede.link);
+              const icone = <Image src={imagem(`comum/icone-${rede.icone}`)} alt={href ? rede.nome : ''} />;
+              return (
+                <li>
+                  {href ? <a href={href} rel="noopener">{icone}</a> : <span class="pendente" title={`${pend} ${rede.nome}`}>{icone}<span class="oculto-acessivel">{rede.nome}</span></span>}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="rodape__base">
+      <p class="rodape__frase">{rodape.frase}</p>
+      {rodape.selos.length > 0 && (
+        <ul class="rodape__selos">
+          {rodape.selos.map((selo) => <li><Foto arquivo={selo.arquivo} descricao={selo.descricao} sizes="120px" /></li>)}
+        </ul>
+      )}
+    </div>
+    <div class="rodape__legal">
+      <span>{rodape.direitos}</span>
+      <ul>
+        {rodape.legais.map((item) => {
+          const href = resolverLink(idioma, item.link);
+          return <li>{href ? <a href={href}>{item.texto}</a> : <span class="pendente" title={`${pend} ${item.texto}`}>{item.texto}</span>}</li>;
+        })}
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .rodape { background: var(--cor-azul-escuro); color: var(--cor-branco); position: relative; overflow: hidden; }
+  .rodape__conteudo { max-width: var(--largura-maxima); margin: 0 auto; padding: 93px var(--margem-lateral) 50px; position: relative; }
+  .rodape__topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; }
+  .rodape__logo img { width: 391px; height: auto; }
+  .rodape__formas { display: flex; gap: 4px; }
+  .forma { width: 68px; height: 69px; transition: transform 0.5s ease-in-out, background-color 0.5s ease-in-out; }
+  .forma--gira:hover { transform: rotate(90deg); }
+  .forma-circulo { display: block; border-radius: 50%; background: var(--cor-azul); }
+  .forma-circulo:hover { background: var(--cor-laranja); }
+  .rodape__meio { display: grid; grid-template-columns: 369px 1fr; gap: 55px; margin-top: 103px; }
+  .rodape__sobre { font-size: var(--tamanho-texto); line-height: 30px; color: var(--cor-branco-60); }
+  .rodape__menu { display: flex; justify-content: space-between; gap: 35px; font-size: var(--tamanho-rodape-links); }
+  .rodape__titulo { font-weight: var(--peso-medio); line-height: 1.2; margin-bottom: 9px; }
+  .rodape__titulo a { text-decoration: none; }
+  .rodape__menu li { margin-bottom: 9px; line-height: 1.2; }
+  .rodape__menu li a, .rodape__menu li > span { text-decoration: none; color: var(--cor-branco-60); }
+  .rodape__menu li a:hover { color: var(--cor-branco); }
+  .rodape__redes p { font-size: var(--tamanho-redes); line-height: 1.2; width: 156px; }
+  .rodape__redes ul { display: flex; gap: 19px; margin-top: 25px; }
+  .rodape__redes li > * { display: block; }
+  .rodape__redes img { width: 33px; height: 33px; }
+  .rodape__base { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 70px; gap: 30px; }
+  .rodape__frase { font-size: var(--tamanho-rodape-frase); line-height: 1.23; color: var(--cor-azul-assinatura); max-width: 490px; }
+  .rodape__selos { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 16px 20px; max-width: 639px; }
+  .rodape__selos :global(img) { height: auto; max-height: 72px; width: auto; }
+  .rodape__legal { display: flex; justify-content: space-between; margin-top: 42px; font-size: var(--tamanho-rodape-legal); letter-spacing: 0.1em; text-transform: uppercase; gap: 20px; }
+  .rodape__legal ul { display: grid; gap: 8px; }
+  .rodape__legal a { text-decoration: none; }
+
+  @media (max-width: 1199px) {
+    .rodape__topo { flex-direction: column; }
+    .rodape__logo img { width: 260px; }
+    .rodape__meio { grid-template-columns: 1fr; margin-top: 48px; }
+    .rodape__menu { flex-wrap: wrap; justify-content: flex-start; gap: 32px 48px; }
+    .rodape__base { flex-direction: column; align-items: flex-start; }
+    .rodape__selos { justify-content: flex-start; }
+  }
+</style>

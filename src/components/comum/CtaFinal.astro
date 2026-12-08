@@ -1,0 +1,59 @@
+---
+/* Bloco "Faça parte do impulso" (aparece no fim de várias páginas). Textos em comum.yaml (parte "cta_final"). */
+import { Image } from 'astro:assets';
+import Botao from './Botao.astro';
+import Foto from './Foto.astro';
+import { imagem } from '../../lib/imagens';
+import { formatar } from '../../lib/texto';
+import { resolverLink, type Idioma } from '../../lib/idiomas';
+import type { CollectionEntry } from 'astro:content';
+interface Props {
+  idioma: Idioma;
+  comum: CollectionEntry<'comum'>['data'];
+}
+const { idioma, comum } = Astro.props;
+const cta = comum.cta_final;
+const pend = comum.acessibilidade.pendente;
+const tamanho = '(max-width: 1199px) calc(100vw - 40px), 794px';
+---
+<section class="secao">
+  <div class="conteiner cta-final">
+    <div class="cta-final__texto">
+      <h2 class="titulo-grande"><span class="destaque-azul" set:html={formatar(cta.titulo_destaque)} /> <span set:html={formatar(cta.titulo)} /></h2>
+      <p class="texto" set:html={formatar(cta.texto)} />
+      <Image class="cta-final__simbolo" src={imagem('comum/simbolo-impulsogov')} alt="" />
+    </div>
+    <div class="cta-final__cartoes">
+      <div class="cta-cartao">
+        <Foto arquivo={cta.municipio.imagem.arquivo} descricao={cta.municipio.imagem.descricao} sizes={tamanho} />
+        <Botao texto={cta.municipio.texto} href={resolverLink(idioma, cta.municipio.link)} cor="azul" hover="branco" rotuloPendente={pend} />
+      </div>
+      <div class="cta-cartao">
+        <Foto arquivo={cta.apoiador.imagem.arquivo} descricao={cta.apoiador.imagem.descricao} sizes={tamanho} />
+        <Botao texto={cta.apoiador.texto} href={resolverLink(idioma, cta.apoiador.link)} cor="laranja" hover="branco" rotuloPendente={pend} />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-final { display: grid; grid-template-columns: 520px 794px; justify-content: space-between; align-items: start; gap: 40px; }
+  .cta-final__texto { display: flex; flex-direction: column; gap: 87px; }
+  .cta-final h2 span { display: block; }
+  .cta-final__simbolo { width: 105px; height: auto; margin-top: 60px; }
+  .cta-final__cartoes { display: grid; gap: 42px; }
+  .cta-cartao { position: relative; border-radius: 20px; overflow: hidden; aspect-ratio: 794 / 305; }
+  .cta-cartao :global(picture), .cta-cartao :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .cta-cartao :global(.botao) { position: absolute; left: 62px; bottom: 58px; }
+
+  @media (max-width: 1199px) {
+    .cta-final { grid-template-columns: 1fr; }
+    .cta-final__texto { gap: 32px; }
+    .cta-final__simbolo { margin-top: 0; }
+    .cta-cartao :global(.botao) { left: 20px; bottom: 20px; }
+  }
+  @media (max-width: 640px) {
+    .cta-cartao { aspect-ratio: 794 / 420; }
+    .cta-cartao :global(.botao) { right: 20px; }
+  }
+</style>

@@ -1,0 +1,130 @@
+# ==========================================================
+# PÁGINA INICIAL (HOME) — versão em português
+# Endereço: /
+# Para trocar um texto: altere só o que vem depois dos dois-pontos (ou as linhas recuadas abaixo de "|-").
+# Linhas recuadas abaixo de "|-" respeitam as quebras de linha do Figma.
+# Imagens: "arquivo" é o nome do arquivo em src/assets/imagens (sem a extensão);
+#          "descricao" é o texto lido por quem não enxerga a tela ("" = imagem decorativa).
+# Links: veja as instruções no topo de comum.yaml.
+# ==========================================================
+
+seo:
+  titulo: ImpulsoGov | Nenhuma vida invisível para o SUS
+  descricao: A ImpulsoGov é uma organização sem fins lucrativos de inovação em saúde pública.
+
+# 1. Abertura
+hero:
+  titulo: Nenhuma vida invisível para o SUS
+  texto: Somos uma organização sem fins lucrativos de inovação em saúde pública. Usamos dados e tecnologia para ajudar municípios a fortalecer o cuidado na porta de entrada do SUS.
+  numeros:
+    - { valor: "+420", legenda: municípios parceiros }
+    - { valor: 4M, legenda: de pessoas alcançadas }
+    - { valor: 4x, legenda: mais chances de realizar exames preventivos }
+  animacao:
+    descricao: "Animação: profissional de saúde consultando a ficha de uma paciente no computador"
+
+# 2. O desafio
+desafio:
+  imagem: { arquivo: comum/home-desafio, descricao: "" }
+  numero: |-
+    170
+    milhões
+  numero_legenda: de pessoas dependem exclusivamente do SUS
+  etiqueta: O DESAFIO
+  titulo: |-
+    O maior sistema de saúde pública do mundo ainda não chega a quem mais precisa,
+    no tempo certo.
+  texto: A ImpulsoGov desenvolve produtos digitais para identificar quem está com exames e consultas de prevenção em atraso e criar as condições para que as equipes de saúde cheguem até essas pessoas a tempo.
+
+# 3. Transformamos dados em cuidado
+transformamos:
+  titulo: Transformamos dados em cuidado que ninguém esquece.
+  gestores:
+    etiqueta: para gestores e municípios
+    titulo: |-
+      O que muda
+      no dia a dia
+    texto: Os dados mostram à equipe de saúde onde agir primeiro. Isso organiza a rotina, prioriza a busca ativa e amplia o cuidado sem sobrecarregar quem está na ponta.
+  destaques:
+    - imagem: { arquivo: comum/home-atendimento, descricao: "" }
+      texto: 1 atendimento de prevenção a cada 10 min
+    - imagem: { arquivo: comum/home-vida-salva, descricao: "" }
+      texto: |-
+        1 vida salva
+        a cada dia
+  sus:
+    etiqueta: para financiadores e apoiadores
+    titulo: |-
+      O que muda
+      no SUS
+    texto: Presença em 420 municípios, em 25 estados. Mais de 4 milhões de pessoas acompanhadas com apoio das nossas ferramentas, com o investimento direcionado para onde o cuidado ainda não chegou.
+
+# 4. Portal Impulso
+portal:
+  marca: Portal Impulso
+  titulo: |-
+    Conectado
+    para gerir,
+    identificar e agir.
+  texto: Nossas soluções digitais foram construídas para funcionar juntas. Cada uma resolve um problema específico do SUS, e todas se conectam no Portal Impulso.
+  botao: { texto: Saiba mais →, link: "pagina:portal-impulso" }
+  animacao:
+    descricao: "Animação: tela do Portal Impulso com indicadores e listas nominais"
+
+# 5. Identifique. Apoie.
+apoie:
+  titulo: |-
+    Identifique. Apoie.
+    Sem deixar ninguém  para trás.
+  texto: Busca nominal inteligente para que ninguém fique fora do radar. Identificamos quem precisa de cuidado antes que o problema se agrave.
+  botao: { texto: Saiba mais →, link: "pagina:portal-impulso#cuidado-ativo" }
+  animacao:
+    descricao: "Animação: busca nominal com filtros por linha de cuidado"
+
+# 6. Uma mensagem no momento certo
+mensagem:
+  titulo: |-
+    [verde]Uma mensagem
+    no momento certo [/verde]pode salvar uma vida.
+  texto: Lembretes de exames e consultas em atraso, para a pessoa certa, no momento certo. Porque fortalecer o vínculo entre equipe de saúde e paciente começa por não deixar o cuidado cair no esquecimento.
+  botao: { texto: Saiba mais →, link: "pagina:portal-impulso#mensagem" }
+  animacao:
+    descricao: "Animação: mensagem de lembrete de exame enviada por WhatsApp"
+
+# 7. Saúde mental
+saude_mental:
+  imagem: { arquivo: comum/home-saude-mental-fundo, descricao: Profissional de saúde abraça uma paciente }
+  etiqueta: Saúde mental na atenção primária
+  titulo: Qualificando o cuidado.
+  texto: Apoiamos municípios a integrarem o cuidado psicossocial à rotina das equipes de saúde, com metodologia, dados e suporte técnico. O serviço é do município. A ImpulsoGov ajuda a fazer acontecer.
+  botao: { texto: Saiba mais →, link: "pagina:saude-mental" }
+  citacao: '"É muito bom ter a capacidade de fazer uma escuta qualificada para que a pessoa tenha uma melhoria na qualidade de vida" '
+  autor:
+    nome: Larissa Britto,
+    descricao: profissional do SUS qualificada pelo programa de Saúde Mental na Atenção Primária em Aracaju (SE)
+    foto: { arquivo: comum/home-larissa, descricao: "" }
+
+# 8. Parceiros (logos passando)
+parceiros:
+  titulo: A transformação do SUS não acontece sozinha.
+  botao: { texto: Conheça nossos parceiros →, link: "pagina:apoie" }
+  logos:
+    - { arquivo: comum/logos/mulago, descricao: Mulago }
+    - { arquivo: comum/logos/astrazeneca, descricao: AstraZeneca }
+    - { arquivo: comum/logos/100x-impact-accelerator, descricao: 100x Impact Accelerator }
+    - { arquivo: comum/logos/aiep, descricao: AIEP }
+    - { arquivo: comum/logos/bndes, descricao: BNDES }
+    - { arquivo: comum/logos/cbl, descricao: CBL }
+    - { arquivo: comum/logos/fundacao-lemann, descricao: Fundação Lemann }
+    - { arquivo: comum/logos/idis, descricao: IDIS }
+    - { arquivo: comum/logos/ieps, descricao: IEPS }
+    - { arquivo: comum/logos/insper, descricao: Insper }
+
+# 9. Transparência
+transparencia:
+  titulo: |-
+    Rigor, transparência
+    e compromisso com
+    o impacto real.
+  botao: { texto: Acesse nossos relatórios de impacto →, link: "pagina:transparencia" }
+  imagem: { arquivo: comum/home-transparencia, descricao: "" }

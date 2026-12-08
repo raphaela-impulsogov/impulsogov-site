@@ -1,0 +1,81 @@
+---
+/* "Caso de sucesso" com 3 números e a marca do município (Portal Impulso). */
+import { Image } from 'astro:assets';
+import Foto from '../comum/Foto.astro';
+import { imagem } from '../../lib/imagens';
+import { formatar } from '../../lib/texto';
+interface Props {
+  caso: {
+    etiqueta: string; titulo: string; texto: string;
+    indicadores: { valor: string; texto: string }[];
+    marca: { arquivo: string; descricao: string };
+  };
+  /** desenho dos cartões, como no Figma: laranja (Palmeira das Missões) ou verde (Croatá) */
+  tema: 'laranja' | 'verde';
+}
+const { caso, tema } = Astro.props;
+const [a, b, c] = caso.indicadores;
+---
+<div class:list={['caso', `caso--${tema}`]}>
+  <span class="caso__moldura" aria-hidden="true"></span>
+  <Image class="caso__pontos" src={imagem('comum/pontos-1')} alt="" />
+  <p class="etiqueta etiqueta--forte">{caso.etiqueta}</p>
+  <h2 set:html={formatar(caso.titulo)} />
+  <p class="texto" set:html={formatar(caso.texto)} />
+  <ul class="indicadores">
+    {tema === 'laranja' ? (
+      <>
+        <li class="indicador indicador--branco"><Image class="indicador__forma" src={imagem('comum/portal-forma-laranja')} alt="" /><div><strong>{a.valor}</strong><span class="menor">{a.texto}</span></div></li>
+        <li class="indicador indicador--laranja"><div><strong>{b.valor}</strong><span>{b.texto}</span></div></li>
+        <li class="indicador indicador--escuro"><span class="circulo" aria-hidden="true"></span><div><strong>{c.valor}</strong><span class="menor">{c.texto}</span></div></li>
+      </>
+    ) : (
+      <>
+        <li class="indicador indicador--verde"><div><strong>{a.valor}</strong><span>{a.texto}</span></div></li>
+        <li class="indicador indicador--branco"><Image class="indicador__forma" src={imagem('comum/portal-forma-verde')} alt="" /><div><strong>{b.valor}</strong><span class="menor">{b.texto}</span></div></li>
+        <li class="indicador indicador--escuro-verde"><div><strong>{c.valor}</strong><span class="menor">{c.texto}</span></div></li>
+      </>
+    )}
+    <li class="indicador indicador--marca"><Foto arquivo={caso.marca.arquivo} descricao={caso.marca.descricao} sizes="292px" /></li>
+  </ul>
+  <Image class="caso__pontos caso__pontos--fim" src={imagem('comum/pontos-2')} alt="" />
+</div>
+
+<style>
+  .caso { position: relative; margin-top: 120px; padding: 100px 0 0; text-align: center; }
+  .caso__moldura { position: absolute; inset: 0 0 auto; height: 100%; border: 2px dashed var(--cor-linha-tracejada); border-radius: 80px; border-bottom: 0; border-left: 0; pointer-events: none; }
+  .caso :global(.caso__pontos) { display: block; margin: 0 auto; width: 230px; height: auto; position: relative; }
+  .caso :global(.caso__pontos--fim) { margin-top: 56px; }
+  .caso h2 { margin: 32px auto 0; max-width: 1000px; font-size: var(--tamanho-titulo-menor); font-weight: var(--peso-medio); line-height: 1; }
+  .caso--verde h2 { max-width: 1165px; }
+  .caso .etiqueta { margin-top: 40px; }
+  .caso .texto { margin: 32px auto 0; max-width: 589px; }
+  .indicadores { display: grid; grid-template-columns: 484px 349px 476px 237px; gap: 20px; justify-content: space-between; margin-top: 64px; text-align: left; position: relative; }
+  .caso--verde .indicadores { grid-template-columns: 349px 484px 348px 358px; }
+  .indicador { border-radius: 20px; padding: 40px 30px; min-height: 224px; display: flex; align-items: center; gap: 16px; }
+  .indicador strong { display: block; font-size: var(--tamanho-indicador); font-weight: var(--peso-negrito); line-height: 1; }
+  .indicador span { display: block; margin-top: 16px; font-size: var(--tamanho-subtitulo); line-height: 1.04; }
+  .indicador span.menor { font-size: var(--tamanho-indicador-menor); line-height: 1.09; }
+  .indicador--branco { background: var(--cor-branco); }
+  .indicador--laranja { background: var(--cor-laranja); }
+  .indicador--escuro, .indicador--escuro-verde { background: var(--cor-azul-escuro); color: var(--cor-branco); }
+  .indicador--escuro strong { color: var(--cor-laranja); }
+  .indicador--escuro-verde strong { color: var(--cor-verde); }
+  .indicador--verde { background: var(--cor-verde); }
+  .indicador--marca { background: var(--cor-branco); justify-content: center; }
+  .indicador :global(.indicador__forma) { width: 137px; height: auto; flex: none; }
+  .indicador .circulo { width: 144px; height: 144px; border-radius: 50%; background: var(--cor-laranja-claro); flex: none; margin: 0; }
+  .indicador--marca :global(img) { max-width: 100%; height: auto; }
+
+  @media (max-width: 1199px) {
+    .caso__moldura { display: none; }
+    .indicadores, .caso--verde .indicadores { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    .caso { margin-top: 64px; padding-top: 48px; }
+    .indicadores, .caso--verde .indicadores { grid-template-columns: 1fr; }
+    .indicador { min-height: 0; padding: 28px 24px; }
+    .indicador :global(.indicador__forma), .indicador .circulo { width: 88px; height: auto; }
+    .indicador .circulo { height: 88px; }
+  }
+</style>

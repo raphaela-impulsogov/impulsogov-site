@@ -1,0 +1,158 @@
+---
+/* PÁGINA SAÚDE MENTAL. Textos e imagens em src/content/<idioma>/saude-mental.yaml. */
+import { getEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Botao from '../comum/Botao.astro';
+import Foto from '../comum/Foto.astro';
+import Animacao from '../comum/Animacao.astro';
+import CtaFinal from '../comum/CtaFinal.astro';
+import IconePlay from '../comum/IconePlay.astro';
+import { imagem } from '../../lib/imagens';
+import { formatar } from '../../lib/texto';
+import { resolverLink, type Idioma } from '../../lib/idiomas';
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+const comum = (await getEntry('comum', `${idioma}/comum`))!.data;
+const d = (await getEntry('saude-mental', `${idioma}/saude-mental`))!.data;
+const a11y = comum.acessibilidade;
+const hrefVideo = resolverLink(idioma, d.video.link);
+---
+<Base idioma={idioma} pagina="saude-mental" titulo={d.seo.titulo} descricao={d.seo.descricao} imagemCompartilhamento={d.seo.imagem_compartilhamento}>
+  <section class="hero">
+    <div class="conteiner hero__grade">
+      <div class="hero__texto">
+        <p class="produto__marca">{d.hero.marca}</p>
+        <h1 class="titulo" set:html={formatar(d.hero.titulo)} />
+        <p class="texto" set:html={formatar(d.hero.texto)} />
+        <Botao texto={d.hero.botao.texto} href={resolverLink(idioma, d.hero.botao.link)} cor="azul" hover="branco" rotuloPendente={a11y.pendente} />
+      </div>
+      <div class="hero__visual">
+        <Foto arquivo="comum/saude-hero-formas" descricao="" sizes="(max-width: 1199px) 100vw, 925px" prioridade />
+        <div class="dado">
+          <Animacao class="dado__video" nome="saude-dado" descricao={d.hero.animacao.descricao} largura={925} idioma={idioma} rotuloPausar={a11y.pausar_animacao} rotuloTocar={a11y.tocar_animacao} />
+          <p class="dado__texto">
+            <strong>{d.hero.dado.numero}</strong>
+            <span>{d.hero.dado.legenda} <Image src={imagem('comum/simbolo-impulsogov')} alt="" /></span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao video-chamada">
+    <div class="conteiner">
+      <h2 class="titulo" set:html={formatar(d.video.titulo)} />
+      <p class="texto" set:html={formatar(d.video.texto)} />
+      {hrefVideo ? (
+        <a class="video-capa" href={hrefVideo} target="_blank" rel="noopener">
+          <Foto arquivo={d.video.capa.arquivo} descricao={d.video.capa.descricao} sizes="(max-width: 1199px) 100vw, 1608px" />
+          <IconePlay />
+        </a>
+      ) : (
+        <>
+          <span class="video-capa pendente" title={`${a11y.pendente} ${d.video.nota_pendente ?? ''}`}>
+            <Foto arquivo={d.video.capa.arquivo} descricao={d.video.capa.descricao} sizes="(max-width: 1199px) 100vw, 1608px" />
+            <IconePlay />
+          </span>
+          {d.video.nota_pendente && <p class="pendente-nota">{d.video.nota_pendente}</p>}
+        </>
+      )}
+    </div>
+  </section>
+
+  <section class="secao como-funciona">
+    <div class="conteiner">
+      <p class="etiqueta">{d.como_funciona.etiqueta}</p>
+      <h2 class="titulo" set:html={formatar(d.como_funciona.titulo)} />
+      <ul class="caixas-3">
+        {d.como_funciona.caixas.map((c) => (
+          <li class="caixa-branca">
+            <Foto arquivo={c.imagem.arquivo} descricao={c.imagem.descricao} sizes="(max-width: 640px) 80vw, 307px" />
+            <p class="texto-menor" set:html={formatar(c.texto)} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  {d.depoimentos.map((dep, i) => (
+    <section class:list={['depoimento', i === 1 && 'depoimento--direita']}>
+      <Foto class="depoimento__foto" arquivo={dep.foto.arquivo} descricao={dep.foto.descricao} sizes="100vw" />
+      {i === 0 && <div class="depoimento__gradiente" aria-hidden="true"></div>}
+      <p class="depoimento__rotulo">{dep.etiqueta}</p>
+      <div class="conteiner">
+        <figure class:list={['depoimento__cartao', i === 0 && 'depoimento__cartao--largo']}>
+          <blockquote class="citacao" set:html={formatar(dep.citacao)} />
+          <Image class="formas" src={imagem('comum/formas-divisoria')} alt="" />
+          <figcaption class="texto-menor" set:html={formatar(dep.texto)} />
+        </figure>
+      </div>
+    </section>
+  ))}
+
+  <CtaFinal idioma={idioma} comum={comum} />
+</Base>
+
+<style>
+  .hero { background: var(--cor-azul-escuro); color: var(--cor-branco); min-height: 894px; position: relative; overflow: hidden; }
+  .hero__grade { display: grid; grid-template-columns: 506px 925px; justify-content: space-between; }
+  .hero__texto { padding-top: 120px; }
+  .produto__marca { font-size: var(--tamanho-extra-4); font-weight: var(--peso-medio); }
+  .hero h1 { margin-top: 52px; }
+  .hero .texto { margin-top: 42px; max-width: 481px; }
+  .hero__texto :global(.botao) { margin-top: 102px; }
+  .hero__visual { position: relative; }
+  .hero__visual > :global(picture img), .hero__visual > :global(img) { width: 100%; height: auto; }
+  .dado { position: absolute; left: 0; top: 32.2%; width: 100%; aspect-ratio: 925 / 318; border-radius: 22.5px; overflow: hidden; background: var(--cor-branco); }
+  .dado :global(.dado__video), .dado :global(.dado__video video) { width: 100%; height: 100%; object-fit: cover; }
+  .dado__texto { position: absolute; left: 3.8%; top: 22%; color: var(--cor-azul-escuro); }
+  .dado__texto strong { display: block; font-size: var(--tamanho-gigante); font-weight: var(--peso-medio); line-height: 0.92; }
+  .dado__texto span { display: flex; align-items: flex-end; gap: 33px; margin-top: 38px; font-size: var(--tamanho-extra-1); line-height: 1.18; max-width: 360px; }
+  .dado__texto :global(img) { width: 80px; height: auto; flex: none; }
+
+  .video-chamada { background: var(--cor-azul-claro-fundo); text-align: center; }
+  .video-chamada .texto { margin: 35px auto 0; max-width: 886px; }
+  .video-capa { position: relative; display: block; margin-top: 89px; border-radius: var(--canto-cartao); overflow: hidden; }
+  .video-capa :global(img) { width: 100%; height: auto; }
+
+  .como-funciona { background: var(--cor-azul-escuro); color: var(--cor-branco); text-align: center; }
+  .como-funciona .etiqueta { color: var(--cor-azul-claro-fundo); }
+  .como-funciona h2 { margin: 37px auto 0; max-width: 1277px; }
+  .caixas-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 95px; text-align: left; }
+  .caixa-branca { background: var(--cor-branco); color: var(--cor-azul-escuro); border-radius: 20px; padding: 56px 53px 60px; min-height: 611px; display: flex; flex-direction: column; gap: 85px; }
+  .caixa-branca :global(img) { width: 307px; max-width: 100%; height: auto; }
+
+  .depoimento { position: relative; min-height: 945px; display: flex; align-items: center; }
+  .depoimento > :global(picture), .depoimento > :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .depoimento :global(.depoimento__foto) { width: 100%; height: 100%; object-fit: cover; }
+  .depoimento__gradiente { position: absolute; left: 0; top: 0; height: 100%; width: 59.7%; background: linear-gradient(90deg, var(--cor-azul-claro-fundo) 0%, transparent 100%); }
+  .depoimento .conteiner { position: relative; display: flex; }
+  .depoimento--direita .conteiner { justify-content: flex-end; }
+  .depoimento__rotulo { position: absolute; top: 48px; left: 40px; z-index: 2; background: var(--cor-branco); border-radius: 21px; padding: 12px 20px; font-size: var(--tamanho-etiqueta); font-weight: var(--peso-semi); text-transform: uppercase; line-height: 0.91; }
+  .depoimento--direita .depoimento__rotulo { left: auto; right: 40px; }
+  .depoimento__cartao { position: relative; background: var(--cor-branco); border-radius: var(--canto-cartao); padding: 40px; width: 728px; max-width: 100%; display: flex; flex-direction: column; gap: 47px; }
+  .depoimento__cartao--largo { gap: 54px; }
+  .depoimento__cartao :global(.formas) { width: 211px; height: auto; }
+
+  @media (max-width: 1199px) {
+    .hero { min-height: 0; padding-bottom: 56px; }
+    .hero__grade { grid-template-columns: 1fr; gap: 48px; }
+    .hero__texto { padding-top: 56px; }
+    .hero__texto :global(.botao) { margin-top: 40px; }
+    .caixas-3 { grid-template-columns: 1fr 1fr; }
+    .caixa-branca { min-height: 0; gap: 40px; padding: 32px; }
+    .depoimento { min-height: 0; flex-direction: column; align-items: stretch; }
+    .depoimento > :global(picture), .depoimento > :global(img) { position: relative; display: block; height: 380px; }
+    .depoimento__gradiente { display: none; }
+    .depoimento .conteiner { margin-top: -80px; padding-bottom: 40px; flex-direction: column; align-items: flex-start; }
+    .depoimento__rotulo { top: 16px; left: 16px !important; right: auto !important; }
+    .depoimento__cartao { padding: 28px; gap: 28px !important; }
+  }
+  @media (max-width: 640px) {
+    .caixas-3 { grid-template-columns: 1fr; }
+    .dado__texto span { gap: 12px; margin-top: 12px; }
+    .dado__texto :global(img) { width: 40px; }
+    .video-capa { margin-top: 40px; }
+  }
+</style>

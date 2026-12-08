@@ -1,0 +1,121 @@
+---
+/* Animação em vídeo (MP4 + WebM), sem som, em repetição.
+ * Os vídeos ficam em public/animacoes/<idioma>/<nome>.mp4 e .webm.
+ * Se não existir a versão em inglês, usa a versão em português.
+ * - Só começa a tocar quando aparece na tela (economiza internet).
+ * - Quem ativou "reduzir movimento" no sistema vê só a imagem parada (poster).
+ * - Tem um botão para pausar (exigência de acessibilidade). */
+import fs from 'node:fs';
+import path from 'node:path';
+import { getImage } from 'astro:assets';
+import { imagem, existeImagem } from '../../lib/imagens';
+import type { Idioma } from '../../lib/idiomas';
+interface Props {
+  nome: string;
+  idioma: Idioma;
+  descricao: string;
+  rotuloPausar: string;
+  rotuloTocar: string;
+  /** imagem parada mostrada antes do vídeo e para quem reduz movimento */
+  poster?: string;
+  /** largura em que o vídeo aparece no desktop (px), para o poster ter o tamanho certo */
+  largura?: number;
+  class?: string;
+  /** mostrar o botão de pausa (padrão: sim) */
+  controle?: boolean;
+}
+const { nome, idioma, descricao, rotuloPausar, rotuloTocar, poster, largura = 1200, class: classe, controle = true } = Astro.props;
+
+const existe = (lang: string, ext: string) => fs.existsSync(path.join(process.cwd(), 'public/animacoes', lang, `${nome}.${ext}`));
+const pasta = existe(idioma, 'mp4') ? idioma : 'pt';
+if (!existe(pasta, 'mp4')) throw new Error(`Vídeo "${nome}" não encontrado em public/animacoes/${pasta}/`);
+const temWebm = existe(pasta, 'webm');
+
+const candidatosPoster = [poster, `${idioma}/${nome}-poster`, `comum/${nome}-poster`, `pt/${nome}-poster`, `posters/${pasta}/${nome}`].filter(Boolean) as string[];
+const nomePoster = candidatosPoster.find(existeImagem);
+const imagemPoster = nomePoster ? imagem(nomePoster) : undefined;
+const posterOtimizado = imagemPoster
+  ? await getImage({ src: imagemPoster, format: 'webp', width: Math.min(imagemPoster.width, largura * 2), quality: 80 })
+  : undefined;
+const w = imagemPoster?.width;
+const h = imagemPoster?.height;
+---
+<div class:list={['animacao', classe]} data-animacao>
+  <video
+    muted
+    loop
+    playsinline
+    preload="none"
+    poster={posterOtimizado?.src}
+    width={w}
+    height={h}
+    aria-label={descricao}
+    data-video
+  >
+    {temWebm && <source src={`/animacoes/${pasta}/${nome}.webm`} type="video/webm" />}
+    <source src={`/animacoes/${pasta}/${nome}.mp4`} type="video/mp4" />
+  </video>
+  {controle && (
+    <button type="button" class="animacao__controle" aria-label={rotuloPausar} data-rotulo-pausar={rotuloPausar} data-rotulo-tocar={rotuloTocar} data-controle hidden>
+      <svg class="icone-pausar" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1" /><rect x="9.5" y="2" width="3.5" height="12" rx="1" /></svg>
+      <svg class="icone-tocar" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11a.5.5 0 0 0 .77.42l8.5-5.5a.5.5 0 0 0 0-.84l-8.5-5.5A.5.5 0 0 0 4 2.5z" /></svg>
+    </button>
+  )}
+</div>
+
+<script>
+  const reduzir = window.matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll<HTMLElement>('[data-animacao]').forEach((caixa) => {
+    const video = caixa.querySelector<HTMLVideoElement>('[data-video]')!;
+    const botao = caixa.querySelector<HTMLButtonElement>('[data-controle]');
+    let pausadoPeloUsuario = reduzir.matches;
+    let visivel = false;
+    const atualizarBotao = () => {
+      if (!botao) return;
+      const tocando = !video.paused;
+      botao.classList.toggle('tocando', tocando);
+      botao.setAttribute('aria-label', (tocando ? botao.dataset.rotuloPausar : botao.dataset.rotuloTocar) ?? '');
+    };
+    const tocar = () => {
+      if (pausadoPeloUsuario || !visivel) return;
+      video.play().catch(() => {}).finally(atualizarBotao);
+    };
+    new IntersectionObserver((entradas) => {
+      visivel = entradas[0].isIntersecting;
+      if (visivel) tocar();
+      else video.pause();
+    }, { rootMargin: '200px' }).observe(video);
+    video.addEventListener('play', atualizarBotao);
+    video.addEventListener('pause', atualizarBotao);
+    if (botao) {
+      botao.hidden = false;
+      atualizarBotao();
+      botao.addEventListener('click', () => {
+        if (video.paused) { pausadoPeloUsuario = false; tocar(); }
+        else { pausadoPeloUsuario = true; video.pause(); }
+      });
+    }
+    reduzir.addEventListener('change', () => {
+      pausadoPeloUsuario = reduzir.matches;
+      if (reduzir.matches) video.pause(); else tocar();
+    });
+  });
+</script>
+
+<style>
+  .animacao { position: relative; }
+  .animacao video { width: 100%; height: auto; }
+  .animacao__controle {
+    position: absolute; right: 12px; bottom: 12px; z-index: 3;
+    width: 36px; height: 36px; border-radius: 50%; border: 0; cursor: pointer;
+    display: grid; place-items: center;
+    background: var(--cor-fundo-cabecalho); color: var(--cor-azul-escuro);
+    box-shadow: 0 2px 10px var(--cor-sombra);
+    opacity: 0.75; transition: opacity var(--tempo-transicao);
+  }
+  .animacao__controle:hover, .animacao__controle:focus-visible { opacity: 1; }
+  .animacao__controle svg { width: 14px; height: 14px; fill: currentColor; }
+  .animacao__controle .icone-pausar { display: none; }
+  .animacao__controle.tocando .icone-pausar { display: block; }
+  .animacao__controle.tocando .icone-tocar { display: none; }
+</style>

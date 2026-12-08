@@ -1,0 +1,173 @@
+---
+/* PÁGINA TRANSPARÊNCIA. Textos e imagens em src/content/<idioma>/transparencia.yaml. */
+import { getEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Botao from '../comum/Botao.astro';
+import Foto from '../comum/Foto.astro';
+import Animacao from '../comum/Animacao.astro';
+import CtaFinal from '../comum/CtaFinal.astro';
+import { formatar } from '../../lib/texto';
+import { resolverLink, type Idioma } from '../../lib/idiomas';
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+const comum = (await getEntry('comum', `${idioma}/comum`))!.data;
+const d = (await getEntry('transparencia', `${idioma}/transparencia`))!.data;
+const a11y = comum.acessibilidade;
+const pend = a11y.pendente;
+const href = (l?: string | null) => resolverLink(idioma, l);
+const r = d.relatorios;
+---
+<Base idioma={idioma} pagina="transparencia" titulo={d.seo.titulo} descricao={d.seo.descricao} imagemCompartilhamento={d.seo.imagem_compartilhamento}>
+  <section class="conteiner hero">
+    <div>
+      <h1 class="titulo-destaque" set:html={formatar(d.hero.titulo)} />
+      <p class="texto" set:html={formatar(d.hero.texto)} />
+    </div>
+    <Foto arquivo={d.hero.imagem.arquivo} descricao={d.hero.imagem.descricao} sizes="(max-width: 1199px) 90vw, 640px" prioridade />
+  </section>
+
+  <section class="relatorios" id="relatorios">
+    <div class="conteiner relatorios__grade">
+      <Animacao class="relatorios__animacao" nome="transparencia-relatorios" descricao={r.animacao.descricao} largura={870} idioma={idioma} rotuloPausar={a11y.pausar_animacao} rotuloTocar={a11y.tocar_animacao} />
+      <div class="relatorios__texto">
+        <h2 set:html={formatar(r.titulo)} />
+        <p class="texto" set:html={formatar(r.texto)} />
+        <div class="relatorio-atual">
+          <p>{r.atual.titulo}</p>
+          <Botao texto={r.atual.botao.texto} href={href(r.atual.botao.link)} cor="escuro" hover="azul" peso="medio" rotuloPendente={pend} />
+        </div>
+        <div class="lista-relatorios">
+          {r.anteriores.map((rel, i) => (
+            <details name="relatorios" open={i === 0}>
+              <summary>{rel.titulo}</summary>
+              <p class="idiomas">
+                {rel.links.map((l) => {
+                  const h = href(l.link);
+                  return h ? <a href={h}>{l.texto}</a> : <span class="pendente" title={`${pend} ${rel.titulo} ${l.texto}`}>{l.texto}</span>;
+                })}
+              </p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="documentos" id="documentos">
+    <div class="conteiner">
+      <h2 class="etiqueta centro">{d.documentos.etiqueta}</h2>
+      <ul class="documentos__grade">
+        {d.documentos.itens.map((doc, i) => {
+          const id = `documento-${i}`;
+          if (doc.anos) {
+            return (
+              <li class="documento">
+                <h3 set:html={formatar(doc.titulo)} />
+                <ul id={id} hidden={!doc.anos_abertos}>
+                  {doc.anos.map((ano) => {
+                    const h = href(ano.link);
+                    return <li>{h ? <a href={h}>{ano.texto}</a> : <span class="pendente" title={`${pend} ${doc.titulo} ${ano.texto}`}>{ano.texto}</span>}</li>;
+                  })}
+                  {doc.nota_pendente && <li class="pendente-nota">{doc.nota_pendente}</li>}
+                </ul>
+                <button type="button" class="documento__acao" aria-controls={id} aria-expanded={doc.anos_abertos ? 'true' : 'false'} data-alternar data-abrir={d.documentos.ver_por_ano} data-fechar={d.documentos.fechar}>
+                  {doc.anos_abertos ? d.documentos.fechar : d.documentos.ver_por_ano}
+                </button>
+              </li>
+            );
+          }
+          const h = href(doc.link);
+          return (
+            <li class="documento">
+              <h3 set:html={formatar(doc.titulo)} />
+              {h ? <a class="documento__acao" href={h}>{d.documentos.baixar}</a> : <span class="documento__acao pendente" title={`${pend} ${doc.titulo}`}>{d.documentos.baixar}</span>}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+
+  <section class="secao apoiadores">
+    <div class="conteiner">
+      <p class="etiqueta">{d.apoiadores.etiqueta}</p>
+      <h2 set:html={formatar(d.apoiadores.titulo)} />
+      <ul class="apoiadores__grade">
+        {d.apoiadores.logos.map((l) => <li><Foto arquivo={l.arquivo} descricao={l.descricao} sizes="(max-width: 640px) 45vw, (max-width: 1199px) 30vw, 307px" /></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <CtaFinal idioma={idioma} comum={comum} />
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-alternar]').forEach((botao) => {
+    const alvo = document.getElementById(botao.getAttribute('aria-controls')!);
+    if (!alvo) return;
+    botao.addEventListener('click', () => {
+      const abrir = alvo.hidden;
+      alvo.hidden = !abrir;
+      botao.textContent = (abrir ? botao.dataset.fechar : botao.dataset.abrir) ?? '';
+      botao.setAttribute('aria-expanded', String(abrir));
+    });
+  });
+</script>
+
+<style>
+  .hero { display: grid; grid-template-columns: 1fr 640px; align-items: start; min-height: 894px; }
+  .hero h1 { margin-top: 141px; }
+  .hero .texto { margin-top: 58px; max-width: 720px; }
+  .hero > :global(picture), .hero > :global(img) { margin-top: 42px; }
+  .hero :global(img) { width: 640px; max-width: 100%; height: auto; }
+
+  /* Relatórios: layout da versão 1 do Figma, com fundo mais claro (decisão da Comunicação) para o texto ficar legível */
+  .relatorios { background: var(--cor-azul-claro); color: var(--cor-azul-escuro); }
+  .relatorios__grade { display: grid; grid-template-columns: 749px 829px; justify-content: space-between; align-items: center; min-height: 1138px; }
+  .relatorios :global(.relatorios__animacao) { align-self: stretch; margin-left: calc(-1 * var(--margem-lateral)); overflow: hidden; }
+  .relatorios :global(.relatorios__animacao video) { height: 100%; object-fit: cover; object-position: left center; }
+  .relatorios h2 { font-size: var(--tamanho-extra-9); line-height: 1; }
+  .relatorios .texto { margin-top: 27px; max-width: 765px; line-height: 1.5; }
+  .relatorio-atual { background: var(--cor-azul-claro-fundo); border-radius: var(--canto-cartao); width: 524px; max-width: 100%; padding: 40px 28px 28px; margin-top: 37px; }
+  .relatorio-atual p { font-size: var(--tamanho-extra-6); line-height: 1; max-width: 313px; }
+  .relatorio-atual :global(.botao) { width: 100%; margin-top: 44px; padding: 22px 38px; font-size: var(--tamanho-extra-2); }
+  .lista-relatorios { width: 524px; max-width: 100%; margin-top: 77px; }
+  .lista-relatorios details { border-bottom: 1px solid currentColor; padding: 16px 0; }
+  .lista-relatorios details:first-child { padding-top: 0; }
+  .lista-relatorios summary { display: flex; justify-content: space-between; cursor: pointer; list-style: none; font-size: var(--tamanho-texto); font-weight: var(--peso-medio); line-height: 1; }
+  .lista-relatorios summary::-webkit-details-marker { display: none; }
+  .lista-relatorios summary::after { content: '+'; font-weight: var(--peso-normal); }
+  .lista-relatorios details[open] summary::after { content: '−'; }
+  .idiomas { display: flex; gap: 16px; margin-top: 16px; font-weight: var(--peso-medio); }
+
+  .documentos { background: var(--cor-azul-claro-fundo); padding-top: 70px; padding-bottom: 48px; }
+  .documentos__grade { display: grid; grid-template-columns: repeat(5, 272px); justify-content: space-between; gap: 30px; margin-top: 53px; }
+  .documento h3 { font-size: var(--tamanho-subtitulo); line-height: 1; min-height: 48px; }
+  .documento__acao { display: inline-block; margin-top: 23px; font: inherit; font-size: var(--tamanho-texto-menor); line-height: 1.54; text-decoration: underline; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  .documento ul { display: grid; gap: 16px; margin-top: 16px; font-size: 16px; }
+  .documento ul a, .documento ul span { font-size: 16px; line-height: 1; }
+
+  .apoiadores { background: var(--cor-azul-claro-fundo); text-align: center; padding-top: 66px; }
+  .apoiadores .etiqueta { color: var(--cor-azul-escuro); }
+  .apoiadores h2 { margin: 37px auto 0; max-width: 1277px; font-size: var(--tamanho-extra-7); }
+  .apoiadores__grade { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; margin-top: 71px; }
+  .apoiadores__grade li { background: var(--cor-branco); border-radius: var(--canto-cartao); aspect-ratio: 307 / 140; display: grid; place-items: center; padding: 24px 32px; }
+  .apoiadores__grade :global(img) { max-width: 100%; max-height: 92px; width: auto; height: auto; }
+
+  @media (max-width: 1199px) {
+    .hero { grid-template-columns: 1fr; min-height: 0; padding-bottom: 60px; }
+    .hero h1 { margin-top: 48px; }
+    .hero .texto { margin-top: 32px; }
+    .relatorios__grade { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-bottom: 60px; }
+    .relatorios :global(.relatorios__animacao) { margin: 0 calc(-1 * var(--margem-lateral)); max-height: 520px; }
+    .relatorios__texto { min-width: 0; padding-top: 40px; }
+    .relatorio-atual, .lista-relatorios { width: 100%; }
+    .documentos__grade { grid-template-columns: 1fr 1fr; }
+    .apoiadores__grade { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .documentos__grade { grid-template-columns: 1fr; }
+    .apoiadores__grade { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .apoiadores__grade li { padding: 16px; }
+  }
+</style>
