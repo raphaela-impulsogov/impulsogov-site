@@ -17,7 +17,7 @@ hero:
   texto: Sem sintomas. Sem urgência aparente. Mas uma mensagem a levou a identificar o diagnóstico a tempo. Conheça a história de Lídia e veja o impacto que sua doação pode tornar possível.
   video_capa: { arquivo: comum/apoie-hero-lidia, descricao: Assistir ao vídeo com a história de Lídia }
   # Endereço do vídeo da Lídia (ex.: https://www.youtube.com/watch?v=...). Vazio = pendente.
-  video_link:
+  video_link: https://youtu.be/MqifuDyQZ4E
   nota_pendente: Falta o link do vídeo da Lídia
 
 # 2. Números

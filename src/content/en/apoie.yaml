@@ -19,7 +19,7 @@ hero:
   texto: No symptoms. No apparent urgency. But a message led her to a timely diagnosis. Meet Lídia's story and see the impact your donation can make possible.
   video_capa: { arquivo: comum/apoie-hero-lidia, descricao: Watch the video with Lídia's story } # TRADUÇÃO PROVISÓRIA (não está no Figma)
   # Endereço do vídeo da Lídia (ex.: https://www.youtube.com/watch?v=...). Vazio = pendente.
-  video_link:
+  video_link: https://youtu.be/MqifuDyQZ4E
   nota_pendente: Lídia's video link is missing # TRADUÇÃO PROVISÓRIA (não está no Figma)
 
 # 2. Números

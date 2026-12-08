@@ -28,7 +28,7 @@ video:
   texto: O serviço continua sendo da rede pública. Nós fortalecemos as condições para que ele aconteça com mais alcance e qualidade.
   capa: { arquivo: comum/saude-video-capa, descricao: Assistir ao vídeo sobre Saúde Mental }
   # Endereço do vídeo (ex.: https://www.youtube.com/watch?v=...). Vazio = pendente.
-  link:
+  link: https://youtu.be/xrfjFKeis2w
   nota_pendente: Falta o link do vídeo
 
 # 3. Como funciona
