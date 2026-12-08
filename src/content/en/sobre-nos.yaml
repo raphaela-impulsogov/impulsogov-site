@@ -19,7 +19,7 @@ hero:
   botoes:
     - { texto: See open positions →, link: "#vagas" }
     - { texto: Meet our team →, link: "#time" }
-  imagem: { arquivo: comum/sobre-hero, descricao: "" }
+  imagem: { arquivo: comum/sobre-hero, descricao: "A woman and a girl hugging and smiling" } # descrição provisória
 
 # 2. Nossa história (linha do tempo, em ordem de ano)
 historia:
@@ -60,8 +60,9 @@ valores:
 # 5. Conselho ("linkedin": endereço do perfil; vazio = pendente)
 conselho:
   etiqueta: OUR BOARD
-  # No Figma em inglês o título não tem quebra de linha (tem dois espaços antes de "and").
-  titulo: A board that connects experience, innovation  and public health.
+  titulo: |-
+    A board that connects experience, innovation
+    and public health.
   pessoas:
     - nome: "Giovanni Salum"
       cargo: "Senior Director of Global Programs at the Child Mind Institute"
