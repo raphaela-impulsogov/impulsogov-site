@@ -17,11 +17,13 @@ interface Props {
 const { texto, href, cor, hover, textoBranco = false, peso = 'negrito', rotuloPendente = 'Pendente:', class: extra } = Astro.props;
 const classes = ['botao', `botao--${cor}`, `botao--hover-${hover}`, peso === 'medio' && 'botao--medio', textoBranco && 'botao--texto-branco', extra];
 const pendente = !href;
+// A seta "→" nunca fica sozinha numa linha (espaço que não quebra antes dela)
+const html = formatar(texto).replace(/ (→)/g, '&nbsp;$1');
 ---
 {pendente ? (
-  <span class:list={[...classes, 'pendente']} title={`${rotuloPendente} ${texto.replace(/\s*→\s*$/, '')}`} set:html={formatar(texto)} />
+  <span class:list={[...classes, 'pendente']} title={`${rotuloPendente} ${texto.replace(/\s*→\s*$/, '')}`} set:html={html} />
 ) : (
-  <a class:list={classes} href={href} set:html={formatar(texto)} />
+  <a class:list={classes} href={href} set:html={html} />
 )}
 
 <style>

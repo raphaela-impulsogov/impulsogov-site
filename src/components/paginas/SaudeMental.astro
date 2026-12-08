@@ -118,9 +118,7 @@ const hrefVideo = resolverLink(idioma, d.video.link);
   .video-chamada .pendente-nota { position: absolute; left: 50%; transform: translateX(-50%); margin-top: 8px; }
   .video-capa > :global(picture), .video-capa > :global(img) { display: block; width: 100%; height: 100%; }
   .video-capa :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
-  /* Botão de play como no Figma: círculo azul-escuro translúcido com desfoque, 174px */
-  .video-capa :global(.play) { width: 174px; border-radius: 50%; backdrop-filter: blur(67px); -webkit-backdrop-filter: blur(67px); }
-  .video-capa :global(.play circle) { fill: var(--cor-azul-escuro); opacity: 0.5; }
+  .video-capa :global(.play) { width: 174px; }
 
   .como-funciona { background: var(--cor-azul-escuro); color: var(--cor-branco); text-align: center; padding-top: 130px; padding-bottom: 129px; }
   .como-funciona .etiqueta { color: var(--cor-azul-claro-fundo); }

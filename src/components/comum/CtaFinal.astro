@@ -38,6 +38,9 @@ const tamanho = '(max-width: 1199px) calc(100vw - 40px), 794px';
 
 <style>
   .cta-final { display: grid; grid-template-columns: 520px 794px; justify-content: space-between; align-items: start; gap: 40px; }
+  /* Em inglês o título é mais largo no Figma (673px), para "Be part of Impulso." caber numa linha */
+  :global(html[lang="en"]) .cta-final { grid-template-columns: 673px 794px; }
+  :global(html[lang="en"]) .cta-final .texto { max-width: 520px; }
   .cta-final__texto { display: flex; flex-direction: column; gap: 87px; }
   .cta-final h2 span { display: block; }
   .cta-final__simbolo { width: 105px; height: auto; margin-top: 60px; }
@@ -47,7 +50,7 @@ const tamanho = '(max-width: 1199px) calc(100vw - 40px), 794px';
   .cta-cartao :global(.botao) { position: absolute; left: 62px; bottom: 58px; }
 
   @media (max-width: 1199px) {
-    .cta-final { grid-template-columns: 1fr; }
+    .cta-final, :global(html[lang="en"]) .cta-final { grid-template-columns: 1fr; }
     .cta-final__texto { gap: 32px; }
     .cta-final__simbolo { margin-top: 0; }
     .cta-cartao :global(.botao) { left: 20px; bottom: 20px; }
