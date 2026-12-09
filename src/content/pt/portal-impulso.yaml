@@ -11,72 +11,69 @@ seo:
 # 1. Abertura
 hero:
   marca: Portal Impulso
-  titulo: Um ecossistema de soluções que impulsiona a força do SUS.
-  texto: O Portal Impulso integra nossas soluções digitais em um só lugar, ajudando equipes de saúde a identificar quem precisa de cuidado e fazer com que ele chegue na hora certa.
+  titulo: Um ecossistema de soluções que impulsiona a força do SUS
+  texto: Em um só lugar, as ferramentas digitais que ajudam as equipes de saúde a enxergar quem precisa de cuidado e a agir a tempo.
   animacao:
     descricao: "Animação: telas do Portal Impulso e mensagem no celular"
 
 # 2. Cuidado ativo (listas nominais) + caso de Palmeira das Missões + depoimento da Paula
 cuidado_ativo:
-  etiqueta: Busca nominal inteligente para que ninguém fique fora do radar
+  etiqueta: Busca ativa nominal
   titulo: |-
-    Cuidado ativo
-    para quem
-    mais precisa
-  texto: |-
-    Ferramenta que lê o sistema eletrônico do SUS
-    e identifica quem precisa de cuidado, com critérios
-    alinhados aos indicadores e metas do programa
-    de cofinanciamento federal.
+    Quem cuidar
+    primeiro,
+    nome a nome
+  texto: Lemos o prontuário eletrônico e entregamos à equipe de saúde a lista de quem está sem acompanhamento, com critérios alinhados ao cofinanciamento federal.
   botao: { texto: Entre em contato →, link: "https://api.whatsapp.com/send/?phone=5511930949506&text=Ol%C3%A1%21+Vim+pelo+site+da+ImpulsoGov+e+quero+saber+mais+sobre+a+parceria&type=phone_number&app_absent=0" }
   animacao:
     descricao: "Animação: lista nominal com situação de exames"
   caso:
-    etiqueta: CASO DE sucesso
+    etiqueta: Caso de sucesso
     titulo: |-
-      Palmeira das Missões ampliou o cuidado
-      e fez a prevenção chegar a mais pessoas.
-    texto: 3 quadrimestres de crescimento contínuo após o início da parceria com a ImpulsoGov
+      Palmeira das Missões fez a prevenção
+      chegar a mais pessoas
+    texto: 3 quadrimestres de crescimento contínuo após o início da parceria
     indicadores:
       - { valor: "+25%", texto: no acompanhamento de consultas e exames para hipertensão }
       - { valor: "+31%", texto: a cobertura do exame preventivo do câncer do colo do útero }
       - { valor: "+18%", texto: no acompanhamento de consultas e exames para diabetes }
     marca: { arquivo: comum/brasao-palmeira-das-missoes, descricao: Brasão de Palmeira das Missões }
   depoimento:
-    etiqueta: NA VOZ DE QUEM FAZ ACONTECER
+    etiqueta: NA VOZ DE QUEM CUIDA
     foto: { arquivo: comum/portal-depoimento-paula, descricao: "Paula Alynne, enfermeira do SUS" }
-    citacao: '"Todos os dias eu uso o Portal Impulso. Essas ferramentas vieram pra aproximar a gente do cidadão"'
+    citacao: "“Todos os dias eu uso o Portal Impulso. Essas ferramentas vieram pra aproximar a gente do cidadão”"
     autor: { nome: "Paula Alynne, ", descricao: enfermeira do SUS no município de Itapiúna (CE) }
-    resumo: Paula Alynne utiliza nossa ferramenta para organizar o cuidado e identificar, no dia a dia, quem precisa de acompanhamento no território.
+    resumo: Ela utiliza nossa ferramenta para organizar o trabalho na Unidade Básica de Saúde e identificar, no dia a dia, quem precisa de acompanhamento.
 
 # 3. Mensagens automáticas + caso de Croatá + depoimento da Ivanir
 mensagem:
-  etiqueta: Envio de mensagens automaticamente
+  etiqueta: Mensagens para o cidadão
   titulo: |-
     Uma mensagem
-    no tempo certo pode salvar uma vida.
-  texto: Mensagens automáticas enviadas via WhatsApp para a população, com lembrete de consultas e exames preventivos em atraso, encaminhando à unidade de saúde de referência
+    no tempo certo pode salvar uma vida
+  texto: Enviamos lembretes automáticos pelo WhatsApp para quem está com exames preventivos e consultas em atraso.
   botao: { texto: Entre em contato →, link: "https://api.whatsapp.com/send/?phone=5511930949506&text=Ol%C3%A1%21+Vim+pelo+site+da+ImpulsoGov+e+quero+saber+mais+sobre+a+parceria&type=phone_number&app_absent=0" }
   animacao:
     descricao: "Animação: mensagem de lembrete no WhatsApp"
   caso:
     etiqueta: CASO DE sucesso
-    titulo: Croatá avançou no acompanhamento das linhas de cuidado prioritárias da Atenção Primária.
-    texto: Com o Portal Impulso, o município superou as metas federais em todas as principais frentes acompanhadas.
+    titulo: Croatá avançou no acompanhamento das linhas de cuidado prioritárias da Atenção Primária
+    texto: Com o Portal Impulso, o município superou as metas federais em todas as principais frentes acompanhadas
     indicadores:
       - { valor: "+34%", texto: no acompanhamento de consultas e exames para hipertensão }
       - { valor: "+19%", texto: na cobertura do exame preventivo do câncer do colo do útero }
       - { valor: "+24%", texto: no acompanhamento de consultas e exames para diabetes }
     marca: { arquivo: comum/marca-croata, descricao: Prefeitura de Croatá }
   depoimento:
-    etiqueta: NA VOZ DE QUEM É IMPACTADO
+    etiqueta: NA VOZ DE QUEM É CUIDADO
     foto: { arquivo: comum/portal-depoimento-ivanir, descricao: "Ivanir Araújo, moradora de Itapiúna (CE)" }
-    citacao: '"A última vez que tinha feito o exame tinha sido em 2012. Se eu não tivesse recebido a mensagem, talvez nem fosse mais"'
+    citacao: "“A última vez que tinha feito o exame tinha sido em 2012. Se eu não tivesse recebido a mensagem, talvez nem fosse mais”"
     autor: { nome: "Ivanir Araújo, ", descricao: "mulher, mãe e residente do município de Itapiúna (CE)" }
-    resumo: Com uma rotina intensa de cuidados com a filha autista, Ivanir Araújo estava há mais de 13 anos sem realizar o exame preventivo do câncer do colo do útero. Um lembrete por mensagem fez com que ela retomasse esse cuidado.
+    resumo: Com rotina intensa de apoio à filha autista, ela estava há mais de 13 anos sem realizar o exame preventivo do câncer do colo do útero. Um lembrete por mensagem fez com que buscasse atendimento.
 
 # 4. Resultados à vista da gestão
 gestao:
+  etiqueta: Acompanhamento em tempo real
   titulo: |-
     Resultados
     à vista da gestão

@@ -79,6 +79,7 @@ Branch: `astro` · Versão antiga (HTML) continua intacta no `main`.
 | 08/12 | "Portal Impulso" fica igual em inglês (nome do produto); "Mais de 410" mantido em 2025 na linha do tempo; Relatório 2025 só no destaque (fora da lista); texto da página "não encontrada" aprovado; nova foto do card "Seja um município parceiro" (enviada pela Comunicação); redes sociais (YouTube, LinkedIn, Instagram) | Decisão da Comunicação |
 | 08/12 | Rodapé sem "Termos de Uso" e "Política de Privacidade" por enquanto (o site não coleta dados: sem formulários, cookies ou estatísticas). Se um dia entrar estatística de visitas, formulário ou newsletter, a Política de Privacidade passa a ser necessária (LGPD) | Decisão da Comunicação |
 | 08/12 | Foto nova do card "Seja um município parceiro" usada como enviada (camisa rosa; no Figma a camisa aparece clara) | Decisão da Comunicação |
+| 09/12 | Novos textos do Portal Impulso e de Saúde Mental (português), enviados pela Comunicação. Novas etiquetas "Acompanhamento em tempo real" (Portal, Resultados à vista da gestão) e "Vídeo" (Saúde Mental). Mantido "Larissa Britto" (decisão anterior), embora o texto enviado diga "Brito" | Pedido da Comunicação |
 | 08/12 | Conselho fica com as fotos atuais; logos com os arquivos atuais, por enquanto | Decisão da Comunicação |
 | 08/12 | Menu principal nunca menor que 12px na tela (escala entre 1200 e 1440px) | Decisão delegada pela Comunicação; legibilidade |
 | 08/12 | Links dos vídeos: Lídia https://youtu.be/MqifuDyQZ4E; Saúde Mental na APS https://youtu.be/xrfjFKeis2w | Enviados pela Comunicação |
@@ -87,6 +88,7 @@ Branch: `astro` · Versão antiga (HTML) continua intacta no `main`.
 ## Dúvidas em aberto (para a Comunicação)
 2. Traduções provisórias em inglês (títulos de aba, descrições do Google, descrições de imagens, avisos, 404, valores de doação em dólar): marcadas com `# TRADUÇÃO PROVISÓRIA` em `src/content/en/`.
 5. Links ainda pendentes: PDFs dos relatórios anuais 2020–2025 (PT e EN), "Acessar" do Relatório 2025 e Demonstrações Financeiras 2021–2024 (chegam em 09/12).
+7. Inglês do Portal Impulso e de Saúde Mental ainda com os textos antigos (do Figma): aguardando decisão (traduzir os novos textos?).
 6. Doação em inglês: usar uma cotação média do ano (ou a mesma que o financeiro usa nos relatórios) em vez da cotação de um dia — aguardando o valor da cotação.
 
 ## Auditoria da versão anterior (resumo)
