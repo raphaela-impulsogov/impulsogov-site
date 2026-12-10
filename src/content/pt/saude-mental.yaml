@@ -22,7 +22,6 @@ hero:
 
 # 2. Vídeo
 video:
-  etiqueta: Vídeo
   titulo: |-
     A saúde mental é o 4º motivo mais frequente
     de atendimentos na Atenção Primária do SUS
@@ -55,7 +54,7 @@ depoimentos:
       Dona Zilda passou a vida na roça, no interior de Sergipe.
       Ao envelhecer, mudou-se para Aracaju para ficar perto dos filhos, mas perdeu a autonomia e o ritmo da vida no campo.
 
-      Assim, o sofrimento chegou em silêncio. Foi então que Larissa Britto, profissional qualificada pelo programa de Saúde Mental na Atenção Primária, a convidou para participar dos acolhimentos.
+      Assim, o sofrimento chegou em silêncio. Foi então que Larissa Brito, profissional qualificada pelo programa de Saúde Mental na Atenção Primária, a convidou para participar dos acolhimentos.
   - etiqueta: NA VOZ DE QUEM CUIDA
     foto: { arquivo: comum/sm-depoimento-2, descricao: "Débora Leite, da Secretaria de Saúde de Aracaju" }
     citacao: |-

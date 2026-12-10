@@ -54,7 +54,6 @@ const recursos = [
     <div class="conteiner">
       <div class="gestao">
         <div class="gestao__texto">
-          {d.gestao.etiqueta && <p class="etiqueta">{d.gestao.etiqueta}</p>}
           <h2 class="titulo" set:html={formatar(d.gestao.titulo)} />
           <ul class="gestao__tags texto">
             {d.gestao.itens.map((item, i) => <li><Image src={imagem(`comum/portal-tag-${i + 1}`)} alt="" />{item}</li>)}
@@ -95,7 +94,6 @@ const recursos = [
   .gestao-secao { padding-top: 89px; padding-bottom: 4px; }
   .gestao { background: var(--cor-azul-claro-fundo); border-radius: 20px; display: grid; grid-template-columns: 498px 1fr; align-items: center; overflow: hidden; }
   .gestao__texto { padding: 121px 0 121px 69px; }
-  .gestao__texto .etiqueta + h2 { margin-top: 34px; }
   .gestao__texto h2 { width: 484px; position: relative; z-index: 1; } /* a última linha passa um pouco por cima da área vazia da animação, como no Figma */
   .gestao__tags { display: grid; gap: 20px; margin-top: 64px; }
   .gestao__tags li { display: flex; align-items: center; gap: 16px; }

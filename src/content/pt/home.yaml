@@ -100,7 +100,7 @@ saude_mental:
   botao: { texto: Saiba mais →, link: "pagina:saude-mental" }
   citacao: '"É muito bom ter a capacidade de fazer uma escuta qualificada para que a pessoa tenha uma melhoria na qualidade de vida" '
   autor:
-    nome: Larissa Britto,
+    nome: Larissa Brito,
     descricao: profissional do SUS qualificada pelo programa de Saúde Mental na Atenção Primária em Aracaju (SE)
     foto: { arquivo: comum/home-larissa, descricao: "" }
 

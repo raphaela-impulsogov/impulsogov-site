@@ -60,7 +60,6 @@ const formasHero = [
 
   <section class="secao video-chamada">
     <div class="conteiner">
-      {d.video.etiqueta && <p class="etiqueta">{d.video.etiqueta}</p>}
       <h2 class="titulo" set:html={formatar(d.video.titulo)} />
       <p class="texto" set:html={formatar(d.video.texto)} />
       {hrefVideo ? (
@@ -134,7 +133,6 @@ const formasHero = [
   .dado__texto :global(img) { width: 80px; height: 38.4px; flex: none; margin-bottom: -2.6px; } /* símbolo com 38px de altura e base a 265px do topo do cartão, como no Figma */
 
   .video-chamada { background: var(--cor-azul-claro-fundo); text-align: center; padding-top: 119px; padding-bottom: 131px; }
-  .video-chamada .etiqueta + h2 { margin-top: 37px; }
   .video-chamada .texto { margin: 35px auto 0; max-width: 886px; line-height: 1.364; }
   .video-capa { position: relative; display: block; max-width: 1605px; margin: 97px auto 0; aspect-ratio: 1605 / 426; border-radius: var(--canto-cartao); overflow: hidden; background: var(--cor-azul-escuro); }
   .video-chamada .conteiner { position: relative; }

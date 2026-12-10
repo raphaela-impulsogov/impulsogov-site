@@ -4,6 +4,8 @@
 # Instruções de preenchimento: veja o topo de home.yaml e de comum.yaml.
 # Linhas marcadas com "TRADUÇÃO PROVISÓRIA (não está no Figma)" foram traduzidas
 # sem texto em inglês no Figma: revisar.
+# Linhas marcadas com "TRADUÇÃO PROVISÓRIA (texto novo de 09/12)" foram traduzidas
+# dos novos textos em português enviados pela Comunicação em 09/12: revisar.
 # ==========================================================
 
 seo:
@@ -13,62 +15,65 @@ seo:
 # 1. Abertura
 hero:
   marca: Portal Impulso
-  titulo: An ecosystem of solutions that powers Brazil's public healthcare system.
-  texto: Portal Impulso brings our digital solutions together in one place, helping health teams identify who needs care and make sure it arrives at the right time.
+  titulo: An ecosystem of solutions that powers Brazil's public healthcare system
+  texto: In one place, the digital tools that help health teams see who needs care and act in time. # TRADUÇÃO PROVISÓRIA (texto novo de 09/12)
   animacao:
     descricao: "Animation: Portal Impulso screens and a message on a mobile phone" # TRADUÇÃO PROVISÓRIA (não está no Figma)
 
 # 2. Cuidado ativo (listas nominais) + caso de Palmeira das Missões + depoimento da Paula
 cuidado_ativo:
-  etiqueta: Smart nominal search so no one falls off the radar
-  titulo: |-
-    Active care  for those
-    who need it most
-  texto: |-
-    A tool that reads Brazil's public healthcare electronic system  and identifies who needs care, with criteria
-    aligned to the indicators and goals of the federal co-financing program.
+  etiqueta: Active nominal search # TRADUÇÃO PROVISÓRIA (texto novo de 09/12)
+  titulo: |- # TRADUÇÃO PROVISÓRIA (texto novo de 09/12)
+    Who to care for
+    first,
+    name by name
+  texto: We read the electronic health record and give the health team the list of people without follow-up, with criteria aligned to federal co-financing. # TRADUÇÃO PROVISÓRIA (texto novo de 09/12)
   botao: { texto: Get in touch →, link: "https://api.whatsapp.com/send/?phone=5511930949506&text=Ol%C3%A1%21+Vim+pelo+site+da+ImpulsoGov+e+quero+saber+mais+sobre+a+parceria&type=phone_number&app_absent=0" }
   animacao:
     descricao: "Animation: nominal list with exam status" # TRADUÇÃO PROVISÓRIA (não está no Figma)
   caso:
     etiqueta: SUCCESS STORY
-    titulo: Palmeira das Missões expanded care  and brought prevention to more people.
-    texto: 3 consecutive four-month periods of continued growth since the partnership with ImpulsoGov began
+    titulo: |- # TRADUÇÃO PROVISÓRIA (texto novo de 09/12)
+      Palmeira das Missões brought prevention
+      to more people
+    texto: 3 four-month periods of continuous growth since the partnership began # TRADUÇÃO PROVISÓRIA (texto novo de 09/12)
     indicadores:
       - { valor: "+25%", texto: in follow-up of appointments and exams for hypertension }
       - { valor: "+31%", texto: cervical cancer screening coverage }
       - { valor: "+18%", texto: in follow-up of appointments and exams for diabetes }
     marca: { arquivo: comum/brasao-palmeira-das-missoes, descricao: Coat of arms of Palmeira das Missões } # TRADUÇÃO PROVISÓRIA (não está no Figma)
   depoimento:
-    etiqueta: IN THE WORDS OF THOSE WHO MAKE IT HAPPEN
+    etiqueta: IN THE WORDS OF THOSE WHO CARE # TRADUÇÃO PROVISÓRIA (texto novo de 09/12)
     foto: { arquivo: comum/portal-depoimento-paula, descricao: "Paula Alynne, nurse in Brazil's public healthcare system" } # TRADUÇÃO PROVISÓRIA (não está no Figma)
-    citacao: '"I use Portal Impulso every day. These tools came to bring us closer to citizens"'
+    citacao: "“I use Portal Impulso every day. These tools came to bring us closer to citizens”"
     autor: { nome: "Paula Alynne,  ", descricao: "nurse in Brazil's public healthcare system in the municipality of Itapiúna (CE)" }
-    resumo: Paula Alynne uses our tool to organize care and identify, day to day, who needs follow-up in the community.
+    resumo: She uses our tool to organize the work at the primary health clinic and identify, day to day, who needs follow-up. # TRADUÇÃO PROVISÓRIA (texto novo de 09/12)
 
 # 3. Mensagens automáticas + caso de Croatá + depoimento da Ivanir
 mensagem:
-  etiqueta: Automated messaging
-  titulo: A message at the right time can save a life.
-  texto: Automated WhatsApp messages sent to the population, reminding people of overdue appointments and preventive exams and directing them to their reference health unit
+  etiqueta: Messages to citizens # TRADUÇÃO PROVISÓRIA (texto novo de 09/12)
+  titulo: |- # TRADUÇÃO PROVISÓRIA (texto novo de 09/12)
+    A message
+    at the right time can save a life
+  texto: We send automatic WhatsApp reminders to people who are overdue for preventive exams and appointments. # TRADUÇÃO PROVISÓRIA (texto novo de 09/12)
   botao: { texto: Get in touch →, link: "https://api.whatsapp.com/send/?phone=5511930949506&text=Ol%C3%A1%21+Vim+pelo+site+da+ImpulsoGov+e+quero+saber+mais+sobre+a+parceria&type=phone_number&app_absent=0" }
   animacao:
     descricao: "Animation: reminder message on WhatsApp" # TRADUÇÃO PROVISÓRIA (não está no Figma)
   caso:
     etiqueta: SUCCESS STORY
-    titulo: Croatá advanced in following up on primary care's priority lines of care.
-    texto: With Portal Impulso, the municipality exceeded federal targets across all the main areas tracked.
+    titulo: Croatá advanced in following up on primary care's priority lines of care
+    texto: With Portal Impulso, the municipality exceeded federal targets across all the main areas tracked
     indicadores:
       - { valor: "+34%", texto: in follow-up of appointments and exams for hypertension }
       - { valor: "+19%", texto: in cervical cancer screening coverage }
       - { valor: "+24%", texto: in follow-up of appointments and exams for diabetes }
     marca: { arquivo: comum/marca-croata, descricao: Prefeitura de Croatá }
   depoimento:
-    etiqueta: IN THE WORDS OF THOSE WE REACH
+    etiqueta: IN THE WORDS OF THOSE WHO ARE CARED FOR # TRADUÇÃO PROVISÓRIA (texto novo de 09/12)
     foto: { arquivo: comum/portal-depoimento-ivanir, descricao: "Ivanir Araújo, resident of Itapiúna (CE)" } # TRADUÇÃO PROVISÓRIA (não está no Figma)
-    citacao: '"The last time I had the exam was in 2012. If I hadn''t received the message, I might never have gone again"'
+    citacao: "“The last time I had the exam was in 2012. If I hadn't received the message, I might never have gone again”"
     autor: { nome: "Ivanir Araújo,  ", descricao: "woman, mother and resident of the municipality of Itapiúna (CE)" }
-    resumo: With an intense routine caring for her autistic daughter, Ivanir Araújo had gone 13+ years without a cervical cancer screening. A reminder message led her to resume that care.
+    resumo: With an intense routine supporting her autistic daughter, she had gone more than 13 years without a cervical cancer screening. A reminder message led her to seek care. # TRADUÇÃO PROVISÓRIA (texto novo de 09/12)
 
 # 4. Resultados à vista da gestão
 gestao:

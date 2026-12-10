@@ -157,7 +157,7 @@ const portal = defineCollection({
     hero: z.strictObject({ marca: z.string(), titulo: z.string(), texto: z.string(), animacao }),
     cuidado_ativo: recurso,
     mensagem: recurso,
-    gestao: z.strictObject({ etiqueta: z.string().optional(), titulo: z.string(), itens: z.array(z.string()).length(3), animacao }),
+    gestao: z.strictObject({ titulo: z.string(), itens: z.array(z.string()).length(3), animacao }),
   }),
 });
 
@@ -181,7 +181,6 @@ const saudeMental = defineCollection({
       animacao,
     }),
     video: z.strictObject({
-      etiqueta: z.string().optional(),
       titulo: z.string(),
       texto: z.string(),
       capa: imagem,

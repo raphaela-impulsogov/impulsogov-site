@@ -107,7 +107,7 @@ saude_mental:
   botao: { texto: Learn more →, link: "pagina:saude-mental" }
   citacao: '"It''s so good to be able to listen with skill, so that a person''s quality of life improves" '
   autor:
-    nome: Larissa Britto,
+    nome: Larissa Brito,
     descricao: public healthcare professional trained by the Mental Health in Primary Care program in Aracaju (SE)
     foto: { arquivo: comum/home-larissa, descricao: "" }
 

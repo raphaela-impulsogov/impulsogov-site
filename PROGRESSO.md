@@ -73,13 +73,14 @@ Branch: `astro` · Versão antiga (HTML) continua intacta no `main`.
 | 08/12 | Código Pix "copia e cola" cadastrado (PT e EN), enviado pela Raphaela; o QR code do site já tinha exatamente o mesmo código (conferido lendo o QR) | Pedido explícito da Comunicação |
 | 08/12 | Assinatura "Larissa" (Início) na Inter, como o resto do site (no Figma está em Google Sans Flex), em 17,2px para manter as 2 linhas do Figma (a 18px o português iria para 3 linhas) | Decisão da Comunicação: mesma fonte do site |
 | 08/12 | Transparência: botão "Seja um apoiador" sem o ícone de copiar que aparece no Figma (sobra do botão do Pix) | Decisão da Comunicação |
-| 08/12 | Respostas da Comunicação: "Larissa Britto"; 430 municípios; Relatório 2025 em destaque (sem o de 2026 por enquanto); "Cinira Marcondes"; "Saúde Mental" traduzido para "Mental Health" no inglês; inglês do Figma mantido onde difere do português | Decisão da Comunicação |
+| 08/12 | Respostas da Comunicação: "Larissa Britto" (corrigido em 10/12 para "Brito"); 430 municípios; Relatório 2025 em destaque (sem o de 2026 por enquanto); "Cinira Marcondes"; "Saúde Mental" traduzido para "Mental Health" no inglês; inglês do Figma mantido onde difere do português | Decisão da Comunicação |
 | 08/12 | Links: "Seja um município parceiro", "Entre em contato" (Portal) e "Gestores de saúde" → WhatsApp com mensagem "Olá! Vim pelo site da ImpulsoGov e quero saber mais sobre a parceria"; "Saiba mais" do Portal na Início → portal.impulsogov.org; "Seja um apoiador"/"Seja nosso parceiro" (Apoie), "Fale conosco", "Financiadores e parceiros" → contato@; Ouvidoria → ouvidoria@; Imprensa → imprensa@; vagas → impulsogov.inhire.app; LinkedIn da diretoria e do conselho | Enviados pela Comunicação |
 | 08/12 | Doação: R$ 763 (um ano de vida saudável a mais) e R$ 570 (monitorar 1.000 pessoas com doenças crônicas por um ano); em inglês US$ 134 e US$ 100 (dólar a R$ 5,70, 04/12/2026 — provisório) | Pedido da Comunicação |
 | 08/12 | "Portal Impulso" fica igual em inglês (nome do produto); "Mais de 410" mantido em 2025 na linha do tempo; Relatório 2025 só no destaque (fora da lista); texto da página "não encontrada" aprovado; nova foto do card "Seja um município parceiro" (enviada pela Comunicação); redes sociais (YouTube, LinkedIn, Instagram) | Decisão da Comunicação |
 | 08/12 | Rodapé sem "Termos de Uso" e "Política de Privacidade" por enquanto (o site não coleta dados: sem formulários, cookies ou estatísticas). Se um dia entrar estatística de visitas, formulário ou newsletter, a Política de Privacidade passa a ser necessária (LGPD) | Decisão da Comunicação |
 | 08/12 | Foto nova do card "Seja um município parceiro" usada como enviada (camisa rosa; no Figma a camisa aparece clara) | Decisão da Comunicação |
-| 09/12 | Novos textos do Portal Impulso e de Saúde Mental (português), enviados pela Comunicação. Novas etiquetas "Acompanhamento em tempo real" (Portal, Resultados à vista da gestão) e "Vídeo" (Saúde Mental). Mantido "Larissa Britto" (decisão anterior), embora o texto enviado diga "Brito" | Pedido da Comunicação |
+| 10/12 | Tiradas as etiquetas "Acompanhamento em tempo real" (Portal) e "Vídeo" (Saúde Mental). Nome confirmado: "Larissa Brito" (com um T), em todo o site e nos dois idiomas. Quebras de linha dos títulos novos aprovadas. Inglês do Portal Impulso e de Saúde Mental traduzido dos novos textos, marcado `# TRADUÇÃO PROVISÓRIA (texto novo de 09/12)`; o título da abertura do Portal em inglês ficou o do Figma (sem ponto final), que já corresponde ao novo título em português e cabe em 2 linhas | Decisão da Comunicação |
+| 09/12 | Novos textos do Portal Impulso e de Saúde Mental (português), enviados pela Comunicação | Pedido da Comunicação |
 | 08/12 | Conselho fica com as fotos atuais; logos com os arquivos atuais, por enquanto | Decisão da Comunicação |
 | 08/12 | Menu principal nunca menor que 12px na tela (escala entre 1200 e 1440px) | Decisão delegada pela Comunicação; legibilidade |
 | 08/12 | Links dos vídeos: Lídia https://youtu.be/MqifuDyQZ4E; Saúde Mental na APS https://youtu.be/xrfjFKeis2w | Enviados pela Comunicação |
@@ -88,7 +89,7 @@ Branch: `astro` · Versão antiga (HTML) continua intacta no `main`.
 ## Dúvidas em aberto (para a Comunicação)
 2. Traduções provisórias em inglês (títulos de aba, descrições do Google, descrições de imagens, avisos, 404, valores de doação em dólar): marcadas com `# TRADUÇÃO PROVISÓRIA` em `src/content/en/`.
 5. Links ainda pendentes: PDFs dos relatórios anuais 2020–2025 (PT e EN), "Acessar" do Relatório 2025 e Demonstrações Financeiras 2021–2024 (chegam em 09/12).
-7. Inglês do Portal Impulso e de Saúde Mental ainda com os textos antigos (do Figma): aguardando decisão (traduzir os novos textos?).
+7. Inglês do Portal Impulso e de Saúde Mental: tradução provisória dos novos textos (10/12), marcada `# TRADUÇÃO PROVISÓRIA (texto novo de 09/12)` — revisar.
 6. Doação em inglês: usar uma cotação média do ano (ou a mesma que o financeiro usa nos relatórios) em vez da cotação de um dia — aguardando o valor da cotação.
 
 ## Auditoria da versão anterior (resumo)
