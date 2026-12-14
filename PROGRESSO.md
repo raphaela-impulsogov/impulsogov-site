@@ -48,7 +48,9 @@ Branch: `astro` · Versão antiga (HTML) continua intacta no `main`.
 - (nada)
 
 ## Falta
-- [ ] Links dos relatórios e demonstrações financeiras (Transparência).
+- [ ] Relatório Anual 2024 em inglês, versão comprimida (Samara).
+- [ ] Logos dos novos financiadores, se a Comunicação decidir incluir (e autorização da OpenAI Foundation).
+- [ ] Textos revisados de Início, Sobre nós, Apoie e Transparência (Comunicação está revisando).
 - [ ] Para o time de tecnologia: a página "não encontrada" em inglês (`/en/404`) precisa de uma regra na hospedagem para aparecer em endereços `/en/...` inexistentes (sem ela, a Vercel mostra a 404 em português). Não configuramos a Vercel, por regra.
 
 ## Decisões tomadas
@@ -79,6 +81,7 @@ Branch: `astro` · Versão antiga (HTML) continua intacta no `main`.
 | 08/12 | "Portal Impulso" fica igual em inglês (nome do produto); "Mais de 410" mantido em 2025 na linha do tempo; Relatório 2025 só no destaque (fora da lista); texto da página "não encontrada" aprovado; nova foto do card "Seja um município parceiro" (enviada pela Comunicação); redes sociais (YouTube, LinkedIn, Instagram) | Decisão da Comunicação |
 | 08/12 | Rodapé sem "Termos de Uso" e "Política de Privacidade" por enquanto (o site não coleta dados: sem formulários, cookies ou estatísticas). Se um dia entrar estatística de visitas, formulário ou newsletter, a Política de Privacidade passa a ser necessária (LGPD) | Decisão da Comunicação |
 | 08/12 | Foto nova do card "Seja um município parceiro" usada como enviada (camisa rosa; no Figma a camisa aparece clara) | Decisão da Comunicação |
+| 14/12 | Logos: BNDES e IDIS saem de "parceiros atuais" (Início e Apoie, PT e EN) e ficam só em "Quem já apoiou" (Transparência). Instituto Betty e Jacob Lafer continua nos atuais: no CRM de RI está como "Atual / Em renovação". Novos financiadores ainda sem logo no site: OpenAI Foundation (aguarda autorização de uso do logo), VélezReyes+, Instituto Beja, Família Impacta, UBS Optimus Foundation, Tan Sallus | Decisão da Comunicação; status conferido no Notion de RI |
 | 14/12 | Faixa do topo ("Baixe agora o Relatório Anual…") retirada do site, em português e inglês: "não vamos ter ela no novo site". O código continua pronto caso volte (bloco `faixa_topo` em `comum.yaml`) | Decisão da Comunicação |
 | 14/12 | Fotos do conselho da pasta do Drive (11/12): são as mesmas fotos que já estão no site, que vieram do Figma já recortadas com o fundo claro e em tamanho igual ou maior. Mantidas as do site; trocar quando chegarem versões em alta | Comparação feita pelo Claude; a Comunicação pediu para usar "por enquanto" |
 | 14/12 | Transparência: documentos colocados no site (`public/documentos/`), conforme a tabela enviada pela Bruna. Demonstrações Financeiras 2020–2025 (2023 e 2025 novas); Auditadas 2021–2025 (2021 trocada pelo relatório da KPMG; 2025 da BDO, nova; 2020 não se aplica, exercício não auditado); Relatórios Anuais 2025 (PT/EN), 2024 (PT), 2023 (PT/EN), 2021 (PT); Política de Proteção de Dados, Estatuto e Código de Ética. Relatórios 2020–2022 só em português | Pedido da Comunicação (Bruna) |
@@ -91,7 +94,7 @@ Branch: `astro` · Versão antiga (HTML) continua intacta no `main`.
 
 ## Dúvidas em aberto (para a Comunicação)
 2. Traduções provisórias em inglês (títulos de aba, descrições do Google, descrições de imagens, avisos, 404, valores de doação em dólar): marcadas com `# TRADUÇÃO PROVISÓRIA` em `src/content/en/`.
-5. Arquivo pendente na Transparência: Relatório Anual 2024 em inglês (49 MB, grande demais para o conector do Drive). Aparece em amarelo até chegar. Os de 2020 e 2022 chegaram em 14/12 (anexados na conversa).
+5. Arquivo pendente na Transparência: Relatório Anual 2024 em inglês (49 MB) — a Comunicação vai pedir à Samara uma versão comprimida. Aparece em amarelo até chegar. Os de 2020 e 2022 chegaram em 14/12.
 7. Inglês do Portal Impulso e de Saúde Mental: tradução provisória dos novos textos (10/12), marcada `# TRADUÇÃO PROVISÓRIA (texto novo de 09/12)` — revisar.
 6. Doação em inglês: usar uma cotação média do ano (ou a mesma que o financeiro usa nos relatórios) em vez da cotação de um dia — aguardando o valor da cotação.
 

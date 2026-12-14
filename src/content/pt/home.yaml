@@ -115,10 +115,8 @@ parceiros:
     - { arquivo: comum/logos/astrazeneca, descricao: AstraZeneca }
     - { arquivo: comum/logos/100x-impact-accelerator, descricao: 100x Impact Accelerator }
     - { arquivo: comum/logos/aiep, descricao: AIEP }
-    - { arquivo: comum/logos/bndes, descricao: BNDES }
     - { arquivo: comum/logos/cbl, descricao: CBL }
     - { arquivo: comum/logos/fundacao-lemann, descricao: Fundação Lemann }
-    - { arquivo: comum/logos/idis, descricao: IDIS }
     - { arquivo: comum/logos/ieps, descricao: IEPS }
     - { arquivo: comum/logos/insper, descricao: Insper }
 
