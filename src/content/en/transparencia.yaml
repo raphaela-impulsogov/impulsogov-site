@@ -46,13 +46,13 @@ relatorios:
     # 2022, 2021 e 2020: só em português
     - titulo: Annual Report 2022
       links:
-        - { texto: PT, link: }
+        - { texto: PT, link: /documentos/relatorio-anual-2022-pt.pdf }
     - titulo: Annual Report 2021
       links:
         - { texto: PT, link: /documentos/relatorio-anual-2021-pt.pdf }
     - titulo: Annual Report 2020
       links:
-        - { texto: PT, link: }
+        - { texto: PT, link: /documentos/relatorio-anual-2020-pt.pdf }
 
 # 3. Demonstrações e documentos
 documentos:

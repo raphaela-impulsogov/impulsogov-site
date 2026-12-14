@@ -91,7 +91,7 @@ Branch: `astro` · Versão antiga (HTML) continua intacta no `main`.
 
 ## Dúvidas em aberto (para a Comunicação)
 2. Traduções provisórias em inglês (títulos de aba, descrições do Google, descrições de imagens, avisos, 404, valores de doação em dólar): marcadas com `# TRADUÇÃO PROVISÓRIA` em `src/content/en/`.
-5. Arquivos pendentes na Transparência (grandes demais para baixar pelo conector do Drive, limite de 10 MB): Relatório Anual 2024 em inglês (49 MB), Relatório Anual 2022 (13,7 MB) e Relatório Anual 2020 (11 MB). Aparecem em amarelo até chegarem.
+5. Arquivo pendente na Transparência: Relatório Anual 2024 em inglês (49 MB, grande demais para o conector do Drive). Aparece em amarelo até chegar. Os de 2020 e 2022 chegaram em 14/12 (anexados na conversa).
 7. Inglês do Portal Impulso e de Saúde Mental: tradução provisória dos novos textos (10/12), marcada `# TRADUÇÃO PROVISÓRIA (texto novo de 09/12)` — revisar.
 6. Doação em inglês: usar uma cotação média do ano (ou a mesma que o financeiro usa nos relatórios) em vez da cotação de um dia — aguardando o valor da cotação.
 
