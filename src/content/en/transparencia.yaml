@@ -32,29 +32,27 @@ relatorios:
     descricao: "Animation: photos of the ImpulsoGov team in brand shapes" # TRADUÇÃO PROVISÓRIA (não está no Figma)
   atual:
     titulo: "Annual Report 2025 "
-    botao: { texto: Access →, link: }
+    botao: { texto: Access →, link: /documentos/relatorio-anual-2025-en.pdf }
   # Lista que abre e fecha (a primeira começa aberta)
   anteriores:
     - titulo: Annual Report 2024
       links:
-        - { texto: PT, link: }
+        - { texto: PT, link: /documentos/relatorio-anual-2024-pt.pdf }
         - { texto: ENG, link: }
     - titulo: Annual Report 2023
       links:
-        - { texto: PT, link: }
-        - { texto: ENG, link: }
+        - { texto: PT, link: /documentos/relatorio-anual-2023-pt.pdf }
+        - { texto: ENG, link: /documentos/relatorio-anual-2023-en.pdf }
+    # 2022, 2021 e 2020: só em português
     - titulo: Annual Report 2022
       links:
         - { texto: PT, link: }
-        - { texto: ENG, link: }
     - titulo: Annual Report 2021
       links:
-        - { texto: PT, link: }
-        - { texto: ENG, link: }
+        - { texto: PT, link: /documentos/relatorio-anual-2021-pt.pdf }
     - titulo: Annual Report 2020
       links:
         - { texto: PT, link: }
-        - { texto: ENG, link: }
 
 # 3. Demonstrações e documentos
 documentos:
@@ -66,22 +64,29 @@ documentos:
     - titulo: Financial Statements
       anos_abertos: true
       anos:
-        - { texto: "2024", link: }
-        - { texto: "2023", link: }
-        - { texto: "2022", link: }
-        - { texto: "2021", link: }
+        - { texto: "2025", link: /documentos/demonstracao-financeira-2025.pdf }
+        - { texto: "2024", link: /documentos/demonstracao-financeira-2024.pdf }
+        - { texto: "2023", link: /documentos/demonstracao-financeira-2023.pdf }
+        - { texto: "2022", link: /documentos/demonstracao-financeira-2022.pdf }
+        - { texto: "2021", link: /documentos/demonstracao-financeira-2021.pdf }
+        - { texto: "2020", link: /documentos/demonstracao-financeira-2020.pdf }
     - titulo: Audited Financial Statements
       anos_abertos: false
-      anos: []
-      nota_pendente: Years and files are missing # TRADUÇÃO PROVISÓRIA (não está no Figma)
+      # 2020: não se aplica (exercício não auditado)
+      anos:
+        - { texto: "2025", link: /documentos/demonstracao-financeira-auditada-2025.pdf }
+        - { texto: "2024", link: /documentos/demonstracao-financeira-auditada-2024.pdf }
+        - { texto: "2023", link: /documentos/demonstracao-financeira-auditada-2023.pdf }
+        - { texto: "2022", link: /documentos/demonstracao-financeira-auditada-2022.pdf }
+        - { texto: "2021", link: /documentos/demonstracao-financeira-auditada-2021.pdf }
     - titulo: Data Protection Policy
-      link:
+      link: /documentos/politica-de-protecao-de-dados.pdf
     - titulo: ImpulsoGov Bylaws
-      link:
+      link: /documentos/estatuto-impulsogov.pdf
     - titulo: |-
         Code
         of Ethics
-      link:
+      link: /documentos/codigo-de-etica.pdf
 
 # 4. Quem já apoiou
 apoiadores:
