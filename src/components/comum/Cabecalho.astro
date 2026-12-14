@@ -15,21 +15,24 @@ const { menu, faixa_topo: faixa } = comum;
 const outro: Idioma = idioma === 'pt' ? 'en' : 'pt';
 const linkOutro = link(outro, pagina ?? 'home');
 const atual = (p: Pagina) => (p === pagina ? 'page' : undefined);
-const hrefFaixa = resolverLink(idioma, faixa.link);
+/* Faixa do topo: opcional (fora do site desde 14/12/2026). Para voltar, preencha "faixa_topo" em comum.yaml. */
+const hrefFaixa = faixa ? resolverLink(idioma, faixa.link) : undefined;
 /* Parte sublinhada da faixa: o trecho marcado com [sublinhado]...[/sublinhado] no texto (como no Figma em inglês);
    sem marcação, o "destaque" é que fica sublinhado (como no Figma em português). */
 const marcaSublinhado = /\[sublinhado\](.+?)\[\/sublinhado\]/s;
-const textoFaixa = formatar(faixa.texto.replace(marcaSublinhado, '\u0001$1\u0002')).replace('\u0001', '<u>').replace('\u0002', '</u>');
-const destaqueSublinhado = !marcaSublinhado.test(faixa.texto);
+const textoFaixa = faixa && formatar(faixa.texto.replace(marcaSublinhado, '\u0001$1\u0002')).replace('\u0001', '<u>').replace('\u0002', '</u>');
+const destaqueSublinhado = faixa && !marcaSublinhado.test(faixa.texto);
 const solucaoAtual = pagina === 'portal-impulso' || pagina === 'saude-mental';
 /* Nomes dos produtos (Portal Impulso, Saúde Mental): na versão em inglês, quando o nome é o mesmo do português,
    ele é marcado como português (lang="pt-BR") para o leitor de tela pronunciar certo. */
 const nomesPt = idioma === 'en' ? (await getEntry('comum', 'pt/comum'))!.data.menu : undefined;
 const langProduto = (texto: string) => (nomesPt && [nomesPt.portal, nomesPt.saude_mental].includes(texto) ? 'pt-BR' : undefined);
 ---
-<a class:list={['faixa-topo', !hrefFaixa && 'pendente']} href={hrefFaixa}>
-  {destaqueSublinhado ? <u>{faixa.destaque}</u> : faixa.destaque} <span set:html={textoFaixa} />
-</a>
+{faixa && (
+  <a class:list={['faixa-topo', !hrefFaixa && 'pendente']} href={hrefFaixa}>
+    {destaqueSublinhado ? <u>{faixa.destaque}</u> : faixa.destaque} <span set:html={textoFaixa} />
+  </a>
+)}
 <header class="cabecalho">
   <div class="cabecalho__barra">
     <a class="cabecalho__logo" href={link(idioma, 'home')} aria-label={menu.inicio}>

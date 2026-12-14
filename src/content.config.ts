@@ -32,7 +32,7 @@ const comum = defineCollection({
   loader: pastaPorIdioma('comum'),
   schema: z.strictObject({
     nome_do_site: z.string(),
-    faixa_topo: z.strictObject({ destaque: z.string(), texto: z.string(), link: z.string().nullish() }),
+    faixa_topo: z.strictObject({ destaque: z.string(), texto: z.string(), link: z.string().nullish() }).optional(),
     menu: z.strictObject({
       solucoes: z.string(),
       portal: z.string(),

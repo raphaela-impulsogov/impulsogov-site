@@ -16,11 +16,8 @@
 
 nome_do_site: ImpulsoGov
 
-faixa_topo:
-  # Como no Figma em inglês, só o trecho entre [sublinhado] e [/sublinhado] aparece sublinhado.
-  destaque: Download
-  texto: "[sublinhado]the 2025 Annual Activity Report[/sublinhado] now and explore the real data and stories behind our impact on Brazil's public healthcare system"
-  link: pagina:transparencia#relatorios
+# Faixa do topo: retirada do site (decisão da Comunicação, 14/12/2026).
+# Para voltar, use o bloco "faixa_topo" (destaque, texto, link) — veja o histórico do arquivo.
 
 menu:
   solucoes: Solutions

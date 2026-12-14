@@ -13,10 +13,8 @@
 
 nome_do_site: ImpulsoGov
 
-faixa_topo:
-  destaque: Baixe agora
-  texto: o Relatório Anual de Atividades de 2025 e conheça os dados e histórias reais do nosso impacto no SUS
-  link: pagina:transparencia#relatorios
+# Faixa do topo: retirada do site (decisão da Comunicação, 14/12/2026).
+# Para voltar, use o bloco "faixa_topo" (destaque, texto, link) — veja o histórico do arquivo.
 
 menu:
   solucoes: Soluções
