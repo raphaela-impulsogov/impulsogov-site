@@ -15,7 +15,7 @@ seo:
 # 1. Abertura
 hero:
   titulo: Nenhuma vida invisível para o SUS
-  texto: Somos uma organização sem fins lucrativos de inovação em saúde pública. Usamos dados e tecnologia para ajudar municípios a fortalecer o cuidado na porta de entrada do SUS.
+  texto: Somos uma organização sem fins lucrativos que usa dados e tecnologia para que o cuidado do SUS alcance quem mais precisa.
   numeros:
     - { valor: "+430", legenda: municípios parceiros }
     - { valor: 4M, legenda: de pessoas alcançadas }
@@ -31,10 +31,8 @@ desafio:
     milhões
   numero_legenda: de pessoas dependem exclusivamente do SUS
   etiqueta: O DESAFIO
-  titulo: |-
-    O maior sistema de saúde pública do mundo ainda não chega a quem mais precisa,
-    no tempo certo.
-  texto: A ImpulsoGov desenvolve produtos digitais para identificar quem está com exames e consultas de prevenção em atraso e criar as condições para que as equipes de saúde cheguem até essas pessoas a tempo.
+  titulo: No maior sistema de saúde pública do mundo, o cuidado ainda chega tarde para muitas pessoas.
+  texto: Com ferramentas digitais e metodologias baseadas em evidências, apoiamos as equipes de saúde a agir antes que o problema se agrave.
 
 # 3. Transformamos dados em cuidado
 transformamos:
@@ -44,7 +42,7 @@ transformamos:
     titulo: |-
       O que muda
       no dia a dia
-    texto: Os dados mostram à equipe de saúde onde agir primeiro. Isso organiza a rotina, prioriza a busca ativa e amplia o cuidado sem sobrecarregar quem está na ponta.
+    texto: Os dados mostram à equipe onde agir primeiro. A rotina se organiza e o cuidado se amplia sem sobrecarregar quem está na ponta.
   destaques:
     - imagem: { arquivo: comum/home-atendimento-foto, descricao: "" }
       texto: 1 atendimento de prevenção a cada 10 min
@@ -57,16 +55,15 @@ transformamos:
     titulo: |-
       O que muda
       no SUS
-    texto: Presença em 430 municípios, em 25 estados. Mais de 4 milhões de pessoas acompanhadas com apoio das nossas ferramentas, com o investimento direcionado para onde o cuidado ainda não chegou.
+    texto: Estamos em mais de 430 municípios de 25 estados, com mais de 4 milhões de pessoas acompanhadas. O investimento vai para onde o cuidado ainda não chegou.
 
 # 4. Portal Impulso
 portal:
   marca: Portal Impulso
   titulo: |-
-    Conectado
-    para gerir,
-    identificar e agir.
-  texto: Nossas soluções digitais foram construídas para funcionar juntas. Cada uma resolve um problema específico do SUS, e todas se conectam no Portal Impulso.
+    Do dado à ação,
+    em um só lugar.
+  texto: Nossas soluções digitais funcionam juntas no Portal Impulso. Cada uma responde a um desafio específico do cuidado.
   botao: { texto: Saiba mais →, link: "https://portal.impulsogov.org/" }
   animacao:
     descricao: "Animação: tela do Portal Impulso com indicadores e listas nominais"
@@ -74,9 +71,10 @@ portal:
 # 5. Identifique. Apoie.
 apoie:
   titulo: |-
-    Identifique. Apoie.
-    Sem deixar ninguém  para trás.
-  texto: Busca nominal inteligente para que ninguém fique fora do radar. Identificamos quem precisa de cuidado antes que o problema se agrave.
+    Identifique e apoie,
+    sem deixar ninguém
+    para trás.
+  texto: Entregamos à equipe de saúde a lista de quem está sem acompanhamento, nome a nome, para que ninguém fique fora do radar.
   botao: { texto: Saiba mais →, link: "pagina:portal-impulso#cuidado-ativo" }
   animacao:
     descricao: "Animação: busca nominal com filtros por linha de cuidado"
@@ -86,7 +84,7 @@ mensagem:
   titulo: |-
     [verde]Uma mensagem
     no momento certo [/verde]pode salvar uma vida.
-  texto: Lembretes de exames e consultas em atraso, para a pessoa certa, no momento certo. Porque fortalecer o vínculo entre equipe de saúde e paciente começa por não deixar o cuidado cair no esquecimento.
+  texto: Enviamos lembretes pelo WhatsApp para quem está com exames e consultas em atraso. Fortalecer o vínculo entre equipe e paciente começa por não deixar o cuidado cair no esquecimento.
   botao: { texto: Saiba mais →, link: "pagina:portal-impulso#mensagem" }
   animacao:
     descricao: "Animação: mensagem de lembrete de exame enviada por WhatsApp"

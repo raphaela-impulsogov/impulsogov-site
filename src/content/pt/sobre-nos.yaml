@@ -12,8 +12,8 @@ seo:
 
 # 1. Abertura
 hero:
-  titulo: Transformamos dados em cuidado que ninguém esquece.
-  texto: "O Brasil tem o maior sistema público de saúde do mundo e registra, todos os dias, quem está sendo atendido e quem ficou de fora. O desafio, em muitos municípios, é fazer esse registro chegar à equipe a tempo de virar cuidado. É essa lacuna que nos move: partir de uma pergunta concreta, quem está sem cuidado agora e o que é possível fazer hoje para mudar isso?"
+  titulo: Existimos para que o SUS salve mais vidas.
+  texto: O SUS chega a milhões de pessoas, mas o cuidado nem sempre chega a tempo. Com dados, tecnologia e equipes de saúde preparadas, trabalhamos para que ninguém fique de fora.
   botoes:
     - { texto: Veja as vagas abertas →, link: "#vagas" }
     - { texto: Conheça nosso time →, link: "#time" }
@@ -21,16 +21,16 @@ hero:
 
 # 2. Nossa história (linha do tempo, em ordem de ano)
 historia:
-  titulo: De uma resposta à pandemia a parceira de soluções de prevenção de saúde em +430 municípios
+  titulo: Da resposta à pandemia a mais de 430 municípios apoiados
   anos:
-    - { ano: "2019", texto: Fundação da ImpulsoGov em São Paulo. }
-    - { ano: "2020", texto: Primeiros projetos de suporte à gestão pública durante a pandemia de Covid-19. }
-    - { ano: "2021", texto: Desenvolvimento das primeiras soluções digitais para Atenção Primária à saúde. }
-    - { ano: "2022", texto: Expansão para mais de 100 municípios parceiros. Início da parceria com o Conselho Nacional das Secretarias Municipais de Saúde. Seleção para programa de matchfunding do BNDES }
-    - { ano: "2023", texto: Mais de 200 municípios alcançados. Início da frente Saúde Mental por ImpulsoGov. }
-    - { ano: "2024", texto: "Mais de 330 municípios já alcançados. " }
-    - { ano: "2025", texto: "Mais de 410 municípios já apoiados. US$ 9,1 milhões em apoio filantrópico acumulado. Início da parceria com o Ministério da Saúde." }
-    - { ano: "2026", texto: "Lançamento do Portal Impulso, reunindo as soluções digitais." }
+    - { ano: "2019", texto: Fundação em São Paulo · Parceria com Aracaju }
+    - { ano: "2020", texto: Apoio à gestão pública na pandemia de Covid-19 }
+    - { ano: "2021", texto: Primeiras soluções digitais para a Atenção Primária · Início da frente de Saúde Mental }
+    - { ano: "2022", texto: Parceria com o Conasems · Matchfunding BNDES }
+    - { ano: "2023", texto: Parceria com Recife }
+    - { ano: "2024", texto: Início dos lembretes pelo WhatsApp }
+    - { ano: "2025", texto: "Parceria com o Ministério da Saúde · Parceria com Santos · R$ 45,7 mi em doações desde 2020" }
+    - { ano: "2026", texto: "Mais de 430 municípios apoiados · Lançamento do Portal Impulso" }
 
 # 3. Prêmios
 premios:
@@ -75,7 +75,7 @@ conselho:
       foto: { arquivo: comum/conselho-moises, descricao: "Moisés Nascimento" }
       linkedin: https://www.linkedin.com/in/monascimento/
     - nome: "Márcia Castro"
-      cargo: "Chefe do Departamento de Saúde Global e População da Escola de Saúde Publica de Harvard"
+      cargo: "Chefe do Departamento de Saúde Global e População da Escola de Saúde Pública de Harvard"
       foto: { arquivo: comum/conselho-marcia, descricao: "Márcia Castro" }
       linkedin: https://www.linkedin.com/in/marcia-castro-7b908016/
     - nome: "Paulo Chapchap"
@@ -86,77 +86,71 @@ conselho:
 # 6. Time
 time:
   etiqueta: NOSSO TIME
-  titulo: Um time que vem da saúde, da tecnologia e da gestão pública. E que escolheu o impacto social em saúde.
-  texto: "Multidisciplinar e remoto, trabalhando de todo Brasil e do mundo, o foco é único: fazer o cuidado chegar a quem mais precisa."
+  titulo: Saúde, tecnologia e gestão pública no mesmo time, pelo SUS.
+  texto: "Trabalhamos de forma remota, de todo o Brasil e do mundo, com um foco: fazer o cuidado chegar a quem mais precisa."
   linkedin_rotulo: LinkedIn de
   diretoria_titulo: Diretoria
   diretoria:
     - nome: "João Abreu"
-      cargo: "Co-fundador e Diretor Executivo da ImpulsoGov"
+      cargo: "Cofundador e diretor executivo"
       foto: { arquivo: comum/diretoria-joao, descricao: "João Abreu" }
       linkedin: https://www.linkedin.com/in/joao-moraes-abreu/
     - nome: "Isabel Opice"
-      cargo: "Co-fundadora e Diretora de Operações da ImpulsoGov"
+      cargo: "Cofundadora e diretora de operações"
       foto: { arquivo: comum/diretoria-isabel, descricao: "Isabel Opice" }
       linkedin: https://www.linkedin.com/in/isabel-opice-126b037a/
     - nome: "Victor Souza"
-      cargo: "Diretor de tecnologia da ImpulsoGov"
+      cargo: "Diretor de tecnologia"
       foto: { arquivo: comum/diretoria-victor, descricao: "Victor Souza" }
       linkedin: https://www.linkedin.com/in/vhbsouza/
     - nome: "Araceli Correa"
-      cargo: "Diretora de Produto da ImpulsoGov"
+      cargo: "Diretora de produto"
       foto: { arquivo: comum/diretoria-araceli, descricao: "Araceli Correa" }
       linkedin: https://www.linkedin.com/in/araceli-correa-perez/
   time_titulo: Nosso time
   membros:
-    - { nome: "Alexsandro Santos", cargo: "Data Engineering Lead", foto: comum/time/alexsandro-santos }
-    - { nome: "Ana Paula Araujo", cargo: "Gerente Sênior de Estratégia e Operações", foto: comum/time/ana-paula-araujo }
-    - { nome: "Ana Paula Sales", cargo: "Analista de Comunicação Pleno", foto: comum/time/ana-paula-sales }
-    - { nome: "Ari Cunha", cargo: "Software Engineer", foto: comum/time/ari-cunha }
-    - { nome: "Beatriz Patrício", cargo: "Coordenadora de Operações", foto: comum/time/beatriz-patricio }
-    - { nome: "Bruna Quintino", cargo: "Analista de Gestão Interna Pleno", foto: comum/time/bruna-quintino }
-    - { nome: "Carol Braga", cargo: "Analista de Operações Sênior", foto: comum/time/carol-braga }
-    - { nome: "Danilo Lopes", cargo: "Software Engineer", foto: comum/time/danilo-lopes }
-    - { nome: "Denise Magalhães", cargo: "Analista de Operações Pleno", foto: comum/time/denise-magalhaes }
-    - { nome: "Diego Silva", cargo: "Associate Business Analyst", foto: comum/time/diego-silva }
-    - { nome: "Elicelli Alves", cargo: "Analista de Operações Pleno", foto: comum/time/elicelli-alves }
-    - { nome: "Evelyn Bitencourt", cargo: "Gerente de Saúde Mental", foto: comum/time/evelyn-bitencourt }
-    - { nome: "Fabio Santos", cargo: "Gerente Sênior de Estratégias Complementares", foto: comum/time/fabio-santos }
-    - { nome: "Fernanda Soares", cargo: "Especialista em Saúde Pública I", foto: comum/time/fernanda-soares }
-    - { nome: "Gabriela Veiga", cargo: "Analista de Operações Pleno", foto: comum/time/gabriela-veiga }
-    - { nome: "Gabrielle Akemi", cargo: "Coordenadora de Pessoas e Cultura", foto: comum/time/gabrielle-akemi }
-    - { nome: "Gessika Cavalcante", cargo: "Analista de Operações Pleno", foto: comum/time/gessika-cavalcante }
-    - { nome: "Glória Ribeiro", cargo: "Coordenadora de Saúde Mental", foto: comum/time/gloria-ribeiro }
-    - { nome: "Helena Alves", cargo: "Technical Product Lead", foto: comum/time/helena-alves }
-    - { nome: "Iara Batista", cargo: "Analista de Gestão Interna Sênior", foto: comum/time/iara-batista }
-    - { nome: "Isabela dos Santos", cargo: "Product Manager Junior", foto: comum/time/isabela-dos-santos }
-    - { nome: "João Cavalcante", cargo: "Staff Data Scientist", foto: comum/time/joao-cavalcante }
-    - { nome: "João Nascimento", cargo: "Junior Software Engineer", foto: comum/time/joao-nascimento }
-    - { nome: "Juliana Ramalho", cargo: "Gerente de Relações Governamentais", foto: comum/time/juliana-ramalho }
-    - { nome: "Krislaine Varela", cargo: "Gerente Sênior de Comunicação Institucional", foto: comum/time/krislaine-varela }
-    - { nome: "Letícia Aparecida", cargo: "Analista de Pessoas e Cultura Pleno", foto: comum/time/leticia-aparecida }
-    - { nome: "Lorrayne Magalhães", cargo: "Tech Lead", foto: comum/time/lorrayne-magalhaes }
-    - { nome: "Lucas Sena", cargo: "Tech Lead", foto: comum/time/lucas-sena }
-    - { nome: "Ludmylla Reis", cargo: "Analista de Implementação Pleno", foto: comum/time/ludmylla-reis }
-    - { nome: "Lumi Shine", cargo: "Analista de Operações Pleno", foto: comum/time/lumi-shine }
-    - { nome: "Mairla Protazio", cargo: "Especialista de Saúde Mental I", foto: comum/time/mairla-protazio }
-    - { nome: "Mariana Macedo", cargo: "Associate Business Analyst", foto: comum/time/mariana-macedo }
-    - { nome: "Marília Mugnol", cargo: "Product Manager", foto: comum/time/marilia-mugnol }
-    - { nome: "Maurício Itagaki", cargo: "Senior Data Engineer", foto: comum/time/mauricio-itagaki }
-    - { nome: "Mayara Matos", cargo: "Coordenadora de Relações Institucionais", foto: comum/time/mayara-matos }
-    - { nome: "Murilo Celli", cargo: "Product Manager", foto: comum/time/murilo-celli }
-    - { nome: "Nathalia Ribeiro", cargo: "Especialista em Desenvolvimento Institucional", foto: comum/time/nathalia-ribeiro }
-    - { nome: "Nina Palermo", cargo: "Gerente Sênior de Relações Institucionais e Gestão Interna", foto: comum/time/nina-palermo }
-    - { nome: "Odemar Dal Pizzol", cargo: "Staff Cloud Engineer", foto: comum/time/odemar-dal-pizzol }
-    - { nome: "Pedro Carvalho", cargo: "Software Engineer", foto: comum/time/pedro-carvalho }
-    - { nome: "Rachel Bedatt", cargo: "Analista de Saúde Mental Pleno", foto: comum/time/rachel-bedatt }
-    - { nome: "Raphaela Ramos", cargo: "Coordenadora de Comunicação Institucional", foto: comum/time/raphaela-ramos }
-    - { nome: "Richard Roberts", cargo: "Senior Business Analyst", foto: comum/time/richard-roberts }
-    - { nome: "Roberta Thompson", cargo: "Junior Product Designer", foto: comum/time/roberta-thompson }
-    - { nome: "Samara Izidoro", cargo: "Analista de Comunicação Institucional Junior", foto: comum/time/samara-izidoro }
-    - { nome: "Tainá Santana", cargo: "Software Engineer", foto: comum/time/taina-santana }
-    - { nome: "Walter Damaceno", cargo: "Data Engineer", foto: comum/time/walter-damaceno }
-    - { nome: "Yan Cantuaria", cargo: "Gerente Sênior de Operações", foto: comum/time/yan-cantuaria }
+    - { nome: "Alexsandro Santos", cargo: "Data Engineering", foto: comum/time/alexsandro-santos }
+    - { nome: "Ana Paula Sales", cargo: "Comunicação", foto: comum/time/ana-paula-sales }
+    - { nome: "Ari Cunha", cargo: "Software Engineering", foto: comum/time/ari-cunha }
+    - { nome: "Beatriz Patrício", cargo: "Operações", foto: comum/time/beatriz-patricio }
+    - { nome: "Bruna Quintino", cargo: "Gestão Interna", foto: comum/time/bruna-quintino }
+    - { nome: "Carol Braga", cargo: "Operações", foto: comum/time/carol-braga }
+    - { nome: "Danilo Lopes", cargo: "Software Engineering", foto: comum/time/danilo-lopes }
+    - { nome: "Denise Magalhães", cargo: "Operações", foto: comum/time/denise-magalhaes }
+    - { nome: "Diego Silva", cargo: "Business Analytics", foto: comum/time/diego-silva }
+    - { nome: "Elicelli Alves", cargo: "Operações", foto: comum/time/elicelli-alves }
+    - { nome: "Fabio Santos", cargo: "Estratégias Complementares", foto: comum/time/fabio-santos }
+    - { nome: "Fernanda Soares", cargo: "Saúde", foto: comum/time/fernanda-soares }
+    - { nome: "Gabriela Veiga", cargo: "Operações", foto: comum/time/gabriela-veiga }
+    - { nome: "Gabrielle Akemi", cargo: "Pessoas e Cultura", foto: comum/time/gabrielle-akemi }
+    - { nome: "Gessika Cavalcante", cargo: "Operações", foto: comum/time/gessika-cavalcante }
+    - { nome: "Glória Ribeiro", cargo: "Saúde Mental", foto: comum/time/gloria-ribeiro }
+    - { nome: "Helena Alves", cargo: "Technical Product Management", foto: comum/time/helena-alves }
+    - { nome: "Iara Batista", cargo: "Gestão Interna", foto: comum/time/iara-batista }
+    - { nome: "Isabela dos Santos", cargo: "Product Management", foto: comum/time/isabela-dos-santos }
+    - { nome: "João Cavalcante", cargo: "Pesquisa & Impacto", foto: comum/time/joao-cavalcante }
+    - { nome: "João Nascimento", cargo: "Software Engineering", foto: comum/time/joao-nascimento }
+    - { nome: "Letícia Aparecida", cargo: "Pessoas e Cultura", foto: comum/time/leticia-aparecida }
+    - { nome: "Lorrayne Magalhães", cargo: "Software Engineering", foto: comum/time/lorrayne-magalhaes }
+    - { nome: "Lucas Sena", cargo: "Software Engineering", foto: comum/time/lucas-sena }
+    - { nome: "Ludmylla Reis", cargo: "Operações", foto: comum/time/ludmylla-reis }
+    - { nome: "Lumi Shine", cargo: "Saúde Mental", foto: comum/time/lumi-shine }
+    - { nome: "Mairla Protazio", cargo: "Saúde Mental", foto: comum/time/mairla-protazio }
+    - { nome: "Mariana Macedo", cargo: "Business Analytics", foto: comum/time/mariana-macedo }
+    - { nome: "Maurício Itagaki", cargo: "Data Engineering", foto: comum/time/mauricio-itagaki }
+    - { nome: "Mayara Matos", cargo: "Relações Institucionais", foto: comum/time/mayara-matos }
+    - { nome: "Murilo Celli", cargo: "Product Management", foto: comum/time/murilo-celli }
+    - { nome: "Nathalia Ribeiro", cargo: "Desenvolvimento Institucional", foto: comum/time/nathalia-ribeiro }
+    - { nome: "Nina Palermo", cargo: "Relações Institucionais e Gestão Interna", foto: comum/time/nina-palermo }
+    - { nome: "Odemar Dal Pizzol", cargo: "Platform & Security Engineering", foto: comum/time/odemar-dal-pizzol }
+    - { nome: "Pedro Carvalho", cargo: "Software Engineering", foto: comum/time/pedro-carvalho }
+    - { nome: "Rachel Bedatt", cargo: "Saúde Mental", foto: comum/time/rachel-bedatt }
+    - { nome: "Raphaela Ramos", cargo: "Comunicação Institucional", foto: comum/time/raphaela-ramos }
+    - { nome: "Richard Roberts", cargo: "Business Analytics", foto: comum/time/richard-roberts }
+    - { nome: "Samara Izidoro", cargo: "Comunicação Institucional", foto: comum/time/samara-izidoro }
+    - { nome: "Tainá Santana", cargo: "Software Engineering", foto: comum/time/taina-santana }
+    - { nome: "Walter Damaceno", cargo: "Data Engineering", foto: comum/time/walter-damaceno }
+    - { nome: "Yan Cantuaria", cargo: "Operações", foto: comum/time/yan-cantuaria }
 
 # 7. Vagas
 vagas:

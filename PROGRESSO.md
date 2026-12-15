@@ -49,7 +49,8 @@ Branch: `astro` · Versão antiga (HTML) continua intacta no `main`.
 
 ## Falta
 - [ ] Logos dos novos financiadores, se a Comunicação decidir incluir (e autorização da OpenAI Foundation).
-- [ ] Textos revisados de Início, Sobre nós, Apoie e Transparência (Comunicação está revisando).
+- [ ] Fotos das 9 pessoas novas do time (Mauricio Pantoja, Pedro Henrique, João Guilherme, Diana Carvalho, Natacha Ribeiro, Ravallany Soares, Leidiane Alves, Maria Luiza, Mary Matsumura): entram quando as fotos chegarem.
+- [ ] Inglês de Início, Sobre nós, Apoie e Transparência: ainda com os textos antigos (aguardando decisão sobre a tradução dos textos revisados de 15/12).
 - [ ] Para o time de tecnologia: a página "não encontrada" em inglês (`/en/404`) precisa de uma regra na hospedagem para aparecer em endereços `/en/...` inexistentes (sem ela, a Vercel mostra a 404 em português). Não configuramos a Vercel, por regra.
 
 ## Decisões tomadas
@@ -81,6 +82,8 @@ Branch: `astro` · Versão antiga (HTML) continua intacta no `main`.
 | 08/12 | Rodapé sem "Termos de Uso" e "Política de Privacidade" por enquanto (o site não coleta dados: sem formulários, cookies ou estatísticas). Se um dia entrar estatística de visitas, formulário ou newsletter, a Política de Privacidade passa a ser necessária (LGPD) | Decisão da Comunicação |
 | 08/12 | Foto nova do card "Seja um município parceiro" usada como enviada (camisa rosa; no Figma a camisa aparece clara) | Decisão da Comunicação |
 | 15/12 | Relatório Anual 2024 em inglês (versão comprimida, 3 MB) no site. Transparência sem pendências | Enviado pela Comunicação |
+| 15/12 | Textos revisados pós-diretoria (português) em Início, Sobre nós, Apoie e Transparência, conforme a tabela da Comunicação (H1–H14, S1–S10, T1–T8, A1–A6, TR1–TR3). "+430" (H2) e "Relatório Anual 2025" (TR3) já estavam assim. "a população" (H12) e os textos do mockup do Portal (H15) fazem parte das animações (vídeo), não do código: não alterados. O bloco "Faça parte do impulso" é o mesmo em todas as páginas, então o texto e o botão novos ("Apoie nosso trabalho →") aparecem também em Portal Impulso e Saúde Mental. Novas quebras de linha: "Do dado à ação, / em um só lugar." e "Identifique e apoie, / sem deixar ninguém / para trás." | Pedido da Comunicação |
+| 15/12 | Time (Sobre nós): lista do documento "ImpulsoGov - Equipe" da Comunicação. Saíram Ana Paula Araujo, Evelyn Bitencourt, Juliana Ramalho, Krislaine Varela, Marília Mugnol e Roberta Thompson (português e inglês). Em português, abaixo do nome aparece a área (ex.: "Operações"), como no documento. Nomes mantidos como estavam no site (o documento traz alguns nomes completos, ex.: "Ari Cunha Freire"). Pessoas novas sem foto ficam de fora até as fotos chegarem | Pedido da Comunicação |
 | 15/12 | Animação "Portal" da Home (PT): corrigido "Dasboard" → "Dashboard" no vídeo e na capa. O arquivo enviado estava em 1x (1170 px); a correção foi feita sobre a versão 2x, usando a palavra certa da animação em inglês | Pedido da Comunicação |
 | 14/12 | Logos: BNDES e IDIS saem de "parceiros atuais" (Início e Apoie, PT e EN) e ficam só em "Quem já apoiou" (Transparência). Instituto Betty e Jacob Lafer continua nos atuais: no CRM de RI está como "Atual / Em renovação". Novos financiadores ainda sem logo no site: OpenAI Foundation (aguarda autorização de uso do logo), VélezReyes+, Instituto Beja, Família Impacta, UBS Optimus Foundation, Tan Sallus | Decisão da Comunicação; status conferido no Notion de RI |
 | 14/12 | Faixa do topo ("Baixe agora o Relatório Anual…") retirada do site, em português e inglês: "não vamos ter ela no novo site". O código continua pronto caso volte (bloco `faixa_topo` em `comum.yaml`) | Decisão da Comunicação |

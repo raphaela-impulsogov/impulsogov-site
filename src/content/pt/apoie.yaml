@@ -14,7 +14,7 @@ hero:
     "Por favor,
     não parem.
     Isso salva vidas."
-  texto: Sem sintomas. Sem urgência aparente. Mas uma mensagem a levou a identificar o diagnóstico a tempo. Conheça a história de Lídia e veja o impacto que sua doação pode tornar possível.
+  texto: Lídia não tinha nenhum sintoma. Uma mensagem a lembrou do exame preventivo, e o diagnóstico veio a tempo. Veja o que sua doação torna possível.
   video_capa: { arquivo: comum/apoie-hero-lidia, descricao: Assistir ao vídeo com a história de Lídia }
   # Endereço do vídeo da Lídia (ex.: https://www.youtube.com/watch?v=...). Vazio = pendente.
   video_link: https://youtu.be/MqifuDyQZ4E
@@ -27,15 +27,15 @@ numeros:
     Evitar milhares
     de mortes por ano é possível.
   textos:
-    - Desde 2020, recebemos mais de R$45,7 milhões em apoio filantrópico e fortalecemos o SUS em +430 municípios, onde vivem 17 milhões de pessoas que dependem exclusivamente dele.
-    - Com seu apoio, esse cuidado pode chegar **ainda mais longe.**
+    - Desde 2020, recebemos mais de R$ 45,7 milhões em apoio filantrópico e chegamos a mais de 430 municípios. Neles vivem 17 milhões de pessoas que dependem exclusivamente do SUS.
+    - Com seu apoio, esse cuidado pode ir **ainda mais longe.**
   botao: { texto: Doe agora →, link: "#doacao" }
 
 # 3. Seja um apoiador
 seja_apoiador:
-  titulo: Fazer o cuidado chegar onde mais precisa, no tempo certo.
-  texto: Graças a doações de fundações filantrópicas, empresas privadas, pessoas físicas e recursos públicos, seguimos expandindo nossa atuação, levando soluções inovadoras, escaláveis e centradas em salvar vidas.
-  botao: { texto: Seja um apoiador →, link: "mailto:contato@impulsogov.org" }
+  titulo: Fazer o cuidado chegar onde mais precisa.
+  texto: Graças a doações de fundações filantrópicas, empresas e pessoas físicas, além de recursos públicos, seguimos ampliando nossa atuação e nosso impacto no SUS.
+  botao: { texto: Apoie nosso trabalho →, link: "mailto:contato@impulsogov.org" }
   # Faixa de imagens: 3 fotos recortadas, da esquerda para a direita (formas e símbolo entre elas são fixos)
   fotos:
     - { arquivo: comum/apoie-faixa-foto-1, descricao: "" }

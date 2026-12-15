@@ -20,6 +20,8 @@ const coresAnos = ['azul-claro', 'laranja', 'verde', 'azul', 'laranja', 'azul-cl
 const largurasAnos = [265, 250, 354, 379, 335, 251, 382, 244];
 // Na versão em inglês, o nome "Saúde Mental" é marcado como português (para leitores de tela pronunciarem certo)
 const marcarPortugues = (t: string) => idioma === 'en' ? formatar(t).replace(/Saúde Mental/g, '<span lang="pt-BR">Saúde Mental</span>') : formatar(t);
+/* Linha do tempo: o "·" fica grudado na palavra anterior e "Covid-19" não quebra no hífen. */
+const semQuebraRuim = (s: string) => s.replace(/ · /g, '\u00a0· ').replace(/(\p{L})-(\d)/gu, '$1\u2011$2');
 const anos = d.historia.anos.map((a, i) => ({ ...a, cor: coresAnos[i], largura: largurasAnos[i] }));
 // Prêmios: posição de cada círculo (x, y) e largura do logo dentro dele, como no Figma (desktop)
 const posPremios = [
@@ -65,7 +67,7 @@ const valores = [
         <Image src={imagem('comum/simbolo-azul-escuro')} alt="" />
       </div>
       <ol class="anos">
-        {anos.map((a, i) => <li class={`ano ano--${i + 1}`} style={`--largura: ${a.largura}px; --cor-ano: var(--cor-${a.cor})`}><strong class={`destaque-${a.cor}`}>{a.ano}</strong><p set:html={marcarPortugues(a.texto)} /></li>)}
+        {anos.map((a, i) => <li class={`ano ano--${i + 1}`} style={`--largura: ${a.largura}px; --cor-ano: var(--cor-${a.cor})`}><strong class={`destaque-${a.cor}`}>{a.ano}</strong><p set:html={marcarPortugues(semQuebraRuim(a.texto))} /></li>)}
         <li class="anos__linha" aria-hidden="true"><Image src={imagem('comum/linha-do-tempo')} alt="" /></li>
       </ol>
     </div>

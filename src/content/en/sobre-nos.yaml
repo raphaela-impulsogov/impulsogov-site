@@ -112,7 +112,6 @@ time:
   time_titulo: Our team
   membros:
     - { nome: "Alexsandro Santos", cargo: "Data Engineering Lead", foto: comum/time/alexsandro-santos }
-    - { nome: "Ana Paula Araujo", cargo: "Senior Strategy and Operations Manager", foto: comum/time/ana-paula-araujo }
     - { nome: "Ana Paula Sales", cargo: "Communications Analyst II", foto: comum/time/ana-paula-sales }
     - { nome: "Ari Cunha", cargo: "Software Engineer", foto: comum/time/ari-cunha }
     - { nome: "Beatriz Patrício", cargo: "Operations Coordinator", foto: comum/time/beatriz-patricio }
@@ -122,7 +121,6 @@ time:
     - { nome: "Denise Magalhães", cargo: "Operations Analyst II", foto: comum/time/denise-magalhaes }
     - { nome: "Diego Silva", cargo: "Associate Business Analyst", foto: comum/time/diego-silva }
     - { nome: "Elicelli Alves", cargo: "Operations Analyst II", foto: comum/time/elicelli-alves }
-    - { nome: "Evelyn Bitencourt", cargo: "Mental Health Manager", foto: comum/time/evelyn-bitencourt }
     - { nome: "Fabio Santos", cargo: "Senior Complementary Strategies Manager", foto: comum/time/fabio-santos }
     - { nome: "Fernanda Soares", cargo: "Public Health Specialist I", foto: comum/time/fernanda-soares }
     - { nome: "Gabriela Veiga", cargo: "Operations Analyst II", foto: comum/time/gabriela-veiga }
@@ -134,8 +132,6 @@ time:
     - { nome: "Isabela dos Santos", cargo: "Junior Product Manager", foto: comum/time/isabela-dos-santos }
     - { nome: "João Cavalcante", cargo: "Staff Data Scientist", foto: comum/time/joao-cavalcante }
     - { nome: "João Nascimento", cargo: "Junior Software Engineer", foto: comum/time/joao-nascimento }
-    - { nome: "Juliana Ramalho", cargo: "Government Relations Manager", foto: comum/time/juliana-ramalho }
-    - { nome: "Krislaine Varela", cargo: "Senior Institutional Communications Manager", foto: comum/time/krislaine-varela }
     - { nome: "Letícia Aparecida", cargo: "People and Culture Analyst II", foto: comum/time/leticia-aparecida }
     - { nome: "Lorrayne Magalhães", cargo: "Tech Lead", foto: comum/time/lorrayne-magalhaes }
     - { nome: "Lucas Sena", cargo: "Tech Lead", foto: comum/time/lucas-sena }
@@ -143,7 +139,6 @@ time:
     - { nome: "Lumi Shine", cargo: "Operations Analyst II", foto: comum/time/lumi-shine }
     - { nome: "Mairla Protazio", cargo: "Mental Health Specialist I", foto: comum/time/mairla-protazio }
     - { nome: "Mariana Macedo", cargo: "Associate Business Analyst", foto: comum/time/mariana-macedo }
-    - { nome: "Marília Mugnol", cargo: "Product Manager", foto: comum/time/marilia-mugnol }
     - { nome: "Maurício Itagaki", cargo: "Senior Data Engineer", foto: comum/time/mauricio-itagaki }
     - { nome: "Mayara Matos", cargo: "Institutional Relations Coordinator", foto: comum/time/mayara-matos }
     - { nome: "Murilo Celli", cargo: "Product Manager", foto: comum/time/murilo-celli }
@@ -154,7 +149,6 @@ time:
     - { nome: "Rachel Bedatt", cargo: "Mental Health Analyst II", foto: comum/time/rachel-bedatt }
     - { nome: "Raphaela Ramos", cargo: "Institutional Communications Coordinator", foto: comum/time/raphaela-ramos }
     - { nome: "Richard Roberts", cargo: "Senior Business Analyst", foto: comum/time/richard-roberts }
-    - { nome: "Roberta Thompson", cargo: "Junior Product Designer", foto: comum/time/roberta-thompson }
     - { nome: "Samara Izidoro", cargo: "Junior Institutional Communications Analyst", foto: comum/time/samara-izidoro }
     - { nome: "Tainá Santana", cargo: "Software Engineer", foto: comum/time/taina-santana }
     - { nome: "Walter Damaceno", cargo: "Data Engineer", foto: comum/time/walter-damaceno }
