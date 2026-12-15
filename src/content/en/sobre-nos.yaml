@@ -19,7 +19,7 @@ hero:
   botoes:
     - { texto: See open positions →, link: "#vagas" }
     - { texto: Meet our team →, link: "#time" }
-  imagem: { arquivo: comum/sobre-hero, descricao: "A man and a child sitting side by side, smiling" } # TRADUÇÃO PROVISÓRIA
+  imagem: { arquivo: comum/sobre-hero, descricao: "A health worker and an older woman hugging, sitting side by side" } # TRADUÇÃO PROVISÓRIA
 
 # 2. Nossa história (linha do tempo, em ordem de ano)
 historia:
