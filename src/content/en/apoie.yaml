@@ -117,7 +117,7 @@ doacao:
     - { valor: R$ 570, texto: "help Brazil's public healthcare system monitor 1,000 people with chronic illness for a year" }
   valor_pendente: R$ XX
   pix:
-    instrucao: Scan with your bank's app
+    instrucao: Scan with your bank's app*
     ou: "or "
     botao: Copy Pix code
     copiado: Pix code copied! # TRADUÇÃO PROVISÓRIA (não está no Figma)
@@ -126,5 +126,8 @@ doacao:
       Pix QR code
       (awaiting the code)
     qr_descricao: Pix QR code for donations to ImpulsoGov # TRADUÇÃO PROVISÓRIA (não está no Figma)
+    # PROPOSTA (15/12, aguardando aprovação da Comunicação): aviso de que o Pix só funciona com conta bancária no Brasil
+    nota: "*Pix is Brazil's instant payment system and only works with Brazilian bank accounts. To donate from abroad, write to us at"
+    nota_email: contato@impulsogov.org
     # ATENÇÃO: o código Pix só muda com pedido explícito, conferido com a diretoria.
     codigo: "00020126360014br.gov.bcb.pix0114370963670001605204000053039865802BR5910IMPULSOGOV6009SAO PAULO62140510DOACAOSITE6304FF5B"

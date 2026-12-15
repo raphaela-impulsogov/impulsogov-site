@@ -262,6 +262,10 @@ const apoie = defineCollection({
         sem_codigo: z.string(),
         qr_pendente: z.string(),
         qr_descricao: z.string(),
+        /* Nota pequena embaixo do botão (opcional). Ex.: aviso de que o Pix só funciona com conta no Brasil. */
+        nota: z.string().nullish(),
+        /* E-mail que aparece como link no fim da nota (opcional). */
+        nota_email: z.string().nullish(),
         /* Código Pix "copia e cola". Só muda com pedido explícito, conferido com a diretoria. */
         codigo: z.string().nullish(),
       }),

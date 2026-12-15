@@ -162,7 +162,10 @@ const tamanhoLogo = (arquivo: string) => LOGOS[arquivo.split('/').pop()!.replace
           <span>{pix.botao}</span>
           <svg viewBox="0 0 26 26" aria-hidden="true"><rect x="1.25" y="1.25" width="16.5" height="16.5" rx="3"></rect><rect class="frente" x="8.25" y="8.25" width="16.5" height="16.5" rx="3"></rect></svg>
         </button>
-        <p class="pix__aviso" role="status" data-aviso-pix></p>
+        <p class:list={['pix__aviso', { 'pix__aviso--fluxo': pix.nota }]} role="status" data-aviso-pix></p>
+        {pix.nota && (
+          <p class="pix__nota"><span set:html={formatar(pix.nota)} />{pix.nota_email && <> <a href={`mailto:${pix.nota_email}`}>{pix.nota_email}</a>.</>}</p>
+        )}
       </div>
     </div>
   </section>
@@ -316,7 +319,11 @@ const tamanhoLogo = (arquivo: string) => LOGOS[arquivo.split('/').pop()!.replace
   .botao-pix rect { fill: none; stroke: currentColor; stroke-width: 2.5; }
   .botao-pix rect.frente { fill: var(--cor-laranja); transition: fill var(--tempo-transicao); }
   .botao-pix:hover rect.frente { fill: var(--cor-azul-escuro); }
-  .pix .pix__aviso { position: absolute; left: 16px; right: 16px; bottom: 10px; font-size: var(--tamanho-pequeno); font-weight: var(--peso-normal); line-height: 1.2; }
+  .pix .pix__aviso { position: absolute; left: 16px; right: 16px; bottom: 10px; font-size: var(--tamanho-pequeno); font-weight: var(--peso-normal); line-height: 1.2; overflow-wrap: anywhere; }
+  /* Com nota: o aviso "copiado" fica logo abaixo do botão, e a nota embaixo dele */
+  .pix .pix__aviso--fluxo { position: static; min-height: 1.2em; margin-top: 10px; }
+  .pix .pix__nota { margin-top: 6px; font-size: var(--tamanho-pequeno); font-weight: var(--peso-normal); line-height: 1.4; }
+  .pix__nota a { color: inherit; text-decoration: underline; }
 
   @media (max-width: 1199px) {
     .hero { min-height: 0; padding-bottom: 60px; }
