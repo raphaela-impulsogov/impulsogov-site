@@ -63,15 +63,15 @@ conselho:
     e saúde pública.
   pessoas:
     - nome: "Giovanni Salum"
-      cargo: "Diretor Sênior de Programas Globais do Child Mind Institute"
+      cargo: "Diretor sênior de programas globais do Child Mind Institute"
       foto: { arquivo: comum/conselho-giovanni, descricao: "Giovanni Salum" }
       linkedin: https://www.linkedin.com/in/giovanni-salum-45b53421/
     - nome: "Luana Araújo"
-      cargo: "Gerente de Tecnologias Avançadas para Equidade em Saúde no Hospital Israelita Albert Einstein"
+      cargo: "Gerente de tecnologias avançadas para equidade em saúde no Hospital Israelita Albert Einstein"
       foto: { arquivo: comum/conselho-luana, descricao: "Luana Araújo" }
       linkedin: https://www.linkedin.com/in/drluanaaraujo/
     - nome: "Moisés Nascimento"
-      cargo: "Fundador da Stealth Startup e Conselheiro do Insper e da ImpulsoGov"
+      cargo: "Fundador da Stealth Startup e conselheiro do Insper e da ImpulsoGov"
       foto: { arquivo: comum/conselho-moises, descricao: "Moisés Nascimento" }
       linkedin: https://www.linkedin.com/in/monascimento/
     - nome: "Márcia Castro"
