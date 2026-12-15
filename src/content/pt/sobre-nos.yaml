@@ -12,12 +12,12 @@ seo:
 
 # 1. Abertura
 hero:
-  titulo: Existimos para que o SUS salve mais vidas.
+  titulo: Existimos para que o SUS salve mais vidas
   texto: O SUS chega a milhões de pessoas, mas o cuidado nem sempre chega a tempo. Com dados, tecnologia e equipes de saúde preparadas, trabalhamos para que ninguém fique de fora.
   botoes:
     - { texto: Veja as vagas abertas →, link: "#vagas" }
     - { texto: Conheça nosso time →, link: "#time" }
-  imagem: { arquivo: comum/sobre-hero, descricao: "Mulher e menina abraçadas, sorrindo" } # descrição provisória
+  imagem: { arquivo: comum/sobre-hero, descricao: "Homem e criança sentados lado a lado, sorrindo" } # descrição provisória
 
 # 2. Nossa história (linha do tempo, em ordem de ano)
 historia:
@@ -60,7 +60,7 @@ conselho:
   etiqueta: NOSSO CONSELHO
   titulo: |-
     Um conselho que conecta experiência, inovação
-    e saúde pública.
+    e saúde pública
   pessoas:
     - nome: "Giovanni Salum"
       cargo: "Diretor sênior de programas globais do Child Mind Institute"
@@ -86,7 +86,7 @@ conselho:
 # 6. Time
 time:
   etiqueta: NOSSO TIME
-  titulo: Saúde, tecnologia e gestão pública no mesmo time, pelo SUS.
+  titulo: Saúde, tecnologia e gestão pública no mesmo time, pelo SUS
   texto: "Trabalhamos de forma remota, de todo o Brasil e do mundo, com um foco: fazer o cuidado chegar a quem mais precisa."
   linkedin_rotulo: LinkedIn de
   diretoria_titulo: Diretoria
@@ -154,7 +154,7 @@ time:
 
 # 7. Vagas
 vagas:
-  titulo: O que nos conecta é o impacto que buscamos gerar.
+  titulo: O que nos conecta é o impacto que buscamos gerar
   texto: Buscamos pessoas que combinam competência técnica com compromisso real em salvar vidas.
   botao: { texto: Veja as vagas abertas →, link: "https://impulsogov.inhire.app/vagas/" }
   imagem: { arquivo: comum/sobre-vagas, descricao: Time da ImpulsoGov reunido }

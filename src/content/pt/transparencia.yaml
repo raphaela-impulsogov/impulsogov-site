@@ -13,7 +13,7 @@ seo:
 hero:
   titulo: |-
     Rigor e transparência
-    são parte do que entregamos.
+    são parte do que entregamos
   texto: Como uma organização sem fins lucrativos, a ImpulsoGov é financiada por recursos filantrópicos, públicos e privados. Medimos, reportamos e revisamos nossa atuação com base em evidências.
   # Colagem: foto de cima à esquerda e foto de baixo à direita (círculo e forma são fixos)
   fotos:
@@ -22,7 +22,7 @@ hero:
 
 # 2. Relatórios anuais
 relatorios:
-  titulo: Publicamos o que aprendemos e o que fizemos com os recursos recebidos.
+  titulo: Publicamos o que aprendemos e o que fizemos com os recursos recebidos
   texto: |-
     Nossos relatórios anuais de atividades estão disponíveis em português
     e inglês. Cada um deles detalha projetos, resultados e aprendizados.
@@ -93,7 +93,7 @@ documentos:
 # 4. Quem já apoiou
 apoiadores:
   etiqueta: Quem já apoiou nosso trabalho
-  titulo: Transparência também significa reconhecer quem tornou tudo isso possível.
+  titulo: Transparência também significa reconhecer quem tornou tudo isso possível
   logos:
     - { arquivo: comum/logos/mulago, descricao: "Mulago" }
     - { arquivo: comum/logos/astrazeneca, descricao: "AstraZeneca" }

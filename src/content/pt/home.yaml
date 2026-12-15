@@ -31,12 +31,12 @@ desafio:
     milhões
   numero_legenda: de pessoas dependem exclusivamente do SUS
   etiqueta: O DESAFIO
-  titulo: No maior sistema de saúde pública do mundo, o cuidado ainda chega tarde para muitas pessoas.
+  titulo: No maior sistema de saúde pública do mundo, o cuidado ainda chega tarde para muitas pessoas
   texto: Com ferramentas digitais e metodologias baseadas em evidências, apoiamos as equipes de saúde a agir antes que o problema se agrave.
 
 # 3. Transformamos dados em cuidado
 transformamos:
-  titulo: Transformamos dados em cuidado que ninguém esquece.
+  titulo: Transformamos dados em cuidado que ninguém esquece
   gestores:
     etiqueta: para gestores e municípios
     titulo: |-
@@ -62,7 +62,7 @@ portal:
   marca: Portal Impulso
   titulo: |-
     Do dado à ação,
-    em um só lugar.
+    em um só lugar
   texto: Nossas soluções digitais funcionam juntas no Portal Impulso. Cada uma responde a um desafio específico do cuidado.
   botao: { texto: Saiba mais →, link: "https://portal.impulsogov.org/" }
   animacao:
@@ -73,7 +73,7 @@ apoie:
   titulo: |-
     Identifique e apoie,
     sem deixar ninguém
-    para trás.
+    para trás
   texto: Entregamos à equipe de saúde a lista de quem está sem acompanhamento, nome a nome, para que ninguém fique fora do radar.
   botao: { texto: Saiba mais →, link: "pagina:portal-impulso#cuidado-ativo" }
   animacao:
@@ -83,7 +83,7 @@ apoie:
 mensagem:
   titulo: |-
     [verde]Uma mensagem
-    no momento certo [/verde]pode salvar uma vida.
+    no momento certo [/verde]pode salvar uma vida
   texto: Enviamos lembretes pelo WhatsApp para quem está com exames e consultas em atraso. Fortalecer o vínculo entre equipe e paciente começa por não deixar o cuidado cair no esquecimento.
   botao: { texto: Saiba mais →, link: "pagina:portal-impulso#mensagem" }
   animacao:
@@ -93,7 +93,7 @@ mensagem:
 saude_mental:
   imagem: { arquivo: comum/home-saude-mental-fundo, descricao: Profissional de saúde abraça uma paciente }
   etiqueta: Saúde mental na atenção primária
-  titulo: Qualificando o cuidado.
+  titulo: Qualificando o cuidado
   texto: Apoiamos municípios a integrarem o cuidado psicossocial à rotina das equipes de saúde, com metodologia, dados e suporte técnico. O serviço é do município. A ImpulsoGov ajuda a fazer acontecer.
   botao: { texto: Saiba mais →, link: "pagina:saude-mental" }
   citacao: '"É muito bom ter a capacidade de fazer uma escuta qualificada para que a pessoa tenha uma melhoria na qualidade de vida" '
@@ -106,7 +106,7 @@ saude_mental:
 parceiros:
   titulo: |-
     A transformação do SUS
-    não acontece sozinha.
+    não acontece sozinha
   botao: { texto: Conheça nossos parceiros →, link: "pagina:apoie" }
   logos:
     - { arquivo: comum/logos/mulago, descricao: Mulago }
@@ -126,6 +126,6 @@ transparencia:
   titulo: |-
     Rigor, transparência
     e compromisso com
-    o impacto real.
+    o impacto real
   botao: { texto: Acesse nossos relatórios de impacto →, link: "pagina:transparencia" }
   imagem: { arquivo: comum/home-transparencia-foto, descricao: "" }

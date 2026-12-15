@@ -41,7 +41,8 @@ acessibilidade:
   nova_aba: (abre em nova aba) # só para leitores de tela (não está no Figma)
 
 rodape:
-  sobre: A ImpulsoGov é uma organização sem fins lucrativos de inovação em saúde pública. Desenvolvemos soluções tecnológicas baseadas em dados e estratégias de implementação para ampliar o acesso ao cuidado no SUS.
+  # Descrição da ImpulsoGov: 1ª frase do "Sobre a ImpulsoGov" do release de 11/12/2026 (Comunicação)
+  sobre: A ImpulsoGov é uma organização brasileira sem fins lucrativos que usa dados e tecnologia para fortalecer a saúde pública.
   colunas:
     - titulo: Soluções
       itens:
@@ -71,7 +72,7 @@ rodape:
     - { nome: YouTube, icone: youtube, link: "https://www.youtube.com/@impulsogov" }
     - { nome: LinkedIn, icone: linkedin, link: "https://www.linkedin.com/company/impulsogov/" }
     - { nome: Instagram, icone: instagram, link: "https://www.instagram.com/impulsogov/" }
-  frase: Do dado ao cuidado, no tempo certo.
+  frase: Do dado ao cuidado, no tempo certo
   # Selos: descrições (para leitores de tela) provisórias, não estão no Figma. Posição de cada selo: Rodape.astro.
   selos:
     - { arquivo: comum/selo-doebem, descricao: "Selo doebem" }
@@ -89,10 +90,10 @@ rodape:
 cta_final:
   titulo_destaque: |-
     Faça parte
-    do impulso.
+    do impulso
   titulo: |-
     Cada um
-    do seu jeito.
+    do seu jeito
   texto: Se você é gestor de saúde, leve nossas soluções para o seu município. Se quer investir em um SUS mais forte, apoie nosso trabalho.
   municipio:
     texto: Seja um município parceiro →

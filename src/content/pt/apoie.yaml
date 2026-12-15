@@ -25,7 +25,7 @@ numeros:
   imagem: { arquivo: comum/apoie-sessao2-fundo, descricao: Profissional de saúde mede a pressão de uma paciente }
   titulo: |-
     Evitar milhares
-    de mortes por ano é possível.
+    de mortes por ano é possível
   textos:
     - Desde 2020, recebemos mais de R$ 45,7 milhões em apoio filantrópico e chegamos a mais de 430 municípios. Neles vivem 17 milhões de pessoas que dependem exclusivamente do SUS.
     - Com seu apoio, esse cuidado pode ir **ainda mais longe.**
@@ -33,7 +33,7 @@ numeros:
 
 # 3. Seja um apoiador
 seja_apoiador:
-  titulo: Fazer o cuidado chegar onde mais precisa.
+  titulo: Fazer o cuidado chegar onde mais precisa
   texto: Graças a doações de fundações filantrópicas, empresas e pessoas físicas, além de recursos públicos, seguimos ampliando nossa atuação e nosso impacto no SUS.
   botao: { texto: Apoie nosso trabalho →, link: "mailto:contato@impulsogov.org" }
   # Faixa de imagens: 3 fotos recortadas, da esquerda para a direita (formas e símbolo entre elas são fixos)
@@ -103,7 +103,7 @@ parceria:
   titulo: |-
     Dados podem salvar
     vidas. Seu apoio torna
-    isso possível.
+    isso possível
   texto: Como organização sem fins lucrativos, a ImpulsoGov busca parceiros cujos valores e expertise estejam alinhados com nossa abordagem de impacto sistêmico e sustentável.
   botao: { texto: Seja nosso parceiro →, link: "mailto:contato@impulsogov.org" }
 
@@ -112,7 +112,7 @@ doacao:
   titulo: |-
     Faça sua **doação **
     e ajude a fortalecer
-    o Sistema Único de Saúde.
+    o Sistema Único de Saúde
   # "valor" vazio = pendente (amarelo)
   valores:
     - { valor: R$ 763, texto: contribuir para um ano de vida saudável a mais na população atendida pelo SUS }
