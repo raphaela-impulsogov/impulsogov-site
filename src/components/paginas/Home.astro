@@ -394,6 +394,8 @@ const estiloLogo = (arquivo: string) => {
     .hero h1:lang(en) { line-height: 1.037; }
     .numero { min-height: 0; }
     .desafio__grade, .grade-2x2, .transparencia { grid-template-columns: 1fr; }
+    /* Uma coluna: intercala explicação e dado (gestores → 1 prevenção a cada 10 min → SUS → 1 vida salva por dia) */
+    .grade-2x2 > :nth-child(3) { order: 1; }
     .desafio { margin-top: 0; padding: var(--espaco-secao) 0; min-height: 0; }
     .desafio__grade { padding-left: var(--margem-lateral); row-gap: 40px; }
     .desafio__texto, .desafio__texto:lang(en) { padding-top: 0; }
