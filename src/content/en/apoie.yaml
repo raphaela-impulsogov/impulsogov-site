@@ -104,7 +104,7 @@ parceria:
   imagem: { arquivo: comum/apoie-sessao6-fundo, descricao: A woman in her home kitchen } # TRADUÇÃO PROVISÓRIA (não está no Figma)
   titulo: Data can save lives. Your support makes it possible.
   texto: As a nonprofit, ImpulsoGov looks for partners whose values and expertise align with our approach to systemic, sustainable impact.
-  botao: { texto: Become our partner →, link: "mailto:contato@impulsogov.org" }
+  botao: { texto: Support our work →, link: "mailto:contato@impulsogov.org" }
 
 # 7. Doação e Pix
 doacao:

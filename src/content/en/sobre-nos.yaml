@@ -25,14 +25,14 @@ hero:
 historia:
   titulo: From a pandemic response to 430+ cities supported
   anos:
-    - { ano: "2019", texto: "Founded in São Paulo · Aracaju partnership" }
+    - { ano: "2019", texto: "ImpulsoGov founded · Aracaju partnership" }
     - { ano: "2020", texto: "Supporting public management during the Covid-19 pandemic" }
     - { ano: "2021", texto: "First digital solutions for primary care · Mental health work begins" }
     - { ano: "2022", texto: "Partnership with Conasems · Selected for BNDES matchfunding" }
     - { ano: "2023", texto: "Partnership with Recife" }
     - { ano: "2024", texto: "WhatsApp reminders launched" }
     - { ano: "2025", texto: "Partnership with the Ministry of Health · Partnership with Santos · R$45.7M in donations since 2020" }
-    - { ano: "2026", texto: "430+ cities supported · Portal Impulso launched" }
+    - { ano: "2026", texto: "430+ cities supported to date · Portal Impulso launched" }
 
 # 3. Prêmios
 premios:
@@ -40,12 +40,14 @@ premios:
   titulo: Recognized by those who know impact
   texto: Our work side by side with Brazilian municipalities has drawn attention in Brazil and abroad.
   selos:
-    - { arquivo: comum/premios/premio-1, descricao: doebem }
+    # Ordem = posição no desenho: 1 alto à esquerda, 2 lateral esquerda, 3 embaixo à esquerda, 4 embaixo ao centro, 5 lateral direita, 6 alto à direita
+    # Em inglês, prêmios internacionais no alto (Mulago e MIT Solve)
     - { arquivo: comum/premios/premio-2, descricao: Mulago }
+    - { arquivo: comum/premios/premio-1, descricao: doebem }
     - { arquivo: comum/premios/premio-3, descricao: WSA Winner 2025 }
-    - { arquivo: comum/premios/premio-4, descricao: Health Seal 2025 / MIT Solve }
-    - { arquivo: comum/premios/premio-5, descricao: 100x Impact Accelerator }
     - { arquivo: comum/premios/premio-6, descricao: Melhores ONGs 2025 }
+    - { arquivo: comum/premios/premio-5, descricao: 100x Impact Accelerator }
+    - { arquivo: comum/premios/premio-4, descricao: Health Seal 2025 / MIT Solve }
 
 # 4. Valores (o texto aparece ao passar o mouse no cartão)
 valores:
