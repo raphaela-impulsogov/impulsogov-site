@@ -105,7 +105,7 @@ parceria:
     vidas. Seu apoio torna
     isso possível
   texto: Como organização sem fins lucrativos, a ImpulsoGov busca parceiros cujos valores e expertise estejam alinhados com nossa abordagem de impacto sistêmico e sustentável.
-  botao: { texto: Seja nosso parceiro →, link: "mailto:contato@impulsogov.org" }
+  botao: { texto: Apoie nosso trabalho →, link: "mailto:contato@impulsogov.org" }
 
 # 7. Doação e Pix
 doacao:

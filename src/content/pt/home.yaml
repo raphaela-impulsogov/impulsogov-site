@@ -15,7 +15,7 @@ seo:
 # 1. Abertura
 hero:
   titulo: Nenhuma vida invisível para o SUS
-  texto: Somos uma organização sem fins lucrativos que usa dados e tecnologia para que o cuidado do SUS alcance quem mais precisa.
+  texto: Somos uma organização sem fins lucrativos que usa dados e tecnologia para que o cuidado do Sistema Único de Saúde alcance quem mais precisa.
   numeros:
     - { valor: "+430", legenda: municípios parceiros }
     - { valor: 4M, legenda: de pessoas alcançadas }

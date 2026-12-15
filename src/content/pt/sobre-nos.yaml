@@ -13,7 +13,7 @@ seo:
 # 1. Abertura
 hero:
   titulo: Existimos para que o SUS salve mais vidas
-  texto: O SUS chega a milhões de pessoas, mas o cuidado nem sempre chega a tempo. Com dados, tecnologia e equipes de saúde preparadas, trabalhamos para que ninguém fique de fora.
+  texto: Milhões de pessoas contam com a saúde pública, mas o cuidado nem sempre chega na hora certa. Unimos dados, tecnologia e equipes de saúde bem preparadas para que cada pessoa seja encontrada a tempo e ninguém fique de fora.
   botoes:
     - { texto: Veja as vagas abertas →, link: "#vagas" }
     - { texto: Conheça nosso time →, link: "#time" }
@@ -23,14 +23,14 @@ hero:
 historia:
   titulo: Da resposta à pandemia a mais de 430 municípios apoiados
   anos:
-    - { ano: "2019", texto: Fundação em São Paulo · Parceria com Aracaju }
+    - { ano: "2019", texto: Fundação da ImpulsoGov · Parceria com Aracaju (SE) }
     - { ano: "2020", texto: Apoio à gestão pública na pandemia de Covid-19 }
     - { ano: "2021", texto: Primeiras soluções digitais para a Atenção Primária · Início da frente de Saúde Mental }
     - { ano: "2022", texto: Parceria com o Conasems · Matchfunding BNDES }
-    - { ano: "2023", texto: Parceria com Recife }
+    - { ano: "2023", texto: Parceria com Recife (PE) }
     - { ano: "2024", texto: Início dos lembretes pelo WhatsApp }
-    - { ano: "2025", texto: "Parceria com o Ministério da Saúde · Parceria com Santos · R$ 45,7 mi em doações desde 2020" }
-    - { ano: "2026", texto: "Mais de 430 municípios apoiados · Lançamento do Portal Impulso" }
+    - { ano: "2025", texto: "Parceria com o Ministério da Saúde · Parceria com Santos (SP) · R$ 45,7 mi em doações desde 2020" }
+    - { ano: "2026", texto: "+430 municípios já apoiados · Lançamento do Portal Impulso" }
 
 # 3. Prêmios
 premios:
@@ -38,8 +38,8 @@ premios:
   titulo: Destaque entre quem entende de impacto
   texto: Nossa atuação lado a lado com municípios brasileiros teve repercussão dentro e fora do país.
   selos:
-    - { arquivo: comum/premios/premio-1, descricao: doebem }
     - { arquivo: comum/premios/premio-2, descricao: Mulago }
+    - { arquivo: comum/premios/premio-1, descricao: doebem }
     - { arquivo: comum/premios/premio-3, descricao: WSA Winner 2025 }
     - { arquivo: comum/premios/premio-4, descricao: Health Seal 2025 / MIT Solve }
     - { arquivo: comum/premios/premio-5, descricao: 100x Impact Accelerator }
