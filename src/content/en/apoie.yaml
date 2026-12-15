@@ -29,7 +29,7 @@ numeros:
     Preventing thousands
     of deaths a year is possible
   textos:
-    - Since 2020, we have received more than R$45.7 million in philanthropic support and reached 430+ cities, home to 17 million people who rely exclusively on the public healthcare system.
+    - Since 2020, we have received more than US$7.9 million in philanthropic support and reached 430+ cities, home to 17 million people who rely exclusively on the public healthcare system.
     - With your support, this care can go **even further.**
   botao: { texto: Donate now →, link: "#doacao" }
 
@@ -113,9 +113,10 @@ doacao:
     Brazil's public healthcare system
   # "valor" vazio = pendente (amarelo)
   valores:
-    - { valor: R$ 763, texto: help add one more year of healthy life for people served by Brazil's public healthcare system }
-    - { valor: R$ 570, texto: "help Brazil's public healthcare system monitor 1,000 people with chronic illness for a year" }
-  valor_pendente: R$ XX
+    # Valores em dólar pela cotação de 15/12/2026 (R$ 5,77 por US$): R$ 763 → US$132; R$ 570 → US$99; R$ 45,7 mi → US$7,9 mi
+    - { valor: US$132, texto: help add one more year of healthy life for people served by Brazil's public healthcare system }
+    - { valor: US$99, texto: "help Brazil's public healthcare system monitor 1,000 people with chronic illness for a year" }
+  valor_pendente: US$XX
   pix:
     instrucao: Scan with your bank's app*
     ou: "or "
