@@ -36,7 +36,7 @@ relatorios:
     - titulo: Relatório Anual 2024
       links:
         - { texto: PT, link: /documentos/relatorio-anual-2024-pt.pdf }
-        - { texto: ENG, link: }
+        - { texto: ENG, link: /documentos/relatorio-anual-2024-en.pdf }
     - titulo: Relatório Anual 2023
       links:
         - { texto: PT, link: /documentos/relatorio-anual-2023-pt.pdf }
