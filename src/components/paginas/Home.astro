@@ -428,6 +428,11 @@ const estiloLogo = (arquivo: string) => {
     .numeros, .numeros:lang(en) { grid-template-columns: repeat(3, 1fr); gap: 12px; }
   }
   @media (max-width: 640px) {
+    /* Números da abertura no celular: cartões baixos, número à esquerda e legenda ao lado */
+    .numeros, .numeros:lang(en) { gap: 12px; }
+    .numero { flex-direction: row; align-items: center; gap: 16px; padding: 20px 24px; }
+    .numero strong { flex: 0 0 112px; font-size: var(--tamanho-numero-celular); }
+    .numero span { font-size: var(--tamanho-texto-menor); }
     .grade-2x2 { margin-top: 48px; }
     .bloco--escuro { flex-direction: column; align-items: flex-start; }
     .bloco--escuro .composto { width: 60%; }

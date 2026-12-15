@@ -21,7 +21,7 @@ const estilo = [
 const icone = imagem('comum/icone-linkedin-escuro');
 ---
 <li class:list={['pessoa', diretoria && 'pessoa--diretoria']} style={estilo}>
-  <Foto arquivo={pessoa.foto.arquivo} descricao={pessoa.foto.descricao} sizes="(max-width: 640px) 90vw, (max-width: 1199px) 45vw, 378px" />
+  <Foto arquivo={pessoa.foto.arquivo} descricao={pessoa.foto.descricao} sizes="(max-width: 1199px) 45vw, 378px" />
   <div class="pessoa__info">
     <p class="pessoa__nome">
       <span>{pessoa.nome}</span>
@@ -50,11 +50,14 @@ const icone = imagem('comum/icone-linkedin-escuro');
   .pessoa__nome a, .pessoa__nome > span:last-child { display: inline-flex; flex: none; }
   .pessoa__nome :global(img) { width: 24px; height: 24px; }
   .pessoa__cargo { margin-top: 13px; font-size: var(--tamanho-pessoa-cargo); line-height: 1.5; }
-  /* Celular: cartão mais baixo (a foto fica cortada no rosto) */
+  /* Celular: 2 cartões por linha (ver SobreNos.astro), foto em cima e nome e cargo embaixo */
   @media (max-width: 640px) {
-    .pessoa { aspect-ratio: 4 / 5; }
+    .pessoa { aspect-ratio: auto; display: flex; flex-direction: column; background: var(--cor-branco); }
+    .pessoa > :global(picture), .pessoa > :global(img) { height: auto; aspect-ratio: 4 / 5; }
     .pessoa > :global(picture img), .pessoa > :global(img) { object-position: 50% 20%; }
-    .pessoa__info { left: 12px; right: 12px; bottom: 12px; padding: 16px; min-height: 0; }
-    .pessoa__cargo { margin-top: 8px; }
+    .pessoa__info { position: static; flex: 1; border-radius: 0; padding: 12px; min-height: 0; }
+    .pessoa__nome, .pessoa--diretoria .pessoa__nome { font-size: var(--tamanho-nome-celular); align-items: flex-start; }
+    .pessoa__nome :global(img) { width: 20px; height: 20px; }
+    .pessoa__cargo { margin-top: 6px; font-size: var(--tamanho-pequeno); line-height: 1.4; }
   }
 </style>

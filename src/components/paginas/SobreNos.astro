@@ -303,14 +303,15 @@ const valores = [
   }
   @media (max-width: 640px) {
     .linha-tempo__topo { flex-direction: column-reverse; }
-    .valores__grade, .diretoria__grade, .conselho__grade { grid-template-columns: 1fr; }
+    .valores__grade { grid-template-columns: 1fr; }
+    /* Diretoria e conselho no celular: 2 por linha, nome e cargo embaixo da foto */
+    .diretoria__grade, .conselho__grade { grid-template-columns: 1fr 1fr; gap: 12px; }
     .premios__lista { grid-template-columns: repeat(2, minmax(0, 150px)); }
     /* Time no celular: 2 colunas, foto em cima do nome, para a lista não ficar enorme */
     .time { grid-template-columns: 1fr 1fr; gap: 28px 16px; }
     .membro { flex-direction: column; gap: 10px; }
     .membro :global(img) { width: 72px; height: 72px; }
     .membro strong { margin-top: 0; }
-    .conselho__forma { display: none; }
     .faixa-diretoria { padding: 24px; }
     .faixa-diretoria :global(img) { width: 56px; }
   }
