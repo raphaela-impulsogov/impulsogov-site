@@ -61,6 +61,9 @@ parceiros:
     - { arquivo: comum/logos/umane, descricao: Umane }
     - { arquivo: comum/logos/conasems, descricao: Conasems }
     - { arquivo: comum/logos/msd, descricao: MSD }
+    - { arquivo: comum/logos/centro-para-mudancas-exponenciais, descricao: Centro para Mudanças Exponenciais }
+    - { arquivo: comum/logos/ubs-optimus-foundation, descricao: UBS Optimus Foundation }
+    - { arquivo: comum/logos/tan-salus, descricao: TAN Salus }
 
 # 5. Depoimentos (carrossel)
 depoimentos:

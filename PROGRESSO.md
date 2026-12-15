@@ -48,7 +48,7 @@ Branch: `astro` · Versão antiga (HTML) continua intacta no `main`.
 - (nada)
 
 ## Falta
-- [ ] Logos dos novos financiadores, se a Comunicação decidir incluir (e autorização da OpenAI Foundation).
+- [ ] Logos de outros financiadores novos, se a Comunicação decidir incluir: OpenAI Foundation (aguarda autorização), VélezReyes+, Instituto Beja, Família Impacta.
 - [ ] Fotos das 9 pessoas novas do time (Mauricio Pantoja, Pedro Henrique, João Guilherme, Diana Carvalho, Natacha Ribeiro, Ravallany Soares, Leidiane Alves, Maria Luiza, Mary Matsumura): entram quando as fotos chegarem.
 - [ ] Inglês de Início, Sobre nós, Apoie e Transparência: ainda com os textos antigos (aguardando decisão sobre a tradução dos textos revisados de 15/12).
 - [ ] Para o time de tecnologia: a página "não encontrada" em inglês (`/en/404`) precisa de uma regra na hospedagem para aparecer em endereços `/en/...` inexistentes (sem ela, a Vercel mostra a 404 em português). Não configuramos a Vercel, por regra.
@@ -82,6 +82,7 @@ Branch: `astro` · Versão antiga (HTML) continua intacta no `main`.
 | 08/12 | Rodapé sem "Termos de Uso" e "Política de Privacidade" por enquanto (o site não coleta dados: sem formulários, cookies ou estatísticas). Se um dia entrar estatística de visitas, formulário ou newsletter, a Política de Privacidade passa a ser necessária (LGPD) | Decisão da Comunicação |
 | 08/12 | Foto nova do card "Seja um município parceiro" usada como enviada (camisa rosa; no Figma a camisa aparece clara) | Decisão da Comunicação |
 | 15/12 | Relatório Anual 2024 em inglês (versão comprimida, 3 MB) no site. Transparência sem pendências | Enviado pela Comunicação |
+| 15/12 | Logos novos de parceiros (pasta do Drive da Comunicação): Centro para Mudanças Exponenciais, UBS Optimus Foundation e TAN Salus — no fim do letreiro da Início e da grade "Nossos parceiros atuais" (Apoie), em português e inglês. Recoloridos no azul-escuro usado nos outros logos do site (como no Figma); arquivos originais coloridos ficam no Drive | Pedido da Comunicação |
 | 15/12 | Celular (até 640px): números da abertura da Início (+430, 4M, 4x) em cartões baixos, número à esquerda e legenda ao lado (número em 44px); diretoria e conselho em 2 cartões por linha, com nome e cargo embaixo da foto (a forma decorativa do conselho volta a aparecer, completando a última linha). Computador e tablet sem mudança. Tamanhos novos em `identidade.css` (`--tamanho-numero-celular`, `--tamanho-nome-celular`) | Pedido da Comunicação |
 | 15/12 | Animações da Início (PT): acento colocado direto no vídeo e na capa, na mesma fonte (Inter) e cor do texto — "mensagens enviadas à população*" (Mensagem) e "Veja como está o desempenho…" (Portal). A frase "Acompanhe como esta o envio…" não aparece na parte visível da animação. A animação da página Portal Impulso já estava com "à população" | Pedido da Comunicação |
 | 15/12 | Conselho (PT): cargos com o mesmo padrão da diretoria — cargo em minúscula, nomes de instituições e departamentos em maiúscula ("Diretor sênior de programas globais do Child Mind Institute", "Gerente de tecnologias avançadas para equidade em saúde no Hospital Israelita Albert Einstein", "… e conselheiro do Insper e da ImpulsoGov") | Pedido da Comunicação |

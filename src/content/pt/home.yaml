@@ -117,6 +117,9 @@ parceiros:
     - { arquivo: comum/logos/fundacao-lemann, descricao: Fundação Lemann }
     - { arquivo: comum/logos/ieps, descricao: IEPS }
     - { arquivo: comum/logos/insper, descricao: Insper }
+    - { arquivo: comum/logos/centro-para-mudancas-exponenciais, descricao: Centro para Mudanças Exponenciais }
+    - { arquivo: comum/logos/ubs-optimus-foundation, descricao: UBS Optimus Foundation }
+    - { arquivo: comum/logos/tan-salus, descricao: TAN Salus }
 
 # 9. Transparência
 transparencia:
