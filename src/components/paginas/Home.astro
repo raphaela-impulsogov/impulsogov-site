@@ -289,13 +289,15 @@ const estiloLogo = (arquivo: string) => {
   /* Figma 364:4285: quadrado branco 64×64 com borda clara e o símbolo de 37×18 no centro */
   .produto__icone { display: flex; align-items: center; justify-content: center; flex: none; width: 64px; height: 64px; background: var(--cor-branco); border: 1px solid var(--cor-borda-icone-portal); border-radius: var(--canto-icone-portal); }
   .produto__icone :global(img) { display: block; width: 36.6px; height: auto; }
-  .produto h2 { margin-top: 34px; font-size: var(--tamanho-titulo); line-height: 1.086; color: var(--cor-preto); }
-  .produto .texto { margin-top: 38px; line-height: 1.5; color: var(--cor-preto); }
+  /* Inglês: "From data to action," é mais longo que a caixa do Figma; o título usa a largura das próprias linhas (quebras definidas no texto) */
+  @media (min-width: 1200px) { .home-portal__texto:lang(en) { z-index: 1; } .home-portal__texto h2:lang(en) { width: max-content; } }
+  .produto h2 { margin-top: 34px; font-size: var(--tamanho-titulo); line-height: 1.086; color: var(--cor-texto-produto); }
+  .produto .texto { margin-top: 38px; line-height: 1.5; color: var(--cor-texto-produto); }
   .produto :global(.botao) { margin-top: 62px; }
   /* Figma (componente BOTAO/CTA, 494:7021 e 494:6810): 197px de largura, letra de 19.27px com peso médio;
      no Portal a letra é preta sobre o azul-claro */
   .home-portal :global(.botao--cta), .home-mensagem :global(.botao--cta) { min-width: 197px; font-size: var(--tamanho-botao-cta); }
-  .produto :global(.botao--letra-preta) { --letra: var(--cor-preto); }
+  .produto :global(.botao--letra-preta) { --letra: var(--cor-texto-produto); }
   .divisoria { display: block; margin: 0 auto 12px; height: auto; }
   .divisoria--1 { width: 1196px; margin-left: 188px; }
   .divisoria--2 { width: 894px; margin-left: 399px; margin-top: 12px; }

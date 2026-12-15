@@ -14,7 +14,7 @@ seo:
 
 # 1. Abertura
 hero:
-  titulo: We exist so public healthcare saves more lives.
+  titulo: We exist so public healthcare saves more lives
   texto: "Brazil's public healthcare system reaches millions of people, but care doesn't always arrive in time. With data, technology and well-prepared health teams, we work to make sure no one is left out."
   botoes:
     - { texto: See open positions →, link: "#vagas" }
@@ -64,7 +64,7 @@ conselho:
   etiqueta: OUR BOARD
   titulo: |-
     A board that connects experience, innovation
-    and public health.
+    and public health
   pessoas:
     - nome: "Giovanni Salum"
       cargo: "Senior Director of Global Programs at the Child Mind Institute"
@@ -90,7 +90,7 @@ conselho:
 # 6. Time
 time:
   etiqueta: OUR TEAM
-  titulo: Health, technology and public management on one team, for public healthcare.
+  titulo: Health, technology and public management on one team, for public healthcare
   texto: "We work remotely, from across Brazil and around the world, with one focus: making care reach those who need it most."
   linkedin_rotulo: LinkedIn profile of # TRADUÇÃO PROVISÓRIA (não está no Figma)
   diretoria_titulo: Leadership
@@ -158,7 +158,7 @@ time:
 
 # 7. Vagas
 vagas:
-  titulo: What connects us is the impact we seek to create.
+  titulo: What connects us is the impact we seek to create
   texto: We look for people who combine technical expertise with a real commitment to saving lives.
   botao: { texto: See open positions →, link: "https://impulsogov.inhire.app/vagas/" }
   imagem: { arquivo: comum/sobre-vagas, descricao: The ImpulsoGov team together } # TRADUÇÃO PROVISÓRIA (não está no Figma)

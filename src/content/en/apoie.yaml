@@ -27,7 +27,7 @@ numeros:
   imagem: { arquivo: comum/apoie-sessao2-fundo, descricao: A health professional measures a patient's blood pressure } # TRADUÇÃO PROVISÓRIA (não está no Figma)
   titulo: |-
     Preventing thousands
-    of deaths a year is possible.
+    of deaths a year is possible
   textos:
     - Since 2020, we have received more than R$45.7 million in philanthropic support and reached 430+ cities, home to 17 million people who rely exclusively on the public healthcare system.
     - With your support, this care can go **even further.**
@@ -35,7 +35,7 @@ numeros:
 
 # 3. Seja um apoiador
 seja_apoiador:
-  titulo: Making care reach where it's needed most.
+  titulo: Making care reach where it's needed most
   texto: Thanks to donations from philanthropic foundations, companies and individuals, as well as public funding, we keep expanding our work and our impact on Brazil's public healthcare system.
   botao: { texto: Support our work →, link: "mailto:contato@impulsogov.org" }
   # Faixa de imagens: 3 fotos recortadas, da esquerda para a direita (formas e símbolo entre elas são fixos)
@@ -102,7 +102,7 @@ depoimentos:
 # 6. Seja nosso parceiro
 parceria:
   imagem: { arquivo: comum/apoie-sessao6-fundo, descricao: A woman in her home kitchen } # TRADUÇÃO PROVISÓRIA (não está no Figma)
-  titulo: Data can save lives. Your support makes it possible.
+  titulo: Data can save lives. Your support makes it possible
   texto: As a nonprofit, ImpulsoGov looks for partners whose values and expertise align with our approach to systemic, sustainable impact.
   botao: { texto: Support our work →, link: "mailto:contato@impulsogov.org" }
 
@@ -110,7 +110,7 @@ parceria:
 doacao:
   titulo: |-
     Make your **donation** and help strengthen
-    Brazil's public healthcare system.
+    Brazil's public healthcare system
   # "valor" vazio = pendente (amarelo)
   valores:
     - { valor: R$ 763, texto: help add one more year of healthy life for people served by Brazil's public healthcare system }

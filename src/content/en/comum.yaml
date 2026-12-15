@@ -74,7 +74,7 @@ rodape:
     - { nome: YouTube, icone: youtube, link: "https://www.youtube.com/@impulsogov" }
     - { nome: LinkedIn, icone: linkedin, link: "https://www.linkedin.com/company/impulsogov/" }
     - { nome: Instagram, icone: instagram, link: "https://www.instagram.com/impulsogov/" }
-  frase: Hypertargeting for public healthcare.
+  frase: Hypertargeting for public healthcare
   # Selos: descrições (para leitores de tela) provisórias, não estão no Figma. Posição de cada selo: Rodape.astro.
   selos:
     - { arquivo: comum/selo-doebem, descricao: "Seal: doebem" } # TRADUÇÃO PROVISÓRIA (não está no Figma)
@@ -91,7 +91,7 @@ rodape:
 cta_final:
   # No Figma em inglês o título inteiro é azul ([azul]...[/azul])
   titulo_destaque: Be part of it,
-  titulo: "[azul]in your own way.[/azul]"
+  titulo: "[azul]in your own way[/azul]"
   texto: If you are a municipal health manager, bring our solutions to your city. If you want to invest in a stronger public healthcare system, support our work.
   municipio:
     texto: Become a partner city →

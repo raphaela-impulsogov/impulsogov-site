@@ -16,7 +16,7 @@ seo:
 
 # 1. Abertura
 hero:
-  titulo: "Care that finds\npeople first."
+  titulo: "Care that finds\npeople first"
   texto: We are a nonprofit that uses data and technology so that care in Brazil's public healthcare system reaches those who need it most.
   numeros:
     - { valor: "430+", legenda: partner cities }
@@ -33,12 +33,12 @@ desafio:
     million
   numero_legenda: people depend exclusively on the public healthcare system
   etiqueta: THE CHALLENGE
-  titulo: In the world's largest public healthcare system, care still arrives too late for many people.
+  titulo: In the world's largest public healthcare system, care still arrives too late for many people
   texto: With digital tools and evidence-based methods, we help health teams act before conditions worsen.
 
 # 3. Transformamos dados em cuidado
 transformamos:
-  titulo: We turn data into care that leaves no one behind.
+  titulo: We turn data into care that leaves no one behind
   gestores:
     etiqueta: for managers and municipalities
     titulo: |-
@@ -64,7 +64,7 @@ portal:
   marca: Portal Impulso
   titulo: |-
     From data to action,
-    all in one place.
+    all in one place
   texto: Our digital solutions work together in Portal Impulso. Each one addresses a specific care challenge.
   botao: { texto: Learn more →, link: "https://portal.impulsogov.org/" }
   animacao:
@@ -74,7 +74,7 @@ portal:
 apoie:
   titulo: |-
     Identify and support.
-    Leave no one behind.
+    Leave no one behind
   texto: We give health teams a name-by-name list of who is missing follow-up, so no one slips through the cracks.
   botao: { texto: Learn more →, link: "pagina:portal-impulso#cuidado-ativo" }
   animacao:
@@ -85,7 +85,7 @@ mensagem:
   # No Figma em inglês o título inteiro está em verde (no português, só "Uma mensagem no momento certo").
   titulo: |-
     [verde]A message
-    at the right time can save a life.[/verde]
+    at the right time can save a life[/verde]
   texto: We send WhatsApp reminders to people overdue for screenings and appointments. Strengthening the bond between health teams and patients starts with not letting care be forgotten.
   botao: { texto: Learn more →, link: "pagina:portal-impulso#mensagem" }
   animacao:
@@ -95,7 +95,7 @@ mensagem:
 saude_mental:
   imagem: { arquivo: comum/home-saude-mental-fundo, descricao: A health professional hugs a patient } # TRADUÇÃO PROVISÓRIA (não está no Figma)
   etiqueta: Mental health in primary care
-  titulo: Improving the quality of care.
+  titulo: Improving the quality of care
   texto: We support cities in integrating psychosocial care into health teams' routines, with methodology, data and technical support. The city runs the service; we help make it happen.
   botao: { texto: Learn more →, link: "pagina:saude-mental" }
   citacao: '"It''s so good to be able to listen with skill, so that a person''s quality of life improves" '
@@ -108,7 +108,7 @@ saude_mental:
 parceiros:
   titulo: |-
     Transforming Brazil's public healthcare
-    system doesn't happen alone.
+    system doesn't happen alone
   botao: { texto: Meet our partners →, link: "pagina:apoie" }
   logos:
     - { arquivo: comum/logos/mulago, descricao: Mulago }
@@ -128,6 +128,6 @@ transparencia:
   titulo: |-
     Rigor, transparency
     and commitment to
-    real impact.
+    real impact
   botao: { texto: Access our impact reports →, link: "pagina:transparencia" }
   imagem: { arquivo: comum/home-transparencia-foto, descricao: "" }

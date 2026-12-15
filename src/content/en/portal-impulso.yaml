@@ -34,7 +34,7 @@ cuidado_ativo:
     etiqueta: SUCCESS STORY
     titulo: |-
       Palmeira das Missões brought prevention
-      to more people.
+      to more people
     texto: Three consecutive four-month periods of growth since the partnership began
     indicadores:
       - { valor: "+25%", texto: in follow-up of appointments and exams for hypertension }
