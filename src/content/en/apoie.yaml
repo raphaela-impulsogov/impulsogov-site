@@ -16,7 +16,7 @@ hero:
     "Please,
     don't stop.
     This saves lives."
-  texto: No symptoms. No apparent urgency. But a message led her to a timely diagnosis. Meet Lídia's story and see the impact your donation can make possible.
+  texto: Lídia had no symptoms. A message reminded her of her cervical screening, and the diagnosis came in time. See what your donation makes possible.
   video_capa: { arquivo: comum/apoie-hero-lidia, descricao: Watch the video with Lídia's story } # TRADUÇÃO PROVISÓRIA (não está no Figma)
   # Endereço do vídeo da Lídia (ex.: https://www.youtube.com/watch?v=...). Vazio = pendente.
   video_link: https://youtu.be/MqifuDyQZ4E
@@ -29,15 +29,15 @@ numeros:
     Preventing thousands
     of deaths a year is possible.
   textos:
-    - Since 2020, we have received more than R$45.7 million in philanthropic support and strengthened Brazil's public healthcare system in 430+ municipalities, home to 17 million people who depend on it exclusively.
-    - With your support, this care can reach **even farther.**
+    - Since 2020, we have received more than R$45.7 million in philanthropic support and reached 430+ cities, home to 17 million people who rely exclusively on the public healthcare system.
+    - With your support, this care can go **even further.**
   botao: { texto: Donate now →, link: "#doacao" }
 
 # 3. Seja um apoiador
 seja_apoiador:
-  titulo: Making care reach where it is needed most, right on time.
-  texto: Thanks to donations from philanthropic foundations, private companies, individuals and public funds, we keep expanding our work, delivering innovative, scalable solutions focused on saving lives.
-  botao: { texto: Become a supporter →, link: "mailto:contato@impulsogov.org" }
+  titulo: Making care reach where it's needed most.
+  texto: Thanks to donations from philanthropic foundations, companies and individuals, as well as public funding, we keep expanding our work and our impact on Brazil's public healthcare system.
+  botao: { texto: Support our work →, link: "mailto:contato@impulsogov.org" }
   # Faixa de imagens: 3 fotos recortadas, da esquerda para a direita (formas e símbolo entre elas são fixos)
   fotos:
     - { arquivo: comum/apoie-faixa-foto-1, descricao: "" }
@@ -113,12 +113,11 @@ doacao:
     Brazil's public healthcare system.
   # "valor" vazio = pendente (amarelo)
   valores:
-    # TRADUÇÃO PROVISÓRIA (valores convertidos com o dólar a R$ 5,70 em 04/12/2026 — confirmar)
-    - { valor: US$ 134, texto: contribute to one more year of healthy life for the people served by Brazil's public healthcare system }
-    - { valor: US$ 100, texto: "help Brazil's public healthcare system monitor 1,000 people with chronic conditions for a year" }
+    - { valor: R$ 763, texto: help add one more year of healthy life for people served by Brazil's public healthcare system }
+    - { valor: R$ 570, texto: "help Brazil's public healthcare system monitor 1,000 people with chronic illness for a year" }
   valor_pendente: R$ XX
   pix:
-    instrucao: Scan inside your bank's app
+    instrucao: Scan with your bank's app
     ou: "or "
     botao: Copy Pix code
     copiado: Pix code copied! # TRADUÇÃO PROVISÓRIA (não está no Figma)

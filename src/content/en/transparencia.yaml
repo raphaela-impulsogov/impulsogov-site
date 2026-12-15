@@ -16,7 +16,7 @@ hero:
   titulo: |-
     Rigor and transparency
     in all we deliver.
-  texto: As a nonprofit, ImpulsoGov is funded by philanthropic, public and private resources. We measure, report and review our work based on evidence.
+  texto: As a nonprofit, ImpulsoGov is funded by philanthropic, public and private sources. We measure, report and review our work based on evidence.
   # Colagem: foto de cima à esquerda e foto de baixo à direita (círculo e forma são fixos)
   fotos:
     - { arquivo: comum/transparencia-hero-foto-1, descricao: "" }
@@ -24,7 +24,7 @@ hero:
 
 # 2. Relatórios anuais
 relatorios:
-  titulo: We publish what we learned and what we did with the resources received.
+  titulo: We publish what we learned and how we used the resources we received.
   texto: |-
     Our annual activity reports are available in Portuguese
     and English. Each one details projects, results and lessons learned.

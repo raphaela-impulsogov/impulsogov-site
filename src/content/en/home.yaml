@@ -16,16 +16,12 @@ seo:
 
 # 1. Abertura
 hero:
-  titulo: |-
-    No life goes unseen
-    by the world's
-    largest public
-    healthcare system.
-  texto: We are a nonprofit public health innovation organization. We use data and technology to help municipalities strengthen primary care, the front door of Brazil's public healthcare system.
+  titulo: "Care that finds\npeople first."
+  texto: We are a nonprofit that uses data and technology so that care in Brazil's public healthcare system reaches those who need it most.
   numeros:
-    - { valor: "+430", legenda: partner municipalities }
+    - { valor: "430+", legenda: partner cities }
     - { valor: 4M, legenda: people reached }
-    - { valor: 4x, legenda: more likely to get preventive exams }
+    - { valor: 4x, legenda: more likely to get screened }
   animacao:
     descricao: "Animation: health professional checking a patient's record on the computer" # TRADUÇÃO PROVISÓRIA (não está no Figma)
 
@@ -37,10 +33,8 @@ desafio:
     million
   numero_legenda: people depend exclusively on the public healthcare system
   etiqueta: THE CHALLENGE
-  titulo: |-
-    The world's largest public healthcare system still doesn't reach those who need it most,
-    at the right time.
-  texto: ImpulsoGov develops digital products to identify who is behind on preventive exams and appointments and to create the conditions for health teams to reach these people in time.
+  titulo: In the world's largest public healthcare system, care still arrives too late for many people.
+  texto: With digital tools and evidence-based methods, we help health teams act before conditions worsen.
 
 # 3. Transformamos dados em cuidado
 transformamos:
@@ -50,7 +44,7 @@ transformamos:
     titulo: |-
       What changes
       day to day
-    texto: Data shows the health team where to act first. It organizes the routine, prioritizes active outreach and expands care without overloading those on the front line.
+    texto: Data shows health teams where to act first. Routines get organized and care expands without overloading frontline workers.
   destaques:
     - imagem: { arquivo: comum/home-atendimento-foto, descricao: "" }
       texto: 1 prevention visit every 10 min
@@ -63,16 +57,15 @@ transformamos:
     titulo: |-
       What changes
       in public healthcare
-    texto: Presence in 430 municipalities across 25 states. More than 4 million people followed up with support from our tools, with investment directed to where care has not yet reached.
+    texto: Present in 430+ cities across 25 states, with more than 4 million people monitored. Investment goes where care has not yet reached.
 
 # 4. Portal Impulso
 portal:
   marca: Portal Impulso
   titulo: |-
-    Connected
-    to manage,
-    identify and act.
-  texto: Our digital solutions were built to work together. Each solves a specific challenge of Brazil's public healthcare system, and all connect in Portal Impulso.
+    From data to action,
+    all in one place.
+  texto: Our digital solutions work together in Portal Impulso. Each one addresses a specific care challenge.
   botao: { texto: Learn more →, link: "https://portal.impulsogov.org/" }
   animacao:
     descricao: "Animation: Portal Impulso screen with indicators and nominal lists" # TRADUÇÃO PROVISÓRIA (não está no Figma)
@@ -80,9 +73,9 @@ portal:
 # 5. Identifique. Apoie.
 apoie:
   titulo: |-
-    Identify. Support.
-    Leaving no one  behind.
-  texto: Smart nominal search so no one falls off the radar. We identify who needs care before the problem gets worse.
+    Identify and support.
+    Leave no one behind.
+  texto: We give health teams a name-by-name list of who is missing follow-up, so no one slips through the cracks.
   botao: { texto: Learn more →, link: "pagina:portal-impulso#cuidado-ativo" }
   animacao:
     descricao: "Animation: nominal search with filters by line of care" # TRADUÇÃO PROVISÓRIA (não está no Figma)
@@ -93,7 +86,7 @@ mensagem:
   titulo: |-
     [verde]A message
     at the right time can save a life.[/verde]
-  texto: Reminders for overdue exams and appointments, for the right person at the right time. Strengthening the bond between health team and patient starts with not letting care be forgotten.
+  texto: We send WhatsApp reminders to people overdue for screenings and appointments. Strengthening the bond between health teams and patients starts with not letting care be forgotten.
   botao: { texto: Learn more →, link: "pagina:portal-impulso#mensagem" }
   animacao:
     descricao: "Animation: exam reminder message sent via WhatsApp" # TRADUÇÃO PROVISÓRIA (não está no Figma)
@@ -103,12 +96,12 @@ saude_mental:
   imagem: { arquivo: comum/home-saude-mental-fundo, descricao: A health professional hugs a patient } # TRADUÇÃO PROVISÓRIA (não está no Figma)
   etiqueta: Mental health in primary care
   titulo: Improving the quality of care.
-  texto: We support municipalities in integrating psychosocial care into health teams' routines, with methodology, data and technical support. The service is the municipality's. ImpulsoGov helps make it happen.
+  texto: We support cities in integrating psychosocial care into health teams' routines, with methodology, data and technical support. The city runs the service; we help make it happen.
   botao: { texto: Learn more →, link: "pagina:saude-mental" }
   citacao: '"It''s so good to be able to listen with skill, so that a person''s quality of life improves" '
   autor:
     nome: Larissa Brito,
-    descricao: public healthcare professional trained by the Mental Health in Primary Care program in Aracaju (SE)
+    descricao: public healthcare professional trained by our Mental Health in Primary Care program in Aracaju
     foto: { arquivo: comum/home-larissa, descricao: "" }
 
 # 8. Parceiros (logos passando)

@@ -16,63 +16,62 @@ seo:
 hero:
   marca: Portal Impulso
   titulo: An ecosystem of solutions that powers Brazil's public healthcare system
-  texto: In one place, the digital tools that help health teams see who needs care and act in time. # TRADUÇÃO PROVISÓRIA (texto novo de 09/12)
+  texto: "All in one place: the digital tools that help health teams see who needs care and act in time."
   animacao:
     descricao: "Animation: Portal Impulso screens and a message on a mobile phone" # TRADUÇÃO PROVISÓRIA (não está no Figma)
 
 # 2. Cuidado ativo (listas nominais) + caso de Palmeira das Missões + depoimento da Paula
 cuidado_ativo:
-  etiqueta: Active nominal search # TRADUÇÃO PROVISÓRIA (texto novo de 09/12)
-  titulo: |- # TRADUÇÃO PROVISÓRIA (texto novo de 09/12)
-    Who to care for
-    first,
+  etiqueta: HYPERTARGETED LISTS
+  titulo: |-
+    Who needs care first,
     name by name
-  texto: We read the electronic health record and give the health team the list of people without follow-up, with criteria aligned to federal co-financing. # TRADUÇÃO PROVISÓRIA (texto novo de 09/12)
+  texto: We read electronic health records and give health teams a list of who is missing follow-up care, using criteria aligned with federal funding targets.
   botao: { texto: Get in touch →, link: "https://api.whatsapp.com/send/?phone=5511930949506&text=Ol%C3%A1%21+Vim+pelo+site+da+ImpulsoGov+e+quero+saber+mais+sobre+a+parceria&type=phone_number&app_absent=0" }
   animacao:
     descricao: "Animation: nominal list with exam status" # TRADUÇÃO PROVISÓRIA (não está no Figma)
   caso:
     etiqueta: SUCCESS STORY
-    titulo: |- # TRADUÇÃO PROVISÓRIA (texto novo de 09/12)
+    titulo: |-
       Palmeira das Missões brought prevention
-      to more people
-    texto: 3 four-month periods of continuous growth since the partnership began # TRADUÇÃO PROVISÓRIA (texto novo de 09/12)
+      to more people.
+    texto: Three consecutive four-month periods of growth since the partnership began
     indicadores:
       - { valor: "+25%", texto: in follow-up of appointments and exams for hypertension }
       - { valor: "+31%", texto: cervical cancer screening coverage }
       - { valor: "+18%", texto: in follow-up of appointments and exams for diabetes }
     marca: { arquivo: comum/brasao-palmeira-das-missoes, descricao: Coat of arms of Palmeira das Missões } # TRADUÇÃO PROVISÓRIA (não está no Figma)
   depoimento:
-    etiqueta: IN THE WORDS OF THOSE WHO CARE # TRADUÇÃO PROVISÓRIA (texto novo de 09/12)
+    etiqueta: IN THE WORDS OF A HEALTH WORKER
     foto: { arquivo: comum/portal-depoimento-paula, descricao: "Paula Alynne, nurse in Brazil's public healthcare system" } # TRADUÇÃO PROVISÓRIA (não está no Figma)
-    citacao: "“I use Portal Impulso every day. These tools came to bring us closer to citizens”"
-    autor: { nome: "Paula Alynne,  ", descricao: "nurse in Brazil's public healthcare system in the municipality of Itapiúna (CE)" }
-    resumo: She uses our tool to organize the work at the primary health clinic and identify, day to day, who needs follow-up. # TRADUÇÃO PROVISÓRIA (texto novo de 09/12)
+    citacao: "“I use Portal Impulso every day. These tools have brought us closer to citizens”"
+    autor: { nome: "Paula Alynne,  ", descricao: "public healthcare nurse in Itapiúna, Ceará" }
+    resumo: She uses our tool to organize her clinic's work and identify, day to day, who needs follow-up.
 
 # 3. Mensagens automáticas + caso de Croatá + depoimento da Ivanir
 mensagem:
-  etiqueta: Messages to citizens # TRADUÇÃO PROVISÓRIA (texto novo de 09/12)
+  etiqueta: CITIZEN MESSAGING
   titulo: |- # TRADUÇÃO PROVISÓRIA (texto novo de 09/12)
     A message
     at the right time can save a life
-  texto: We send automatic WhatsApp reminders to people who are overdue for preventive exams and appointments. # TRADUÇÃO PROVISÓRIA (texto novo de 09/12)
+  texto: We send automated reminders on WhatsApp, Brazil's most popular messaging app, to people overdue for preventive screenings and appointments.
   botao: { texto: Get in touch →, link: "https://api.whatsapp.com/send/?phone=5511930949506&text=Ol%C3%A1%21+Vim+pelo+site+da+ImpulsoGov+e+quero+saber+mais+sobre+a+parceria&type=phone_number&app_absent=0" }
   animacao:
     descricao: "Animation: reminder message on WhatsApp" # TRADUÇÃO PROVISÓRIA (não está no Figma)
   caso:
     etiqueta: SUCCESS STORY
     titulo: Croatá advanced in following up on primary care's priority lines of care
-    texto: With Portal Impulso, the municipality exceeded federal targets across all the main areas tracked
+    texto: With Portal Impulso, the city exceeded federal targets across all the main areas tracked.
     indicadores:
       - { valor: "+34%", texto: in follow-up of appointments and exams for hypertension }
       - { valor: "+19%", texto: in cervical cancer screening coverage }
       - { valor: "+24%", texto: in follow-up of appointments and exams for diabetes }
     marca: { arquivo: comum/marca-croata, descricao: Prefeitura de Croatá }
   depoimento:
-    etiqueta: IN THE WORDS OF THOSE WHO ARE CARED FOR # TRADUÇÃO PROVISÓRIA (texto novo de 09/12)
+    etiqueta: IN THE WORDS OF A PATIENT
     foto: { arquivo: comum/portal-depoimento-ivanir, descricao: "Ivanir Araújo, resident of Itapiúna (CE)" } # TRADUÇÃO PROVISÓRIA (não está no Figma)
     citacao: "“The last time I had the exam was in 2012. If I hadn't received the message, I might never have gone again”"
-    autor: { nome: "Ivanir Araújo,  ", descricao: "woman, mother and resident of the municipality of Itapiúna (CE)" }
+    autor: { nome: "Ivanir Araújo,  ", descricao: "mother and resident of Itapiúna, Ceará" }
     resumo: With an intense routine supporting her autistic daughter, she had gone more than 13 years without a cervical cancer screening. A reminder message led her to seek care. # TRADUÇÃO PROVISÓRIA (texto novo de 09/12)
 
 # 4. Resultados à vista da gestão
